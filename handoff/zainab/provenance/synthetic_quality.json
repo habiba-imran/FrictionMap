@@ -1,0 +1,622 @@
+{
+  "run_id": "final-20261219-2026-11-06T23-15-15-437Z-9a89bf2b",
+  "stage": "final",
+  "seed": 20261219,
+  "attempts": 500,
+  "events": 60922,
+  "seeded_simulated_participants": 250,
+  "generator_code_hashes": {
+    "personas.ts": "61fa260695b0ec391687b123d1044396ab708efb47ec1e5adecfcaca93ca220b",
+    "plans.ts": "dc5caced306ef237f851f77ade11a724e38ab3ae4511d9a50ac2f8fc9a1df278",
+    "scenarios.ts": "b8736c73188bd8d838bd261292d4c105304d377fce0ecfe59d4e38760763f8bd",
+    "run_generation.ts": "599fcadb0abfab9011233d2d0bccd2eb9937e8f6766562a3ca6649b47aee550d",
+    "quality.py": "fd7326cff72f36edd540540165ca4ebba31d7b8d85b42fb44c63f1ce9ed861eb"
+  },
+  "browser_version": "156.0.8078.4",
+  "concurrency": 6,
+  "task_timeout_ms": 120000,
+  "gate_passed": true,
+  "gate_criteria_declared_in_source": {
+    "expected_attempts": 500,
+    "required_valid_capture_fraction": 1.0,
+    "max_collection_failures": 0,
+    "max_condition_abs_feature_correlation": 0.8,
+    "max_dominant_non_time_signature_share": 0.4,
+    "max_fast_completed_share": 0.1,
+    "max_unplanned_timeout_share": 0.1
+  },
+  "gate_checks": {
+    "exact_attempt_and_metadata_counts": true,
+    "metadata_linkage_matches_recorded_assignment": true,
+    "both_tasks_per_seeded_participant": true,
+    "task_and_variant_balance": true,
+    "six_profiles": true,
+    "independent_validator_passed": true,
+    "all_capture_valid": true,
+    "no_missing_core": true,
+    "no_human_data_or_answers": true,
+    "preassigned_conditions_verified": true,
+    "no_collection_or_runtime_errors": true,
+    "no_strong_condition_single_feature_shortcut": true,
+    "non_time_signature_diversity": true,
+    "few_implausibly_fast_completions": true,
+    "no_excessively_late_timeouts": true,
+    "few_unplanned_timeouts": true
+  },
+  "successful_collection_attempts": 500,
+  "failed_participant_collections": 0,
+  "runtime_api_errors": 0,
+  "runtime_page_errors": 0,
+  "post_terminal_ui_recoveries": 0,
+  "browser_request_failures": 1,
+  "valid_attempts": 500,
+  "incomplete_attempts": 0,
+  "outcomes": {
+    "completed": 456,
+    "abandoned": 34,
+    "timeout": 10
+  },
+  "human_difficulty_ratings": 0,
+  "synthetic_condition_only": true,
+  "condition_definitions": {
+    "0": "routine stochastic policy",
+    "1": "review_pressure policy: +0.08 error/revisit probability and +0.06 backtrack probability; same overlapping ranges, no forced difficulty"
+  },
+  "profile_counts": {
+    "experienced": 84,
+    "impatient": 84,
+    "average": 84,
+    "careful": 84,
+    "confused": 82,
+    "recovering": 82
+  },
+  "coverage": [
+    {
+      "task_family": "appointment",
+      "variant_id": "A",
+      "condition_name": "review_pressure",
+      "attempts": 62
+    },
+    {
+      "task_family": "appointment",
+      "variant_id": "A",
+      "condition_name": "routine",
+      "attempts": 63
+    },
+    {
+      "task_family": "appointment",
+      "variant_id": "B",
+      "condition_name": "review_pressure",
+      "attempts": 63
+    },
+    {
+      "task_family": "appointment",
+      "variant_id": "B",
+      "condition_name": "routine",
+      "attempts": 62
+    },
+    {
+      "task_family": "profile",
+      "variant_id": "A",
+      "condition_name": "review_pressure",
+      "attempts": 62
+    },
+    {
+      "task_family": "profile",
+      "variant_id": "A",
+      "condition_name": "routine",
+      "attempts": 63
+    },
+    {
+      "task_family": "profile",
+      "variant_id": "B",
+      "condition_name": "review_pressure",
+      "attempts": 63
+    },
+    {
+      "task_family": "profile",
+      "variant_id": "B",
+      "condition_name": "routine",
+      "attempts": 62
+    }
+  ],
+  "feature_distributions": {
+    "duration_ms": {
+      "count": 500,
+      "missing": 0,
+      "mean": 22155.992,
+      "std": 18449.415031646826,
+      "min": 1678,
+      "p05": 6411.150000000001,
+      "median": 17380.0,
+      "p95": 51184.14999999999,
+      "max": 120015
+    },
+    "click_count": {
+      "count": 500,
+      "missing": 0,
+      "mean": 13.472,
+      "std": 6.111621702926267,
+      "min": 2,
+      "p05": 5.0,
+      "median": 13.0,
+      "p95": 23.049999999999955,
+      "max": 33
+    },
+    "keypress_count": {
+      "count": 500,
+      "missing": 0,
+      "mean": 40.676,
+      "std": 46.8090289836136,
+      "min": 0,
+      "p05": 1.0,
+      "median": 8.0,
+      "p95": 131.14999999999986,
+      "max": 200
+    },
+    "unique_interacted_elements": {
+      "count": 500,
+      "missing": 0,
+      "mean": 5.79,
+      "std": 1.1298021533930722,
+      "min": 1,
+      "p05": 3.950000000000003,
+      "median": 6.0,
+      "p95": 7.0,
+      "max": 8
+    },
+    "validation_error_count": {
+      "count": 500,
+      "missing": 0,
+      "mean": 1.102,
+      "std": 1.5139948351039523,
+      "min": 0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 4.0,
+      "max": 8
+    },
+    "submit_attempt_count": {
+      "count": 500,
+      "missing": 0,
+      "mean": 2.976,
+      "std": 1.9521900758339001,
+      "min": 0,
+      "p05": 0.0,
+      "median": 3.0,
+      "p95": 7.0,
+      "max": 9
+    },
+    "failed_submit_count": {
+      "count": 500,
+      "missing": 0,
+      "mean": 0.824,
+      "std": 1.0541567686952316,
+      "min": 0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 3.0,
+      "max": 5
+    },
+    "repeat_target_click_count": {
+      "count": 500,
+      "missing": 0,
+      "mean": 7.682,
+      "std": 5.656577564170667,
+      "min": 0,
+      "p05": 1.0,
+      "median": 7.0,
+      "p95": 17.049999999999955,
+      "max": 27
+    },
+    "rapid_click_burst_count": {
+      "count": 500,
+      "missing": 0,
+      "mean": 0.2,
+      "std": 0.4246889702392632,
+      "min": 0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 1.0,
+      "max": 2
+    },
+    "field_revisit_count": {
+      "count": 500,
+      "missing": 0,
+      "mean": 3.454,
+      "std": 4.18938968967365,
+      "min": 0,
+      "p05": 0.0,
+      "median": 1.5,
+      "p95": 11.049999999999955,
+      "max": 20
+    },
+    "input_change_count": {
+      "count": 500,
+      "missing": 0,
+      "mean": 38.05,
+      "std": 41.79374275974497,
+      "min": 0,
+      "p05": 3.0,
+      "median": 8.0,
+      "p95": 114.04999999999995,
+      "max": 181
+    },
+    "scroll_bout_count": {
+      "count": 500,
+      "missing": 0,
+      "mean": 1.914,
+      "std": 2.4336082054832886,
+      "min": 0,
+      "p05": 0.0,
+      "median": 1.0,
+      "p95": 7.0,
+      "max": 15
+    },
+    "scroll_direction_change_count": {
+      "count": 500,
+      "missing": 0,
+      "mean": 1.24,
+      "std": 2.343797511208486,
+      "min": 0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 6.0,
+      "max": 16
+    },
+    "interaction_gap_p95_ms": {
+      "count": 500,
+      "missing": 0,
+      "mean": 1303.9557999999993,
+      "std": 1150.986178858898,
+      "min": 86.25,
+      "p05": 300.194999999996,
+      "median": 982.5500000000004,
+      "p95": 3065.4949999999967,
+      "max": 7770.499999999999
+    },
+    "idle_gap_proxy_count": {
+      "count": 500,
+      "missing": 0,
+      "mean": 0.34,
+      "std": 0.49486339484661646,
+      "min": 0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 1.0,
+      "max": 2
+    },
+    "idle_gap_proxy_total_ms": {
+      "count": 500,
+      "missing": 0,
+      "mean": 2688.482,
+      "std": 4207.730226260945,
+      "min": 0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 10800.149999999998,
+      "max": 22557
+    },
+    "hidden_duration_ms": {
+      "count": 500,
+      "missing": 0,
+      "mean": 0.0,
+      "std": 0.0,
+      "min": 0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0
+    },
+    "visible_duration_ms": {
+      "count": 500,
+      "missing": 0,
+      "mean": 22155.992,
+      "std": 18449.415031646826,
+      "min": 1678,
+      "p05": 6411.150000000001,
+      "median": 17380.0,
+      "p95": 51184.14999999999,
+      "max": 120015
+    },
+    "page_backtrack_count": {
+      "count": 250,
+      "missing": 250,
+      "mean": 0.596,
+      "std": 0.9903064310147829,
+      "min": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 3.0,
+      "max": 3.0
+    }
+  },
+  "profile_task_summaries": [
+    {
+      "profile": "average",
+      "task_family": "appointment",
+      "attempts": 42,
+      "duration_median_ms": 12623.0,
+      "duration_min_ms": 4940,
+      "duration_max_ms": 31159,
+      "click_mean": 13.976190476190476,
+      "error_mean": 1.1904761904761905
+    },
+    {
+      "profile": "average",
+      "task_family": "profile",
+      "attempts": 42,
+      "duration_median_ms": 24477.5,
+      "duration_min_ms": 4396,
+      "duration_max_ms": 120009,
+      "click_mean": 11.976190476190476,
+      "error_mean": 0.8809523809523809
+    },
+    {
+      "profile": "careful",
+      "task_family": "appointment",
+      "attempts": 42,
+      "duration_median_ms": 15853.5,
+      "duration_min_ms": 4884,
+      "duration_max_ms": 120012,
+      "click_mean": 14.166666666666666,
+      "error_mean": 0.7380952380952381
+    },
+    {
+      "profile": "careful",
+      "task_family": "profile",
+      "attempts": 42,
+      "duration_median_ms": 32452.0,
+      "duration_min_ms": 7344,
+      "duration_max_ms": 120015,
+      "click_mean": 13.357142857142858,
+      "error_mean": 1.2857142857142858
+    },
+    {
+      "profile": "confused",
+      "task_family": "appointment",
+      "attempts": 41,
+      "duration_median_ms": 14601.0,
+      "duration_min_ms": 2145,
+      "duration_max_ms": 43495,
+      "click_mean": 14.853658536585366,
+      "error_mean": 0.8292682926829268
+    },
+    {
+      "profile": "confused",
+      "task_family": "profile",
+      "attempts": 41,
+      "duration_median_ms": 28431.0,
+      "duration_min_ms": 9164,
+      "duration_max_ms": 64185,
+      "click_mean": 14.975609756097562,
+      "error_mean": 1.6585365853658536
+    },
+    {
+      "profile": "experienced",
+      "task_family": "appointment",
+      "attempts": 42,
+      "duration_median_ms": 10936.5,
+      "duration_min_ms": 1783,
+      "duration_max_ms": 120013,
+      "click_mean": 12.119047619047619,
+      "error_mean": 0.9047619047619048
+    },
+    {
+      "profile": "experienced",
+      "task_family": "profile",
+      "attempts": 42,
+      "duration_median_ms": 19560.0,
+      "duration_min_ms": 6712,
+      "duration_max_ms": 120010,
+      "click_mean": 12.023809523809524,
+      "error_mean": 1.0952380952380953
+    },
+    {
+      "profile": "impatient",
+      "task_family": "appointment",
+      "attempts": 42,
+      "duration_median_ms": 9846.5,
+      "duration_min_ms": 2980,
+      "duration_max_ms": 20519,
+      "click_mean": 13.523809523809524,
+      "error_mean": 1.1904761904761905
+    },
+    {
+      "profile": "impatient",
+      "task_family": "profile",
+      "attempts": 42,
+      "duration_median_ms": 17386.0,
+      "duration_min_ms": 1678,
+      "duration_max_ms": 46152,
+      "click_mean": 11.404761904761905,
+      "error_mean": 0.6666666666666666
+    },
+    {
+      "profile": "recovering",
+      "task_family": "appointment",
+      "attempts": 41,
+      "duration_median_ms": 12548.0,
+      "duration_min_ms": 3782,
+      "duration_max_ms": 40150,
+      "click_mean": 15.536585365853659,
+      "error_mean": 1.3902439024390243
+    },
+    {
+      "profile": "recovering",
+      "task_family": "profile",
+      "attempts": 41,
+      "duration_median_ms": 23659.0,
+      "duration_min_ms": 9312,
+      "duration_max_ms": 53501,
+      "click_mean": 13.878048780487806,
+      "error_mean": 1.4146341463414633
+    }
+  ],
+  "condition_associations": [
+    {
+      "feature": "duration_ms",
+      "point_biserial_r": -0.01424559825049861,
+      "nonoverlapping_full_ranges": false,
+      "routine_median": 17235.5,
+      "review_pressure_median": 17932.5
+    },
+    {
+      "feature": "click_count",
+      "point_biserial_r": 0.06092860079237844,
+      "nonoverlapping_full_ranges": false,
+      "routine_median": 13.0,
+      "review_pressure_median": 13.0
+    },
+    {
+      "feature": "keypress_count",
+      "point_biserial_r": 0.05363306658550525,
+      "nonoverlapping_full_ranges": false,
+      "routine_median": 8.0,
+      "review_pressure_median": 9.0
+    },
+    {
+      "feature": "unique_interacted_elements",
+      "point_biserial_r": 0.07619575600634083,
+      "nonoverlapping_full_ranges": false,
+      "routine_median": 6.0,
+      "review_pressure_median": 6.0
+    },
+    {
+      "feature": "validation_error_count",
+      "point_biserial_r": 0.12297682604249544,
+      "nonoverlapping_full_ranges": false,
+      "routine_median": 0.0,
+      "review_pressure_median": 1.0
+    },
+    {
+      "feature": "submit_attempt_count",
+      "point_biserial_r": 0.08614338045382246,
+      "nonoverlapping_full_ranges": false,
+      "routine_median": 3.0,
+      "review_pressure_median": 3.0
+    },
+    {
+      "feature": "failed_submit_count",
+      "point_biserial_r": 0.13294057820647512,
+      "nonoverlapping_full_ranges": false,
+      "routine_median": 0.0,
+      "review_pressure_median": 1.0
+    },
+    {
+      "feature": "repeat_target_click_count",
+      "point_biserial_r": 0.050611244426244706,
+      "nonoverlapping_full_ranges": false,
+      "routine_median": 6.5,
+      "review_pressure_median": 7.0
+    },
+    {
+      "feature": "rapid_click_burst_count",
+      "point_biserial_r": 0.01885618083164128,
+      "nonoverlapping_full_ranges": false,
+      "routine_median": 0.0,
+      "review_pressure_median": 0.0
+    },
+    {
+      "feature": "field_revisit_count",
+      "point_biserial_r": 0.009079617775573817,
+      "nonoverlapping_full_ranges": false,
+      "routine_median": 1.0,
+      "review_pressure_median": 2.0
+    },
+    {
+      "feature": "input_change_count",
+      "point_biserial_r": 0.05417713870904655,
+      "nonoverlapping_full_ranges": false,
+      "routine_median": 7.0,
+      "review_pressure_median": 9.0
+    },
+    {
+      "feature": "scroll_bout_count",
+      "point_biserial_r": 0.04360034578548483,
+      "nonoverlapping_full_ranges": false,
+      "routine_median": 1.0,
+      "review_pressure_median": 2.0
+    },
+    {
+      "feature": "scroll_direction_change_count",
+      "point_biserial_r": -0.01708341267054689,
+      "nonoverlapping_full_ranges": false,
+      "routine_median": 0.0,
+      "review_pressure_median": 0.0
+    },
+    {
+      "feature": "interaction_gap_p95_ms",
+      "point_biserial_r": -0.04534182503017298,
+      "nonoverlapping_full_ranges": false,
+      "routine_median": 1080.1000000000001,
+      "review_pressure_median": 939.0
+    },
+    {
+      "feature": "idle_gap_proxy_count",
+      "point_biserial_r": 0.048546803643764055,
+      "nonoverlapping_full_ranges": false,
+      "routine_median": 0.0,
+      "review_pressure_median": 0.0
+    },
+    {
+      "feature": "idle_gap_proxy_total_ms",
+      "point_biserial_r": 0.06658561729869482,
+      "nonoverlapping_full_ranges": false,
+      "routine_median": 0.0,
+      "review_pressure_median": 0.0
+    },
+    {
+      "feature": "hidden_duration_ms",
+      "point_biserial_r": null,
+      "nonoverlapping_full_ranges": false,
+      "routine_median": 0.0,
+      "review_pressure_median": 0.0
+    },
+    {
+      "feature": "visible_duration_ms",
+      "point_biserial_r": -0.01424559825049861,
+      "nonoverlapping_full_ranges": false,
+      "routine_median": 17235.5,
+      "review_pressure_median": 17932.5
+    },
+    {
+      "feature": "page_backtrack_count",
+      "point_biserial_r": 0.04451982083758984,
+      "nonoverlapping_full_ranges": false,
+      "routine_median": 0.0,
+      "review_pressure_median": 0.0
+    }
+  ],
+  "profile_overlap_diagnostics": {
+    "appointment": {
+      "duration_range_separated_profile_pairs": [],
+      "note": "Finite-sample descriptive range check only; no profile classifier was trained."
+    },
+    "profile": {
+      "duration_range_separated_profile_pairs": [],
+      "note": "Finite-sample descriptive range check only; no profile classifier was trained."
+    }
+  },
+  "repetition": {
+    "exact_full_feature_duplicates": 0,
+    "non_time_signature_duplicate_rows": 70,
+    "largest_signature_share": 0.016,
+    "near_identical_pair_count": 339,
+    "near_identical_definition": "same task; duration within max(1s,10%); clicks +/-1, keys +/-3; equal errors/failed submissions/revisits"
+  },
+  "implausible_timing_diagnostics": {
+    "fast_completed_count": 0,
+    "profile_fast_threshold_ms": 5000,
+    "appointment_fast_threshold_ms": 2500,
+    "very_late_count": 0,
+    "unplanned_timeouts": 0
+  },
+  "models_trained": 0,
+  "limits": [
+    "Actual automation events, not human-observed difficulty.",
+    "Timing distributions and persona priors are assumptions informed only loosely by different-task public summaries.",
+    "Reproducible seeded actions/parameters; UUIDs and actual wall/monotonic timings are not byte-reproducible.",
+    "Descriptive shortcut checks are not classifier performance or proof of human realism."
+  ]
+}

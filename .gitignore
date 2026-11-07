@@ -1,0 +1,52 @@
+# Local dependencies and environments
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pip-cache/
+.npm-cache/
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Raw source data stays local; preserve its location documentation
+/datasets/original/**/*.csv
+/datasets/original/**/*.xlsx
+/datasets/original/**/*.xls
+
+# Recovery archives, historical databases and generated research runs
+/archive/
+/datasets/simulation_runs/
+/scratch/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.zip
+*.log
+*.pid
+
+# Browser/build/test outputs
+**/frontend/dist/
+test-results/
+playwright-report/
+coverage/
+/demo_website/exports/
+/docs/cleanup/backend-unit/
+/docs/cleanup/final-backend-unit/
+
+# Machine-specific inventories and verbose runtime evidence
+/docs/cleanup/complete_file_audit.json
+/docs/cleanup/relocations.json
+/docs/cleanup/file_classification_and_deletions.json
+/docs/cleanup/playwright.json
+/docs/cleanup/post_removal_playwright.json
+/docs/cleanup/checkpoint_reference.json

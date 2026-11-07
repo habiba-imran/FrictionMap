@@ -1,0 +1,25 @@
+{
+  "burst_window_ms": 1000,
+  "burst_minimum_clicks": 3,
+  "idle_threshold_ms_exclusive": 5000,
+  "interaction_types": [
+    "KeyPressed",
+    "MouseClick",
+    "MouseDoubleClick",
+    "Scroll",
+    "TextInput",
+    "ValueSelection"
+  ],
+  "element_interaction_types": [
+    "KeyPressed",
+    "MouseClick",
+    "TextInput",
+    "ValueSelection"
+  ],
+  "task_boundaries": "unavailable",
+  "difficulty_labels": "unavailable",
+  "sorting": "session, timestamp, original source order for ties",
+  "duplicates": "retained and reported",
+  "target_identity": "SHA256 of full exact target hierarchy; no semantic parsing",
+  "typed_content": "key, enteredText and selectedValue excluded from feature reads"
+}

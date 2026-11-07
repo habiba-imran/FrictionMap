@@ -1,0 +1,88 @@
+{
+  "duplicate_participant_task": 0,
+  "missing_participant_task_pairs": 0,
+  "difficulty_counts": {
+    "easy": 199,
+    "very easy": 121,
+    "rather easy": 107,
+    "indecisive": 66,
+    "rather difficult": 29,
+    "difficult": 8,
+    "very difficult": 3
+  },
+  "score_counts": {
+    "correct": 402,
+    "acceptable": 96,
+    "wrong": 34,
+    "borderline": 1
+  },
+  "participant_rating_counts": {
+    "P01": 13,
+    "P02": 13,
+    "P03": 13,
+    "P04": 13,
+    "P05": 13,
+    "P06": 13,
+    "P07": 13,
+    "P08": 13,
+    "P09": 13,
+    "P10": 13,
+    "P11": 13,
+    "P12": 13,
+    "P13": 13,
+    "P14": 13,
+    "P15": 13,
+    "P16": 13,
+    "P17": 13,
+    "P18": 13,
+    "P19": 13,
+    "P20": 13,
+    "P21": 13,
+    "P22": 13,
+    "P23": 13,
+    "P24": 13,
+    "P25": 13,
+    "P26": 13,
+    "P27": 13,
+    "P28": 13,
+    "P29": 13,
+    "P30": 13,
+    "P31": 13,
+    "P32": 13,
+    "P33": 13,
+    "P34": 13,
+    "P35": 13,
+    "P36": 13,
+    "P37": 13,
+    "P38": 13,
+    "P39": 13,
+    "P40": 13,
+    "P41": 13
+  },
+  "orphan_support_participants": {
+    "performance": [],
+    "questionnaire": [],
+    "navigation_method": [],
+    "dialog_boxes": [],
+    "info_fields": []
+  },
+  "orphan_support_subtasks": {
+    "dialog_boxes": [],
+    "info_fields": []
+  },
+  "invalid_numeric": {
+    "time": 0,
+    "clicks": 0,
+    "keys": 0
+  },
+  "dialog_boxes_duplicate_participant_task_id": 152,
+  "dialog_boxes_id_range": [
+    1,
+    20
+  ],
+  "info_fields_duplicate_participant_task_id": 12,
+  "info_fields_id_range": [
+    1,
+    48
+  ]
+}

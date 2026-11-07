@@ -1,0 +1,1 @@
+project_id,participant_id,session_id,task_attempt_id,task_id,task_family,variant_id,task_order,study_mode,scenario_id,terminal_status,started_at,ended_at,duration_ms,interruption_reason,capture_valid,capture_issues

@@ -1,0 +1,8 @@
+{
+  "retired_or_archived_snapshot": 219,
+  "updated_source_or_test_evidence": 57,
+  "relocated": 8699,
+  "unchanged": 64,
+  "removed_byte_identical_working_duplicate": 57,
+  "removed_generated_cache": 4
+}

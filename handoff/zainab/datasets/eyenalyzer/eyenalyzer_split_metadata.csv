@@ -1,0 +1,534 @@
+split,split_data_row,task_attempt_id,participant_id,task_id,difficulty_raw,difficulty_ordinal_7
+train,1,P02_1A,P02,1A,rather difficult,5
+train,2,P02_1B,P02,1B,indecisive,4
+train,3,P02_1C,P02,1C,rather difficult,5
+train,4,P02_2A,P02,2A,easy,2
+train,5,P02_2B,P02,2B,easy,2
+train,6,P02_3A,P02,3A,very easy,1
+train,7,P02_3B,P02,3B,very easy,1
+train,8,P02_3C,P02,3C,very easy,1
+train,9,P02_4A,P02,4A,very easy,1
+train,10,P02_4B,P02,4B,easy,2
+train,11,P02_5A,P02,5A,easy,2
+train,12,P02_5B,P02,5B,easy,2
+train,13,P02_6,P02,6,easy,2
+train,14,P03_1A,P03,1A,rather easy,3
+train,15,P03_1B,P03,1B,rather difficult,5
+train,16,P03_1C,P03,1C,indecisive,4
+train,17,P03_2A,P03,2A,rather difficult,5
+train,18,P03_2B,P03,2B,rather difficult,5
+train,19,P03_3A,P03,3A,rather easy,3
+train,20,P03_3B,P03,3B,rather difficult,5
+train,21,P03_3C,P03,3C,easy,2
+train,22,P03_4A,P03,4A,rather easy,3
+train,23,P03_4B,P03,4B,rather easy,3
+train,24,P03_5A,P03,5A,rather easy,3
+train,25,P03_5B,P03,5B,easy,2
+train,26,P03_6,P03,6,easy,2
+train,27,P04_1A,P04,1A,difficult,6
+train,28,P04_1B,P04,1B,rather difficult,5
+train,29,P04_1C,P04,1C,rather difficult,5
+train,30,P04_2A,P04,2A,rather difficult,5
+train,31,P04_2B,P04,2B,indecisive,4
+train,32,P04_3A,P04,3A,easy,2
+train,33,P04_3B,P04,3B,easy,2
+train,34,P04_3C,P04,3C,rather easy,3
+train,35,P04_4A,P04,4A,indecisive,4
+train,36,P04_4B,P04,4B,indecisive,4
+train,37,P04_5A,P04,5A,indecisive,4
+train,38,P04_5B,P04,5B,rather easy,3
+train,39,P04_6,P04,6,rather easy,3
+train,40,P05_1A,P05,1A,rather difficult,5
+train,41,P05_1B,P05,1B,easy,2
+train,42,P05_1C,P05,1C,very easy,1
+train,43,P05_2A,P05,2A,rather easy,3
+train,44,P05_2B,P05,2B,very difficult,7
+train,45,P05_3A,P05,3A,very easy,1
+train,46,P05_3B,P05,3B,very easy,1
+train,47,P05_3C,P05,3C,easy,2
+train,48,P05_4A,P05,4A,easy,2
+train,49,P05_4B,P05,4B,easy,2
+train,50,P05_5A,P05,5A,rather easy,3
+train,51,P05_5B,P05,5B,easy,2
+train,52,P05_6,P05,6,easy,2
+train,53,P06_1A,P06,1A,rather easy,3
+train,54,P06_1B,P06,1B,easy,2
+train,55,P06_1C,P06,1C,easy,2
+train,56,P06_2A,P06,2A,very easy,1
+train,57,P06_2B,P06,2B,very easy,1
+train,58,P06_3A,P06,3A,very easy,1
+train,59,P06_3B,P06,3B,very easy,1
+train,60,P06_3C,P06,3C,very easy,1
+train,61,P06_4A,P06,4A,very easy,1
+train,62,P06_4B,P06,4B,very easy,1
+train,63,P06_5A,P06,5A,very easy,1
+train,64,P06_5B,P06,5B,easy,2
+train,65,P06_6,P06,6,very easy,1
+train,66,P07_1A,P07,1A,indecisive,4
+train,67,P07_1B,P07,1B,rather difficult,5
+train,68,P07_1C,P07,1C,easy,2
+train,69,P07_2A,P07,2A,very easy,1
+train,70,P07_2B,P07,2B,rather easy,3
+train,71,P07_3A,P07,3A,easy,2
+train,72,P07_3B,P07,3B,very easy,1
+train,73,P07_3C,P07,3C,easy,2
+train,74,P07_4A,P07,4A,indecisive,4
+train,75,P07_4B,P07,4B,easy,2
+train,76,P07_5A,P07,5A,easy,2
+train,77,P07_5B,P07,5B,rather easy,3
+train,78,P07_6,P07,6,easy,2
+train,79,P09_1A,P09,1A,indecisive,4
+train,80,P09_1B,P09,1B,rather difficult,5
+train,81,P09_1C,P09,1C,rather difficult,5
+train,82,P09_2A,P09,2A,indecisive,4
+train,83,P09_2B,P09,2B,very difficult,7
+train,84,P09_3A,P09,3A,easy,2
+train,85,P09_3B,P09,3B,very easy,1
+train,86,P09_3C,P09,3C,easy,2
+train,87,P09_4A,P09,4A,easy,2
+train,88,P09_4B,P09,4B,easy,2
+train,89,P09_5A,P09,5A,rather easy,3
+train,90,P09_5B,P09,5B,easy,2
+train,91,P09_6,P09,6,very easy,1
+train,92,P11_1A,P11,1A,indecisive,4
+train,93,P11_1B,P11,1B,rather easy,3
+train,94,P11_1C,P11,1C,indecisive,4
+train,95,P11_2A,P11,2A,indecisive,4
+train,96,P11_2B,P11,2B,easy,2
+train,97,P11_3A,P11,3A,rather easy,3
+train,98,P11_3B,P11,3B,very easy,1
+train,99,P11_3C,P11,3C,rather easy,3
+train,100,P11_4A,P11,4A,rather easy,3
+train,101,P11_4B,P11,4B,indecisive,4
+train,102,P11_5A,P11,5A,indecisive,4
+train,103,P11_5B,P11,5B,rather easy,3
+train,104,P11_6,P11,6,indecisive,4
+train,105,P12_1A,P12,1A,easy,2
+train,106,P12_1B,P12,1B,rather easy,3
+train,107,P12_1C,P12,1C,very easy,1
+train,108,P12_2A,P12,2A,easy,2
+train,109,P12_2B,P12,2B,very easy,1
+train,110,P12_3A,P12,3A,very easy,1
+train,111,P12_3B,P12,3B,very easy,1
+train,112,P12_3C,P12,3C,very easy,1
+train,113,P12_4A,P12,4A,very easy,1
+train,114,P12_4B,P12,4B,easy,2
+train,115,P12_5A,P12,5A,easy,2
+train,116,P12_5B,P12,5B,easy,2
+train,117,P12_6,P12,6,very easy,1
+train,118,P13_1A,P13,1A,rather difficult,5
+train,119,P13_1B,P13,1B,rather difficult,5
+train,120,P13_1C,P13,1C,indecisive,4
+train,121,P13_2A,P13,2A,difficult,6
+train,122,P13_2B,P13,2B,indecisive,4
+train,123,P13_3A,P13,3A,indecisive,4
+train,124,P13_3B,P13,3B,indecisive,4
+train,125,P13_3C,P13,3C,indecisive,4
+train,126,P13_4A,P13,4A,indecisive,4
+train,127,P13_4B,P13,4B,rather easy,3
+train,128,P13_5A,P13,5A,easy,2
+train,129,P13_5B,P13,5B,rather easy,3
+train,130,P13_6,P13,6,indecisive,4
+train,131,P14_1A,P14,1A,easy,2
+train,132,P14_1B,P14,1B,indecisive,4
+train,133,P14_1C,P14,1C,indecisive,4
+train,134,P14_2A,P14,2A,rather easy,3
+train,135,P14_2B,P14,2B,easy,2
+train,136,P14_3A,P14,3A,very easy,1
+train,137,P14_3B,P14,3B,very easy,1
+train,138,P14_3C,P14,3C,very easy,1
+train,139,P14_4A,P14,4A,very easy,1
+train,140,P14_4B,P14,4B,very easy,1
+train,141,P14_5A,P14,5A,easy,2
+train,142,P14_5B,P14,5B,easy,2
+train,143,P14_6,P14,6,easy,2
+train,144,P15_1A,P15,1A,very easy,1
+train,145,P15_1B,P15,1B,easy,2
+train,146,P15_1C,P15,1C,easy,2
+train,147,P15_2A,P15,2A,rather easy,3
+train,148,P15_2B,P15,2B,very easy,1
+train,149,P15_3A,P15,3A,rather easy,3
+train,150,P15_3B,P15,3B,easy,2
+train,151,P15_3C,P15,3C,easy,2
+train,152,P15_4A,P15,4A,very easy,1
+train,153,P15_4B,P15,4B,easy,2
+train,154,P15_5A,P15,5A,easy,2
+train,155,P15_5B,P15,5B,very easy,1
+train,156,P15_6,P15,6,very easy,1
+train,157,P16_1A,P16,1A,easy,2
+train,158,P16_1B,P16,1B,rather easy,3
+train,159,P16_1C,P16,1C,easy,2
+train,160,P16_2A,P16,2A,easy,2
+train,161,P16_2B,P16,2B,easy,2
+train,162,P16_3A,P16,3A,easy,2
+train,163,P16_3B,P16,3B,easy,2
+train,164,P16_3C,P16,3C,easy,2
+train,165,P16_4A,P16,4A,easy,2
+train,166,P16_4B,P16,4B,easy,2
+train,167,P16_5A,P16,5A,easy,2
+train,168,P16_5B,P16,5B,easy,2
+train,169,P16_6,P16,6,easy,2
+train,170,P17_1A,P17,1A,indecisive,4
+train,171,P17_1B,P17,1B,rather easy,3
+train,172,P17_1C,P17,1C,difficult,6
+train,173,P17_2A,P17,2A,difficult,6
+train,174,P17_2B,P17,2B,indecisive,4
+train,175,P17_3A,P17,3A,easy,2
+train,176,P17_3B,P17,3B,easy,2
+train,177,P17_3C,P17,3C,rather easy,3
+train,178,P17_4A,P17,4A,indecisive,4
+train,179,P17_4B,P17,4B,easy,2
+train,180,P17_5A,P17,5A,rather easy,3
+train,181,P17_5B,P17,5B,indecisive,4
+train,182,P17_6,P17,6,rather easy,3
+train,183,P18_1A,P18,1A,indecisive,4
+train,184,P18_1B,P18,1B,rather difficult,5
+train,185,P18_1C,P18,1C,rather difficult,5
+train,186,P18_2A,P18,2A,rather easy,3
+train,187,P18_2B,P18,2B,easy,2
+train,188,P18_3A,P18,3A,easy,2
+train,189,P18_3B,P18,3B,easy,2
+train,190,P18_3C,P18,3C,very easy,1
+train,191,P18_4A,P18,4A,rather easy,3
+train,192,P18_4B,P18,4B,easy,2
+train,193,P18_5A,P18,5A,rather easy,3
+train,194,P18_5B,P18,5B,indecisive,4
+train,195,P18_6,P18,6,easy,2
+train,196,P19_1A,P19,1A,difficult,6
+train,197,P19_1B,P19,1B,rather difficult,5
+train,198,P19_1C,P19,1C,indecisive,4
+train,199,P19_2A,P19,2A,rather easy,3
+train,200,P19_2B,P19,2B,easy,2
+train,201,P19_3A,P19,3A,easy,2
+train,202,P19_3B,P19,3B,very easy,1
+train,203,P19_3C,P19,3C,easy,2
+train,204,P19_4A,P19,4A,easy,2
+train,205,P19_4B,P19,4B,rather easy,3
+train,206,P19_5A,P19,5A,easy,2
+train,207,P19_5B,P19,5B,rather easy,3
+train,208,P19_6,P19,6,easy,2
+train,209,P20_1A,P20,1A,very easy,1
+train,210,P20_1B,P20,1B,rather easy,3
+train,211,P20_1C,P20,1C,indecisive,4
+train,212,P20_2A,P20,2A,easy,2
+train,213,P20_2B,P20,2B,easy,2
+train,214,P20_3A,P20,3A,very easy,1
+train,215,P20_3B,P20,3B,very easy,1
+train,216,P20_3C,P20,3C,very easy,1
+train,217,P20_4A,P20,4A,easy,2
+train,218,P20_4B,P20,4B,easy,2
+train,219,P20_5A,P20,5A,easy,2
+train,220,P20_5B,P20,5B,rather easy,3
+train,221,P20_6,P20,6,easy,2
+train,222,P21_1A,P21,1A,very easy,1
+train,223,P21_1B,P21,1B,very easy,1
+train,224,P21_1C,P21,1C,rather easy,3
+train,225,P21_2A,P21,2A,very easy,1
+train,226,P21_2B,P21,2B,very easy,1
+train,227,P21_3A,P21,3A,very easy,1
+train,228,P21_3B,P21,3B,very easy,1
+train,229,P21_3C,P21,3C,easy,2
+train,230,P21_4A,P21,4A,very easy,1
+train,231,P21_4B,P21,4B,very easy,1
+train,232,P21_5A,P21,5A,rather easy,3
+train,233,P21_5B,P21,5B,rather easy,3
+train,234,P21_6,P21,6,easy,2
+train,235,P22_1A,P22,1A,easy,2
+train,236,P22_1B,P22,1B,rather easy,3
+train,237,P22_1C,P22,1C,easy,2
+train,238,P22_2A,P22,2A,very easy,1
+train,239,P22_2B,P22,2B,easy,2
+train,240,P22_3A,P22,3A,very easy,1
+train,241,P22_3B,P22,3B,very easy,1
+train,242,P22_3C,P22,3C,easy,2
+train,243,P22_4A,P22,4A,easy,2
+train,244,P22_4B,P22,4B,easy,2
+train,245,P22_5A,P22,5A,easy,2
+train,246,P22_5B,P22,5B,easy,2
+train,247,P22_6,P22,6,easy,2
+train,248,P23_1A,P23,1A,rather easy,3
+train,249,P23_1B,P23,1B,rather easy,3
+train,250,P23_1C,P23,1C,indecisive,4
+train,251,P23_2A,P23,2A,easy,2
+train,252,P23_2B,P23,2B,easy,2
+train,253,P23_3A,P23,3A,easy,2
+train,254,P23_3B,P23,3B,very easy,1
+train,255,P23_3C,P23,3C,easy,2
+train,256,P23_4A,P23,4A,easy,2
+train,257,P23_4B,P23,4B,easy,2
+train,258,P23_5A,P23,5A,easy,2
+train,259,P23_5B,P23,5B,easy,2
+train,260,P23_6,P23,6,easy,2
+train,261,P24_1A,P24,1A,very easy,1
+train,262,P24_1B,P24,1B,rather easy,3
+train,263,P24_1C,P24,1C,indecisive,4
+train,264,P24_2A,P24,2A,easy,2
+train,265,P24_2B,P24,2B,easy,2
+train,266,P24_3A,P24,3A,rather easy,3
+train,267,P24_3B,P24,3B,easy,2
+train,268,P24_3C,P24,3C,easy,2
+train,269,P24_4A,P24,4A,easy,2
+train,270,P24_4B,P24,4B,rather easy,3
+train,271,P24_5A,P24,5A,rather easy,3
+train,272,P24_5B,P24,5B,rather easy,3
+train,273,P24_6,P24,6,rather easy,3
+train,274,P25_1A,P25,1A,easy,2
+train,275,P25_1B,P25,1B,rather easy,3
+train,276,P25_1C,P25,1C,easy,2
+train,277,P25_2A,P25,2A,easy,2
+train,278,P25_2B,P25,2B,very easy,1
+train,279,P25_3A,P25,3A,very easy,1
+train,280,P25_3B,P25,3B,very easy,1
+train,281,P25_3C,P25,3C,easy,2
+train,282,P25_4A,P25,4A,easy,2
+train,283,P25_4B,P25,4B,easy,2
+train,284,P25_5A,P25,5A,easy,2
+train,285,P25_5B,P25,5B,very easy,1
+train,286,P25_6,P25,6,very easy,1
+train,287,P26_1A,P26,1A,easy,2
+train,288,P26_1B,P26,1B,rather easy,3
+train,289,P26_1C,P26,1C,indecisive,4
+train,290,P26_2A,P26,2A,easy,2
+train,291,P26_2B,P26,2B,easy,2
+train,292,P26_3A,P26,3A,easy,2
+train,293,P26_3B,P26,3B,very easy,1
+train,294,P26_3C,P26,3C,rather easy,3
+train,295,P26_4A,P26,4A,rather easy,3
+train,296,P26_4B,P26,4B,easy,2
+train,297,P26_5A,P26,5A,rather easy,3
+train,298,P26_5B,P26,5B,rather easy,3
+train,299,P26_6,P26,6,easy,2
+train,300,P27_1A,P27,1A,easy,2
+train,301,P27_1B,P27,1B,rather easy,3
+train,302,P27_1C,P27,1C,rather easy,3
+train,303,P27_2A,P27,2A,rather easy,3
+train,304,P27_2B,P27,2B,indecisive,4
+train,305,P27_3A,P27,3A,indecisive,4
+train,306,P27_3B,P27,3B,rather easy,3
+train,307,P27_3C,P27,3C,indecisive,4
+train,308,P27_4A,P27,4A,rather easy,3
+train,309,P27_4B,P27,4B,indecisive,4
+train,310,P27_5A,P27,5A,indecisive,4
+train,311,P27_5B,P27,5B,indecisive,4
+train,312,P27_6,P27,6,indecisive,4
+train,313,P28_1A,P28,1A,rather easy,3
+train,314,P28_1B,P28,1B,rather difficult,5
+train,315,P28_1C,P28,1C,rather difficult,5
+train,316,P28_2A,P28,2A,indecisive,4
+train,317,P28_2B,P28,2B,easy,2
+train,318,P28_3A,P28,3A,easy,2
+train,319,P28_3B,P28,3B,very easy,1
+train,320,P28_3C,P28,3C,easy,2
+train,321,P28_4A,P28,4A,easy,2
+train,322,P28_4B,P28,4B,easy,2
+train,323,P28_5A,P28,5A,rather easy,3
+train,324,P28_5B,P28,5B,easy,2
+train,325,P28_6,P28,6,very easy,1
+train,326,P29_1A,P29,1A,easy,2
+train,327,P29_1B,P29,1B,indecisive,4
+train,328,P29_1C,P29,1C,rather easy,3
+train,329,P29_2A,P29,2A,rather easy,3
+train,330,P29_2B,P29,2B,easy,2
+train,331,P29_3A,P29,3A,very easy,1
+train,332,P29_3B,P29,3B,rather easy,3
+train,333,P29_3C,P29,3C,rather easy,3
+train,334,P29_4A,P29,4A,rather easy,3
+train,335,P29_4B,P29,4B,rather easy,3
+train,336,P29_5A,P29,5A,indecisive,4
+train,337,P29_5B,P29,5B,rather difficult,5
+train,338,P29_6,P29,6,indecisive,4
+train,339,P30_1A,P30,1A,rather easy,3
+train,340,P30_1B,P30,1B,indecisive,4
+train,341,P30_1C,P30,1C,rather difficult,5
+train,342,P30_2A,P30,2A,rather difficult,5
+train,343,P30_2B,P30,2B,easy,2
+train,344,P30_3A,P30,3A,easy,2
+train,345,P30_3B,P30,3B,easy,2
+train,346,P30_3C,P30,3C,indecisive,4
+train,347,P30_4A,P30,4A,rather difficult,5
+train,348,P30_4B,P30,4B,easy,2
+train,349,P30_5A,P30,5A,easy,2
+train,350,P30_5B,P30,5B,very easy,1
+train,351,P30_6,P30,6,rather easy,3
+train,352,P31_1A,P31,1A,easy,2
+train,353,P31_1B,P31,1B,rather easy,3
+train,354,P31_1C,P31,1C,easy,2
+train,355,P31_2A,P31,2A,rather easy,3
+train,356,P31_2B,P31,2B,rather easy,3
+train,357,P31_3A,P31,3A,easy,2
+train,358,P31_3B,P31,3B,easy,2
+train,359,P31_3C,P31,3C,rather easy,3
+train,360,P31_4A,P31,4A,rather easy,3
+train,361,P31_4B,P31,4B,easy,2
+train,362,P31_5A,P31,5A,rather easy,3
+train,363,P31_5B,P31,5B,rather easy,3
+train,364,P31_6,P31,6,rather easy,3
+train,365,P32_1A,P32,1A,easy,2
+train,366,P32_1B,P32,1B,easy,2
+train,367,P32_1C,P32,1C,easy,2
+train,368,P32_2A,P32,2A,easy,2
+train,369,P32_2B,P32,2B,very easy,1
+train,370,P32_3A,P32,3A,very easy,1
+train,371,P32_3B,P32,3B,very easy,1
+train,372,P32_3C,P32,3C,very easy,1
+train,373,P32_4A,P32,4A,very easy,1
+train,374,P32_4B,P32,4B,very easy,1
+train,375,P32_5A,P32,5A,very easy,1
+train,376,P32_5B,P32,5B,very easy,1
+train,377,P32_6,P32,6,very easy,1
+train,378,P35_1A,P35,1A,rather easy,3
+train,379,P35_1B,P35,1B,indecisive,4
+train,380,P35_1C,P35,1C,rather difficult,5
+train,381,P35_2A,P35,2A,easy,2
+train,382,P35_2B,P35,2B,rather easy,3
+train,383,P35_3A,P35,3A,easy,2
+train,384,P35_3B,P35,3B,easy,2
+train,385,P35_3C,P35,3C,easy,2
+train,386,P35_4A,P35,4A,easy,2
+train,387,P35_4B,P35,4B,easy,2
+train,388,P35_5A,P35,5A,rather easy,3
+train,389,P35_5B,P35,5B,easy,2
+train,390,P35_6,P35,6,easy,2
+train,391,P36_1A,P36,1A,easy,2
+train,392,P36_1B,P36,1B,rather easy,3
+train,393,P36_1C,P36,1C,rather easy,3
+train,394,P36_2A,P36,2A,easy,2
+train,395,P36_2B,P36,2B,rather easy,3
+train,396,P36_3A,P36,3A,very easy,1
+train,397,P36_3B,P36,3B,very easy,1
+train,398,P36_3C,P36,3C,very easy,1
+train,399,P36_4A,P36,4A,very easy,1
+train,400,P36_4B,P36,4B,very easy,1
+train,401,P36_5A,P36,5A,easy,2
+train,402,P36_5B,P36,5B,easy,2
+train,403,P36_6,P36,6,easy,2
+train,404,P38_1A,P38,1A,indecisive,4
+train,405,P38_1B,P38,1B,indecisive,4
+train,406,P38_1C,P38,1C,rather easy,3
+train,407,P38_2A,P38,2A,easy,2
+train,408,P38_2B,P38,2B,easy,2
+train,409,P38_3A,P38,3A,very easy,1
+train,410,P38_3B,P38,3B,very easy,1
+train,411,P38_3C,P38,3C,easy,2
+train,412,P38_4A,P38,4A,easy,2
+train,413,P38_4B,P38,4B,very easy,1
+train,414,P38_5A,P38,5A,easy,2
+train,415,P38_5B,P38,5B,easy,2
+train,416,P38_6,P38,6,easy,2
+train,417,P40_1A,P40,1A,easy,2
+train,418,P40_1B,P40,1B,rather easy,3
+train,419,P40_1C,P40,1C,easy,2
+train,420,P40_2A,P40,2A,easy,2
+train,421,P40_2B,P40,2B,rather easy,3
+train,422,P40_3A,P40,3A,very easy,1
+train,423,P40_3B,P40,3B,very easy,1
+train,424,P40_3C,P40,3C,very easy,1
+train,425,P40_4A,P40,4A,easy,2
+train,426,P40_4B,P40,4B,easy,2
+train,427,P40_5A,P40,5A,easy,2
+train,428,P40_5B,P40,5B,easy,2
+train,429,P40_6,P40,6,easy,2
+test,1,P01_1A,P01,1A,rather easy,3
+test,2,P01_1B,P01,1B,rather easy,3
+test,3,P01_1C,P01,1C,very difficult,7
+test,4,P01_2A,P01,2A,indecisive,4
+test,5,P01_2B,P01,2B,very easy,1
+test,6,P01_3A,P01,3A,very easy,1
+test,7,P01_3B,P01,3B,very easy,1
+test,8,P01_3C,P01,3C,easy,2
+test,9,P01_4A,P01,4A,indecisive,4
+test,10,P01_4B,P01,4B,very easy,1
+test,11,P01_5A,P01,5A,easy,2
+test,12,P01_5B,P01,5B,indecisive,4
+test,13,P01_6,P01,6,very easy,1
+test,14,P08_1A,P08,1A,easy,2
+test,15,P08_1B,P08,1B,rather easy,3
+test,16,P08_1C,P08,1C,indecisive,4
+test,17,P08_2A,P08,2A,rather easy,3
+test,18,P08_2B,P08,2B,easy,2
+test,19,P08_3A,P08,3A,rather easy,3
+test,20,P08_3B,P08,3B,very easy,1
+test,21,P08_3C,P08,3C,easy,2
+test,22,P08_4A,P08,4A,very easy,1
+test,23,P08_4B,P08,4B,very easy,1
+test,24,P08_5A,P08,5A,rather easy,3
+test,25,P08_5B,P08,5B,easy,2
+test,26,P08_6,P08,6,easy,2
+test,27,P10_1A,P10,1A,rather difficult,5
+test,28,P10_1B,P10,1B,rather difficult,5
+test,29,P10_1C,P10,1C,indecisive,4
+test,30,P10_2A,P10,2A,rather easy,3
+test,31,P10_2B,P10,2B,indecisive,4
+test,32,P10_3A,P10,3A,rather easy,3
+test,33,P10_3B,P10,3B,rather easy,3
+test,34,P10_3C,P10,3C,rather easy,3
+test,35,P10_4A,P10,4A,easy,2
+test,36,P10_4B,P10,4B,rather easy,3
+test,37,P10_5A,P10,5A,difficult,6
+test,38,P10_5B,P10,5B,difficult,6
+test,39,P10_6,P10,6,difficult,6
+test,40,P33_1A,P33,1A,very easy,1
+test,41,P33_1B,P33,1B,easy,2
+test,42,P33_1C,P33,1C,easy,2
+test,43,P33_2A,P33,2A,very easy,1
+test,44,P33_2B,P33,2B,easy,2
+test,45,P33_3A,P33,3A,easy,2
+test,46,P33_3B,P33,3B,very easy,1
+test,47,P33_3C,P33,3C,easy,2
+test,48,P33_4A,P33,4A,very easy,1
+test,49,P33_4B,P33,4B,very easy,1
+test,50,P33_5A,P33,5A,very easy,1
+test,51,P33_5B,P33,5B,easy,2
+test,52,P33_6,P33,6,easy,2
+test,53,P34_1A,P34,1A,very easy,1
+test,54,P34_1B,P34,1B,easy,2
+test,55,P34_1C,P34,1C,easy,2
+test,56,P34_2A,P34,2A,very easy,1
+test,57,P34_2B,P34,2B,easy,2
+test,58,P34_3A,P34,3A,easy,2
+test,59,P34_3B,P34,3B,very easy,1
+test,60,P34_3C,P34,3C,rather easy,3
+test,61,P34_4A,P34,4A,rather easy,3
+test,62,P34_4B,P34,4B,easy,2
+test,63,P34_5A,P34,5A,indecisive,4
+test,64,P34_5B,P34,5B,rather difficult,5
+test,65,P34_6,P34,6,indecisive,4
+test,66,P37_1A,P37,1A,very easy,1
+test,67,P37_1B,P37,1B,rather easy,3
+test,68,P37_1C,P37,1C,rather easy,3
+test,69,P37_2A,P37,2A,very easy,1
+test,70,P37_2B,P37,2B,easy,2
+test,71,P37_3A,P37,3A,very easy,1
+test,72,P37_3B,P37,3B,very easy,1
+test,73,P37_3C,P37,3C,very easy,1
+test,74,P37_4A,P37,4A,very easy,1
+test,75,P37_4B,P37,4B,very easy,1
+test,76,P37_5A,P37,5A,very easy,1
+test,77,P37_5B,P37,5B,easy,2
+test,78,P37_6,P37,6,easy,2
+test,79,P39_1A,P39,1A,rather easy,3
+test,80,P39_1B,P39,1B,indecisive,4
+test,81,P39_1C,P39,1C,indecisive,4
+test,82,P39_2A,P39,2A,easy,2
+test,83,P39_2B,P39,2B,rather easy,3
+test,84,P39_3A,P39,3A,easy,2
+test,85,P39_3B,P39,3B,easy,2
+test,86,P39_3C,P39,3C,easy,2
+test,87,P39_4A,P39,4A,rather easy,3
+test,88,P39_4B,P39,4B,indecisive,4
+test,89,P39_5A,P39,5A,indecisive,4
+test,90,P39_5B,P39,5B,indecisive,4
+test,91,P39_6,P39,6,rather easy,3
+test,92,P41_1A,P41,1A,very easy,1
+test,93,P41_1B,P41,1B,indecisive,4
+test,94,P41_1C,P41,1C,rather difficult,5
+test,95,P41_2A,P41,2A,very easy,1
+test,96,P41_2B,P41,2B,very easy,1
+test,97,P41_3A,P41,3A,very easy,1
+test,98,P41_3B,P41,3B,very easy,1
+test,99,P41_3C,P41,3C,very easy,1
+test,100,P41_4A,P41,4A,easy,2
+test,101,P41_4B,P41,4B,very easy,1
+test,102,P41_5A,P41,5A,very easy,1
+test,103,P41_5B,P41,5B,easy,2
+test,104,P41_6,P41,6,very easy,1

@@ -1,0 +1,27 @@
+{
+  "old_roots_removed": [
+    "data",
+    "frictionmap",
+    "ml_data_preparation",
+    "ml_handoff",
+    "synthetic_dataset"
+  ],
+  "classified_files": 170,
+  "verified_data_duplicates_removed": 4,
+  "cache_files_removed": 0,
+  "files_archived_then_removed": 165,
+  "retired_helpers": [
+    "scripts/organization/organize.py",
+    "scripts/organization/write_docs.py",
+    "scripts/organization/finalize.py",
+    "scripts/synthetic_generation/make_reports.py",
+    "scripts/synthetic_generation/reference.py",
+    "scripts/synthetic_generation/validate_package.py",
+    "scripts/organization/migrate_final.py",
+    "scripts/organization/adapt_paths.py",
+    "scripts/organization/update_cleanup_docs.py",
+    "scripts/preprocessing/load_final.py"
+  ],
+  "checkpoint": "archive/checkpoints/complete-before-cleanup.zip",
+  "all_pre_removal_gates_passed": true
+}

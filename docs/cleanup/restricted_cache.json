@@ -1,0 +1,7 @@
+{
+  "original": "synthetic_dataset",
+  "preserved_at": "archive/restricted_test_cache/legacy_synthetic_remainder",
+  "reason": "OS ACL denies reading/deleting nested generated unit-test cache; entire remaining ancestor renamed intact without altering permissions",
+  "unreadable_subtree": "test_runs/unit-25b2b9f1-5a3b-4039-ba71-1d372965c443",
+  "checkpoint_exception": "Unreadable generated cache is preserved as this reversible directory move; all readable original files are in the verified 9100-file ZIP"
+}

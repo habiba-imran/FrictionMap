@@ -1,0 +1,8 @@
+[
+  "scripts/organization/organize.py",
+  "scripts/organization/write_docs.py",
+  "scripts/organization/finalize.py",
+  "scripts/synthetic_generation/make_reports.py",
+  "scripts/synthetic_generation/reference.py",
+  "scripts/synthetic_generation/validate_package.py"
+]

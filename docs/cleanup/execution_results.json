@@ -1,0 +1,36 @@
+{
+  "build": "passed",
+  "backend": {
+    "passed": 29,
+    "failed": 0,
+    "seconds": 6.72,
+    "warning": "Starlette httpx deprecation"
+  },
+  "playwright": {
+    "startTime": "2026-11-07T09:17:46.541Z",
+    "duration": 86609.42400000001,
+    "expected": 10,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "research_verifier": "passed; original-source reconciliation and safe-column DUX reread, no regeneration",
+  "generator_checks": "deterministic plan assertions and TypeScript compilation passed; no generation",
+  "standalone_handoff": "passed outside package with PYTHONPATH cleared",
+  "research_entrypoints": "all three --help passed; Excel inspection uses research interpreter with openpyxl",
+  "models_trained": 0,
+  "post_removal_backend": {
+    "passed": 29,
+    "failed": 0,
+    "seconds": 7.08
+  },
+  "post_removal_browser": {
+    "startTime": "2026-11-07T09:24:29.538Z",
+    "duration": 84478.305,
+    "expected": 10,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "post_removal_data_and_transfer": "passed"
+}

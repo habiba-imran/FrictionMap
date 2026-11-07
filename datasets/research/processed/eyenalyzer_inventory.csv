@@ -1,0 +1,6 @@
+file,sheet,rows,columns,participants,tasks,duplicate_rows,bytes,sha256,purpose
+data\data\performance.xlsx,Sheet 1,533,7,41,13.0,0,29848,7e08718a595949282eb577a897feb8b186cf6aeb84fac118af780d995e788f0b,"One participant-subtask: graded outcome, duration, counts and reported difficulty."
+data\data\questionnaire.xlsx,Sheet 1,41,18,41,,0,13655,1c1b52dd0880e171cb609ff45f1eb0fdf837ab7a86dacb18c819835823cb4421,One participant: background and post-study SUS/UEQ scores; exclude from behavioral baseline.
+data\data\navigation_method.xlsx,Sheet 1,246,3,41,6.0,0,12323,800ffc496e27b0526a5655f57a41812e28f81d09c4864a090de42cc51a55fa2b,One participant-major-task: manually coded navigation choice; no event timestamps.
+data\data\dialog_boxes.xlsx,Sheet 1,546,5,41,11.0,42,21938,4ff57c213ded26c30059ffdf4a410bb81c2920a9f1f37f80cb10026b44493ccb,One manually coded dialog triggering; repeated rows can represent repeated occurrences.
+data\data\info_fields.xlsx,Sheet 1,188,5,36,11.0,2,14353,992fdba8e1ce7cd3ae3811ad4daa5b0c443529335227d5fec23213e700945b8a,One manually coded info-field triggering; repeated rows can represent repeated occurrences.

@@ -1,0 +1,1 @@
+{"name":"frictionmap-synthetic-generation","private":true,"type":"module","version":"1.0.0","scripts":{"test":"node test_plans.ts","pilot":"node run_generation.ts --stage pilot --attempts 50 --seed 20261107 --concurrency 4","final":"node run_generation.ts --stage final --attempts 500 --seed 20261219 --concurrency 6"}}

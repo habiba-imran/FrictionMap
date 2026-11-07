@@ -1,0 +1,534 @@
+participant_id,task_id,outcome_score,duration_ms,click_count,keypress_count,difficulty_raw,difficulty_ordinal_7,difficulty_binary,difficulty_binary_strict,source,task_attempt_id,clicks_per_second,keypresses_per_second
+P01,1A,correct,60305,17,27,rather easy,3,0,0,eyenalyzer_usability,P01_1A,0.2819003399386452,0.4477240693143189
+P01,1B,correct,184553,41,24,rather easy,3,0,0,eyenalyzer_usability,P01_1B,0.22215840436080692,0.1300439440160821
+P01,1C,correct,207282,49,65,very difficult,7,1,1,eyenalyzer_usability,P01_1C,0.23639293329859803,0.31358246253895655
+P01,2A,acceptable,152241,45,30,indecisive,4,0,0,eyenalyzer_usability,P01_2A,0.2955839754074132,0.19705598360494214
+P01,2B,correct,55302,14,2,very easy,1,0,0,eyenalyzer_usability,P01_2B,0.253155401251311,0.03616505732161585
+P01,3A,correct,36376,11,1,very easy,1,0,0,eyenalyzer_usability,P01_3A,0.3023971849571146,0.02749065317791951
+P01,3B,correct,20448,4,0,very easy,1,0,0,eyenalyzer_usability,P01_3B,0.19561815336463223,0.0
+P01,3C,correct,44528,15,0,easy,2,0,0,eyenalyzer_usability,P01_3C,0.3368666906216313,0.0
+P01,4A,correct,87002,20,0,indecisive,4,0,0,eyenalyzer_usability,P01_4A,0.22987977287878442,0.0
+P01,4B,correct,23294,7,0,very easy,1,0,0,eyenalyzer_usability,P01_4B,0.300506568214991,0.0
+P01,5A,correct,36782,12,0,easy,2,0,0,eyenalyzer_usability,P01_5A,0.3262465336305802,0.0
+P01,5B,correct,71807,25,0,indecisive,4,0,0,eyenalyzer_usability,P01_5B,0.3481554723077137,0.0
+P01,6,correct,34360,15,0,very easy,1,0,0,eyenalyzer_usability,P01_6,0.43655413271245636,0.0
+P02,1A,acceptable,215079,32,44,rather difficult,5,1,0,eyenalyzer_usability,P02_1A,0.14878254036888772,0.2045759930072206
+P02,1B,acceptable,128584,24,11,indecisive,4,0,0,eyenalyzer_usability,P02_1B,0.18664841659926584,0.08554719094133018
+P02,1C,acceptable,184881,47,40,rather difficult,5,1,0,eyenalyzer_usability,P02_1C,0.25421757779328324,0.21635538535598575
+P02,2A,correct,88483,29,16,easy,2,0,0,eyenalyzer_usability,P02_2A,0.3277465727879932,0.18082569533130657
+P02,2B,correct,80088,28,2,easy,2,0,0,eyenalyzer_usability,P02_2B,0.3496154230346619,0.024972530216761563
+P02,3A,correct,45511,12,1,very easy,1,0,0,eyenalyzer_usability,P02_3A,0.2636725187317352,0.021972709894311264
+P02,3B,correct,19167,4,0,very easy,1,0,0,eyenalyzer_usability,P02_3B,0.20869202274743046,0.0
+P02,3C,correct,31166,10,0,very easy,1,0,0,eyenalyzer_usability,P02_3C,0.3208624783417827,0.0
+P02,4A,correct,55403,20,0,very easy,1,0,0,eyenalyzer_usability,P02_4A,0.36099128206053827,0.0
+P02,4B,acceptable,52728,17,0,easy,2,0,0,eyenalyzer_usability,P02_4B,0.3224093460779851,0.0
+P02,5A,correct,52844,16,0,easy,2,0,0,eyenalyzer_usability,P02_5A,0.30277798804026945,0.0
+P02,5B,correct,57063,19,0,easy,2,0,0,eyenalyzer_usability,P02_5B,0.3329653190333491,0.0
+P02,6,correct,46451,18,0,easy,2,0,0,eyenalyzer_usability,P02_6,0.3875051129146843,0.0
+P03,1A,acceptable,338520,85,198,rather easy,3,0,0,eyenalyzer_usability,P03_1A,0.25109299302847693,0.5848989719957463
+P03,1B,acceptable,215352,37,31,rather difficult,5,1,0,eyenalyzer_usability,P03_1B,0.1718117314907686,0.1439503696274007
+P03,1C,acceptable,93687,32,32,indecisive,4,0,0,eyenalyzer_usability,P03_1C,0.3415628635776575,0.3415628635776575
+P03,2A,correct,160651,46,33,rather difficult,5,1,0,eyenalyzer_usability,P03_2A,0.2863349745722093,0.20541422088875885
+P03,2B,correct,137243,31,2,rather difficult,5,1,0,eyenalyzer_usability,P03_2B,0.2258767295964093,0.014572692232026407
+P03,3A,wrong,60522,17,1,rather easy,3,0,0,eyenalyzer_usability,P03_3A,0.2808895938666931,0.016522917286276067
+P03,3B,wrong,14367,7,0,rather difficult,5,1,0,eyenalyzer_usability,P03_3B,0.4872276745319134,0.0
+P03,3C,wrong,19493,7,0,easy,2,0,0,eyenalyzer_usability,P03_3C,0.3591032678397374,0.0
+P03,4A,correct,86095,23,0,rather easy,3,0,0,eyenalyzer_usability,P03_4A,0.2671467564899239,0.0
+P03,4B,acceptable,33843,11,0,rather easy,3,0,0,eyenalyzer_usability,P03_4B,0.3250302869130987,0.0
+P03,5A,correct,87080,23,0,rather easy,3,0,0,eyenalyzer_usability,P03_5A,0.26412494258153424,0.0
+P03,5B,wrong,15913,5,0,easy,2,0,0,eyenalyzer_usability,P03_5B,0.31420850876641737,0.0
+P03,6,wrong,26761,13,0,easy,2,0,0,eyenalyzer_usability,P03_6,0.48578154777474686,0.0
+P04,1A,correct,224522,36,29,difficult,6,1,1,eyenalyzer_usability,P04_1A,0.16034063477075744,0.12916328912088793
+P04,1B,correct,206777,50,31,rather difficult,5,1,0,eyenalyzer_usability,P04_1B,0.24180639045928706,0.149919962084758
+P04,1C,correct,224979,75,32,rather difficult,5,1,0,eyenalyzer_usability,P04_1C,0.3333644473484192,0.14223549753532552
+P04,2A,correct,123974,49,23,rather difficult,5,1,0,eyenalyzer_usability,P04_2A,0.39524416409892393,0.18552277090357655
+P04,2B,correct,64054,23,2,indecisive,4,0,0,eyenalyzer_usability,P04_2B,0.3590720329721797,0.031223655041059107
+P04,3A,correct,40455,13,1,easy,2,0,0,eyenalyzer_usability,P04_3A,0.32134470399209,0.02471882338400692
+P04,3B,correct,20446,6,0,easy,2,0,0,eyenalyzer_usability,P04_3B,0.29345593270077275,0.0
+P04,3C,correct,34684,10,0,rather easy,3,0,0,eyenalyzer_usability,P04_3C,0.28831737977165267,0.0
+P04,4A,correct,57963,23,0,indecisive,4,0,0,eyenalyzer_usability,P04_4A,0.39680485827165607,0.0
+P04,4B,correct,34049,12,0,indecisive,4,0,0,eyenalyzer_usability,P04_4B,0.3524332579517754,0.0
+P04,5A,correct,48328,18,0,indecisive,4,0,0,eyenalyzer_usability,P04_5A,0.37245489157424266,0.0
+P04,5B,correct,24403,12,0,rather easy,3,0,0,eyenalyzer_usability,P04_5B,0.49174281850592144,0.0
+P04,6,correct,27856,16,0,rather easy,3,0,0,eyenalyzer_usability,P04_6,0.5743825387708213,0.0
+P05,1A,acceptable,328651,54,87,rather difficult,5,1,0,eyenalyzer_usability,P05_1A,0.16430803496718402,0.26471850078046316
+P05,1B,acceptable,144173,29,11,easy,2,0,0,eyenalyzer_usability,P05_1B,0.20114723283832617,0.07629722624902027
+P05,1C,acceptable,142932,35,34,very easy,1,0,0,eyenalyzer_usability,P05_1C,0.24487168723588842,0.23787535331486304
+P05,2A,wrong,146042,50,17,rather easy,3,0,0,eyenalyzer_usability,P05_2A,0.34236726421166513,0.11640486983196614
+P05,2B,correct,221085,73,22,very difficult,7,1,1,eyenalyzer_usability,P05_2B,0.3301897460252844,0.0995092385281679
+P05,3A,correct,41202,16,1,very easy,1,0,0,eyenalyzer_usability,P05_3A,0.3883306635600214,0.024270666472501336
+P05,3B,correct,19607,5,0,very easy,1,0,0,eyenalyzer_usability,P05_3B,0.2550109654715153,0.0
+P05,3C,correct,26806,11,0,easy,2,0,0,eyenalyzer_usability,P05_3C,0.4103558904722823,0.0
+P05,4A,correct,73165,26,0,easy,2,0,0,eyenalyzer_usability,P05_4A,0.35536116995831335,0.0
+P05,4B,correct,29291,8,0,easy,2,0,0,eyenalyzer_usability,P05_4B,0.2731214366187566,0.0
+P05,5A,correct,53927,17,0,rather easy,3,0,0,eyenalyzer_usability,P05_5A,0.3152409739091735,0.0
+P05,5B,correct,29442,13,0,easy,2,0,0,eyenalyzer_usability,P05_5B,0.4415460906188438,0.0
+P05,6,correct,43451,14,0,easy,2,0,0,eyenalyzer_usability,P05_6,0.3222020206669582,0.0
+P06,1A,wrong,200843,31,76,rather easy,3,0,0,eyenalyzer_usability,P06_1A,0.15434941720647471,0.37840502282877675
+P06,1B,acceptable,138783,25,27,easy,2,0,0,eyenalyzer_usability,P06_1B,0.1801373367055043,0.19454832364194463
+P06,1C,acceptable,121407,43,57,easy,2,0,0,eyenalyzer_usability,P06_1C,0.3541805661947005,0.4694951691418123
+P06,2A,correct,145083,60,32,very easy,1,0,0,eyenalyzer_usability,P06_2A,0.41355637807324086,0.22056340163906177
+P06,2B,correct,43762,19,2,very easy,1,0,0,eyenalyzer_usability,P06_2B,0.43416662858187466,0.04570175037703944
+P06,3A,correct,41787,14,3,very easy,1,0,0,eyenalyzer_usability,P06_3A,0.3350324263526934,0.07179266278986288
+P06,3B,correct,12530,4,0,very easy,1,0,0,eyenalyzer_usability,P06_3B,0.3192338387869114,0.0
+P06,3C,correct,27410,13,0,very easy,1,0,0,eyenalyzer_usability,P06_3C,0.47427946005107624,0.0
+P06,4A,correct,40844,15,0,very easy,1,0,0,eyenalyzer_usability,P06_4A,0.36725100381941045,0.0
+P06,4B,correct,25247,7,0,very easy,1,0,0,eyenalyzer_usability,P06_4B,0.2772606646334218,0.0
+P06,5A,wrong,79805,21,0,very easy,1,0,0,eyenalyzer_usability,P06_5A,0.26314140718000123,0.0
+P06,5B,correct,145839,41,0,easy,2,0,0,eyenalyzer_usability,P06_5B,0.2811319331591687,0.0
+P06,6,correct,18542,5,0,very easy,1,0,0,eyenalyzer_usability,P06_6,0.2696580735627224,0.0
+P07,1A,acceptable,297815,51,89,indecisive,4,0,0,eyenalyzer_usability,P07_1A,0.17124725081006664,0.29884324160972414
+P07,1B,acceptable,262891,59,9,rather difficult,5,1,0,eyenalyzer_usability,P07_1B,0.2244276144866123,0.03423472085389001
+P07,1C,acceptable,141690,39,35,easy,2,0,0,eyenalyzer_usability,P07_1C,0.2752487825534618,0.24701813818900417
+P07,2A,correct,148136,35,28,very easy,1,0,0,eyenalyzer_usability,P07_2A,0.23626937408867527,0.18901549927094022
+P07,2B,correct,88328,26,2,rather easy,3,0,0,eyenalyzer_usability,P07_2B,0.2943573951634816,0.02264287655103704
+P07,3A,correct,47056,12,1,easy,2,0,0,eyenalyzer_usability,P07_3A,0.2550153009180551,0.02125127507650459
+P07,3B,correct,19484,8,0,very easy,1,0,0,eyenalyzer_usability,P07_3B,0.4105933073290905,0.0
+P07,3C,correct,37772,9,0,easy,2,0,0,eyenalyzer_usability,P07_3C,0.23827173567722124,0.0
+P07,4A,correct,110412,26,0,indecisive,4,0,0,eyenalyzer_usability,P07_4A,0.23548165054523057,0.0
+P07,4B,correct,25125,6,0,easy,2,0,0,eyenalyzer_usability,P07_4B,0.23880597014925373,0.0
+P07,5A,correct,50953,16,0,easy,2,0,0,eyenalyzer_usability,P07_5A,0.31401487645477205,0.0
+P07,5B,correct,28037,10,0,rather easy,3,0,0,eyenalyzer_usability,P07_5B,0.3566715411777294,0.0
+P07,6,correct,40285,13,0,easy,2,0,0,eyenalyzer_usability,P07_6,0.32270075710562246,0.0
+P08,1A,acceptable,190206,31,98,easy,2,0,0,eyenalyzer_usability,P08_1A,0.16298118881633597,0.5152308549677718
+P08,1B,acceptable,176729,32,34,rather easy,3,0,0,eyenalyzer_usability,P08_1B,0.18106818914835707,0.1923849509701294
+P08,1C,acceptable,171476,33,65,indecisive,4,0,0,eyenalyzer_usability,P08_1C,0.19244675639739672,0.37906179290396325
+P08,2A,correct,212605,56,32,rather easy,3,0,0,eyenalyzer_usability,P08_2A,0.26339926154135607,0.15051386373791775
+P08,2B,wrong,63731,12,2,easy,2,0,0,eyenalyzer_usability,P08_2B,0.18829141234250207,0.03138190205708368
+P08,3A,correct,100321,24,1,rather easy,3,0,0,eyenalyzer_usability,P08_3A,0.2392320650711217,0.009968002711296737
+P08,3B,correct,33413,4,0,very easy,1,0,0,eyenalyzer_usability,P08_3B,0.11971388381767577,0.0
+P08,3C,correct,44444,19,0,easy,2,0,0,eyenalyzer_usability,P08_3C,0.4275042750427504,0.0
+P08,4A,correct,71678,23,0,very easy,1,0,0,eyenalyzer_usability,P08_4A,0.32087948882502304,0.0
+P08,4B,acceptable,42640,11,0,very easy,1,0,0,eyenalyzer_usability,P08_4B,0.2579737335834897,0.0
+P08,5A,correct,72374,19,0,rather easy,3,0,0,eyenalyzer_usability,P08_5A,0.2625252162378755,0.0
+P08,5B,correct,30896,7,0,easy,2,0,0,eyenalyzer_usability,P08_5B,0.22656654583117555,0.0
+P08,6,correct,66164,18,0,easy,2,0,0,eyenalyzer_usability,P08_6,0.2720512665497854,0.0
+P09,1A,acceptable,70124,16,35,indecisive,4,0,0,eyenalyzer_usability,P09_1A,0.22816724659175178,0.499115851919457
+P09,1B,acceptable,64818,18,11,rather difficult,5,1,0,eyenalyzer_usability,P09_1B,0.27770063871146905,0.16970594587923107
+P09,1C,acceptable,73857,26,57,rather difficult,5,1,0,eyenalyzer_usability,P09_1C,0.3520316286878698,0.7717616475080222
+P09,2A,correct,241485,73,16,indecisive,4,0,0,eyenalyzer_usability,P09_2A,0.3022962088742572,0.06625670331490568
+P09,2B,correct,36103,10,2,very difficult,7,1,1,eyenalyzer_usability,P09_2B,0.2769852920809905,0.055397058416198096
+P09,3A,correct,48329,13,1,easy,2,0,0,eyenalyzer_usability,P09_3A,0.26898963355335304,0.02069151027333485
+P09,3B,correct,32445,9,0,very easy,1,0,0,eyenalyzer_usability,P09_3B,0.27739251040221913,0.0
+P09,3C,correct,37064,11,0,easy,2,0,0,eyenalyzer_usability,P09_3C,0.2967839412907403,0.0
+P09,4A,correct,71128,18,0,easy,2,0,0,eyenalyzer_usability,P09_4A,0.25306489708694185,0.0
+P09,4B,acceptable,42976,9,0,easy,2,0,0,eyenalyzer_usability,P09_4B,0.2094192107222636,0.0
+P09,5A,correct,116542,22,0,rather easy,3,0,0,eyenalyzer_usability,P09_5A,0.18877314616189872,0.0
+P09,5B,correct,47122,15,0,easy,2,0,0,eyenalyzer_usability,P09_5B,0.31832265183990494,0.0
+P09,6,correct,38739,13,0,very easy,1,0,0,eyenalyzer_usability,P09_6,0.33557913214073676,0.0
+P10,1A,acceptable,170932,31,33,rather difficult,5,1,0,eyenalyzer_usability,P10_1A,0.18135866894437555,0.19305922823110946
+P10,1B,acceptable,134402,29,11,rather difficult,5,1,0,eyenalyzer_usability,P10_1B,0.2157705986518058,0.08184402017827117
+P10,1C,acceptable,124603,33,19,indecisive,4,0,0,eyenalyzer_usability,P10_1C,0.26484113544617705,0.15248429010537468
+P10,2A,acceptable,105242,29,32,rather easy,3,0,0,eyenalyzer_usability,P10_2A,0.2755553866327132,0.30406111628437316
+P10,2B,correct,51366,13,2,indecisive,4,0,0,eyenalyzer_usability,P10_2B,0.25308569871120973,0.038936261340186115
+P10,3A,correct,40241,12,1,rather easy,3,0,0,eyenalyzer_usability,P10_3A,0.29820332496707336,0.02485027708058945
+P10,3B,correct,17643,4,0,rather easy,3,0,0,eyenalyzer_usability,P10_3B,0.22671881199342514,0.0
+P10,3C,correct,31001,13,0,rather easy,3,0,0,eyenalyzer_usability,P10_3C,0.41934131157059445,0.0
+P10,4A,correct,100766,36,0,easy,2,0,0,eyenalyzer_usability,P10_4A,0.357263362642161,0.0
+P10,4B,borderline,24128,8,0,rather easy,3,0,0,eyenalyzer_usability,P10_4B,0.33156498673740054,0.0
+P10,5A,correct,48481,18,0,difficult,6,1,1,eyenalyzer_usability,P10_5A,0.37127947030795566,0.0
+P10,5B,correct,45482,15,0,difficult,6,1,1,eyenalyzer_usability,P10_5B,0.3298008003166088,0.0
+P10,6,correct,50415,25,0,difficult,6,1,1,eyenalyzer_usability,P10_6,0.49588416145988296,0.0
+P11,1A,correct,117076,24,34,indecisive,4,0,0,eyenalyzer_usability,P11_1A,0.20499504595305615,0.2904096484334962
+P11,1B,correct,118898,31,23,rather easy,3,0,0,eyenalyzer_usability,P11_1B,0.26072768255143064,0.19344311931235178
+P11,1C,acceptable,78123,29,38,indecisive,4,0,0,eyenalyzer_usability,P11_1C,0.3712095029632758,0.4864124521587752
+P11,2A,acceptable,128890,46,31,indecisive,4,0,0,eyenalyzer_usability,P11_2A,0.3568934750562496,0.2405151679726899
+P11,2B,correct,44823,14,2,easy,2,0,0,eyenalyzer_usability,P11_2B,0.3123396470561988,0.044619949579456974
+P11,3A,correct,33097,17,1,rather easy,3,0,0,eyenalyzer_usability,P11_3A,0.5136417197933347,0.03021421881137263
+P11,3B,correct,19250,4,0,very easy,1,0,0,eyenalyzer_usability,P11_3B,0.2077922077922078,0.0
+P11,3C,correct,39424,15,0,rather easy,3,0,0,eyenalyzer_usability,P11_3C,0.3804788961038961,0.0
+P11,4A,correct,46010,16,0,rather easy,3,0,0,eyenalyzer_usability,P11_4A,0.3477504890241252,0.0
+P11,4B,correct,68400,21,0,indecisive,4,0,0,eyenalyzer_usability,P11_4B,0.3070175438596491,0.0
+P11,5A,correct,77689,22,0,indecisive,4,0,0,eyenalyzer_usability,P11_5A,0.2831803730257823,0.0
+P11,5B,correct,43493,13,0,rather easy,3,0,0,eyenalyzer_usability,P11_5B,0.2988986733497344,0.0
+P11,6,correct,55260,16,0,indecisive,4,0,0,eyenalyzer_usability,P11_6,0.2895403546869345,0.0
+P12,1A,correct,171864,26,39,easy,2,0,0,eyenalyzer_usability,P12_1A,0.15128240934692547,0.22692361402038821
+P12,1B,correct,216563,56,27,rather easy,3,0,0,eyenalyzer_usability,P12_1B,0.25858526156360967,0.12467503682531181
+P12,1C,correct,83293,26,32,very easy,1,0,0,eyenalyzer_usability,P12_1C,0.3121510811232636,0.38418594599786293
+P12,2A,correct,130497,42,28,easy,2,0,0,eyenalyzer_usability,P12_2A,0.3218464792294075,0.2145643194862717
+P12,2B,correct,56984,14,2,very easy,1,0,0,eyenalyzer_usability,P12_2B,0.24568299873648744,0.035097571248069635
+P12,3A,correct,58614,19,1,very easy,1,0,0,eyenalyzer_usability,P12_3A,0.32415463882348927,0.017060770464394172
+P12,3B,correct,17645,7,0,very easy,1,0,0,eyenalyzer_usability,P12_3B,0.3967129498441485,0.0
+P12,3C,correct,19204,9,0,very easy,1,0,0,eyenalyzer_usability,P12_3C,0.4686523640908144,0.0
+P12,4A,correct,42981,18,0,very easy,1,0,0,eyenalyzer_usability,P12_4A,0.4187896977734348,0.0
+P12,4B,correct,51105,13,0,easy,2,0,0,eyenalyzer_usability,P12_4B,0.2543782408766266,0.0
+P12,5A,correct,56358,17,0,easy,2,0,0,eyenalyzer_usability,P12_5A,0.3016430675325597,0.0
+P12,5B,correct,71091,29,0,easy,2,0,0,eyenalyzer_usability,P12_5B,0.40792786709991424,0.0
+P12,6,correct,31641,16,0,very easy,1,0,0,eyenalyzer_usability,P12_6,0.5056730191839702,0.0
+P13,1A,correct,317617,38,57,rather difficult,5,1,0,eyenalyzer_usability,P13_1A,0.11964095120853102,0.17946142681279653
+P13,1B,correct,187569,41,17,rather difficult,5,1,0,eyenalyzer_usability,P13_1B,0.21858622693515453,0.0906333136072592
+P13,1C,correct,147695,35,32,indecisive,4,0,0,eyenalyzer_usability,P13_1C,0.23697484681268832,0.21666271708588647
+P13,2A,correct,242414,61,68,difficult,6,1,1,eyenalyzer_usability,P13_2A,0.25163563160543534,0.2805118516257312
+P13,2B,correct,102525,22,2,indecisive,4,0,0,eyenalyzer_usability,P13_2B,0.21458180931480125,0.019507437210436476
+P13,3A,correct,61297,14,1,indecisive,4,0,0,eyenalyzer_usability,P13_3A,0.22839616946995775,0.016314012104996983
+P13,3B,correct,23735,6,0,indecisive,4,0,0,eyenalyzer_usability,P13_3B,0.25279123657046554,0.0
+P13,3C,correct,42005,13,0,indecisive,4,0,0,eyenalyzer_usability,P13_3C,0.30948696583740026,0.0
+P13,4A,correct,53847,14,0,indecisive,4,0,0,eyenalyzer_usability,P13_4A,0.25999591434991737,0.0
+P13,4B,correct,50325,14,0,rather easy,3,0,0,eyenalyzer_usability,P13_4B,0.27819175360158965,0.0
+P13,5A,correct,50496,20,0,easy,2,0,0,eyenalyzer_usability,P13_5A,0.3960709759188846,0.0
+P13,5B,correct,35376,13,0,rather easy,3,0,0,eyenalyzer_usability,P13_5B,0.36748077792853917,0.0
+P13,6,correct,40740,17,0,indecisive,4,0,0,eyenalyzer_usability,P13_6,0.41728031418753064,0.0
+P14,1A,correct,148882,35,38,easy,2,0,0,eyenalyzer_usability,P14_1A,0.23508550395615319,0.2552356900095377
+P14,1B,correct,203939,51,17,indecisive,4,0,0,eyenalyzer_usability,P14_1B,0.2500747772618283,0.08335825908727611
+P14,1C,correct,110889,32,47,indecisive,4,0,0,eyenalyzer_usability,P14_1C,0.2885768651534417,0.42384727069411754
+P14,2A,acceptable,114367,40,13,rather easy,3,0,0,eyenalyzer_usability,P14_2A,0.3497512394309547,0.11366915281506028
+P14,2B,correct,39958,19,2,easy,2,0,0,eyenalyzer_usability,P14_2B,0.47549927423794985,0.05005255518294209
+P14,3A,correct,27374,12,1,very easy,1,0,0,eyenalyzer_usability,P14_3A,0.43837217797910427,0.036531014831592025
+P14,3B,correct,24410,8,0,very easy,1,0,0,eyenalyzer_usability,P14_3B,0.3277345350266284,0.0
+P14,3C,correct,31991,9,0,very easy,1,0,0,eyenalyzer_usability,P14_3C,0.2813291238160733,0.0
+P14,4A,correct,36375,12,0,very easy,1,0,0,eyenalyzer_usability,P14_4A,0.32989690721649484,0.0
+P14,4B,correct,27519,11,0,very easy,1,0,0,eyenalyzer_usability,P14_4B,0.39972382717395255,0.0
+P14,5A,correct,37975,15,0,easy,2,0,0,eyenalyzer_usability,P14_5A,0.39499670836076367,0.0
+P14,5B,correct,28921,8,0,easy,2,0,0,eyenalyzer_usability,P14_5B,0.2766156080356834,0.0
+P14,6,correct,25423,14,0,easy,2,0,0,eyenalyzer_usability,P14_6,0.550682452896983,0.0
+P15,1A,acceptable,165692,34,39,very easy,1,0,0,eyenalyzer_usability,P15_1A,0.20520000965647103,0.2353764816647756
+P15,1B,correct,236402,60,21,easy,2,0,0,eyenalyzer_usability,P15_1B,0.2538049593489057,0.08883173577211699
+P15,1C,acceptable,126926,45,17,easy,2,0,0,eyenalyzer_usability,P15_1C,0.3545372894442431,0.13393630934560294
+P15,2A,correct,234288,62,44,rather easy,3,0,0,eyenalyzer_usability,P15_2A,0.26463156457010173,0.18780304582394317
+P15,2B,correct,62442,29,2,very easy,1,0,0,eyenalyzer_usability,P15_2B,0.4644309919605394,0.03202972358348547
+P15,3A,correct,69053,18,1,rather easy,3,0,0,eyenalyzer_usability,P15_3A,0.26066934094101635,0.014481630052278685
+P15,3B,correct,15486,4,0,easy,2,0,0,eyenalyzer_usability,P15_3B,0.2582978173834431,0.0
+P15,3C,wrong,27647,11,0,easy,2,0,0,eyenalyzer_usability,P15_3C,0.39787318696422763,0.0
+P15,4A,correct,73766,23,0,very easy,1,0,0,eyenalyzer_usability,P15_4A,0.3117967627362199,0.0
+P15,4B,correct,55067,14,0,easy,2,0,0,eyenalyzer_usability,P15_4B,0.25423574917827374,0.0
+P15,5A,correct,75781,21,0,easy,2,0,0,eyenalyzer_usability,P15_5A,0.2771143162534144,0.0
+P15,5B,correct,58442,22,0,very easy,1,0,0,eyenalyzer_usability,P15_5B,0.37644160021902057,0.0
+P15,6,correct,50010,16,0,very easy,1,0,0,eyenalyzer_usability,P15_6,0.31993601279744055,0.0
+P16,1A,acceptable,152008,28,33,easy,2,0,0,eyenalyzer_usability,P16_1A,0.18420083153518235,0.2170938371664649
+P16,1B,acceptable,211125,31,13,rather easy,3,0,0,eyenalyzer_usability,P16_1B,0.14683244523386618,0.0615748963883955
+P16,1C,acceptable,220243,41,65,easy,2,0,0,eyenalyzer_usability,P16_1C,0.18615801637282456,0.29512856254228287
+P16,2A,correct,133753,32,16,easy,2,0,0,eyenalyzer_usability,P16_2A,0.23924697016141697,0.11962348508070848
+P16,2B,correct,88170,36,2,easy,2,0,0,eyenalyzer_usability,P16_2B,0.40830214358625383,0.022683452421458545
+P16,3A,correct,57439,14,1,easy,2,0,0,eyenalyzer_usability,P16_3A,0.24373683385852818,0.017409773847037728
+P16,3B,correct,33660,4,0,easy,2,0,0,eyenalyzer_usability,P16_3B,0.11883541295306002,0.0
+P16,3C,correct,40773,12,0,easy,2,0,0,eyenalyzer_usability,P16_3C,0.2943124126260025,0.0
+P16,4A,correct,67121,18,0,easy,2,0,0,eyenalyzer_usability,P16_4A,0.2681724050595194,0.0
+P16,4B,correct,40383,7,0,easy,2,0,0,eyenalyzer_usability,P16_4B,0.17334026694401108,0.0
+P16,5A,correct,80401,17,0,easy,2,0,0,eyenalyzer_usability,P16_5A,0.2114401562169625,0.0
+P16,5B,correct,58107,17,0,easy,2,0,0,eyenalyzer_usability,P16_5B,0.29256371865696046,0.0
+P16,6,correct,60170,20,0,easy,2,0,0,eyenalyzer_usability,P16_6,0.33239155725444575,0.0
+P17,1A,correct,264496,37,61,indecisive,4,0,0,eyenalyzer_usability,P17_1A,0.1398886939689069,0.23062730627306274
+P17,1B,acceptable,136934,25,11,rather easy,3,0,0,eyenalyzer_usability,P17_1B,0.1825697051134123,0.08033067024990141
+P17,1C,acceptable,169410,33,22,difficult,6,1,1,eyenalyzer_usability,P17_1C,0.19479369576766425,0.1298624638451095
+P17,2A,correct,254846,61,20,difficult,6,1,1,eyenalyzer_usability,P17_2A,0.23936024108677398,0.07847876756943409
+P17,2B,correct,60500,10,4,indecisive,4,0,0,eyenalyzer_usability,P17_2B,0.1652892561983471,0.06611570247933884
+P17,3A,correct,49014,12,1,easy,2,0,0,eyenalyzer_usability,P17_3A,0.24482800832415227,0.02040233402701269
+P17,3B,correct,16532,4,0,easy,2,0,0,eyenalyzer_usability,P17_3B,0.24195499637067505,0.0
+P17,3C,correct,66009,15,2,rather easy,3,0,0,eyenalyzer_usability,P17_3C,0.22724173976275963,0.030298898635034616
+P17,4A,correct,80170,20,0,indecisive,4,0,0,eyenalyzer_usability,P17_4A,0.24946987651241112,0.0
+P17,4B,correct,32044,8,0,easy,2,0,0,eyenalyzer_usability,P17_4B,0.24965672200724007,0.0
+P17,5A,correct,59927,16,0,rather easy,3,0,0,eyenalyzer_usability,P17_5A,0.2669915063327048,0.0
+P17,5B,correct,56137,17,0,indecisive,4,0,0,eyenalyzer_usability,P17_5B,0.30283057519995726,0.0
+P17,6,correct,44840,15,0,rather easy,3,0,0,eyenalyzer_usability,P17_6,0.33452274754683314,0.0
+P18,1A,correct,267336,62,32,indecisive,4,0,0,eyenalyzer_usability,P18_1A,0.23191788610587424,0.1196995541191609
+P18,1B,acceptable,155298,41,11,rather difficult,5,1,0,eyenalyzer_usability,P18_1B,0.26400855130136897,0.07083156254426973
+P18,1C,acceptable,164244,51,30,rather difficult,5,1,0,eyenalyzer_usability,P18_1C,0.31051362606853217,0.18265507415796012
+P18,2A,acceptable,175724,53,30,rather easy,3,0,0,eyenalyzer_usability,P18_2A,0.3016093419225604,0.17072226901277004
+P18,2B,wrong,67541,18,2,easy,2,0,0,eyenalyzer_usability,P18_2B,0.2665047896833035,0.02961164329814483
+P18,3A,correct,55239,18,1,easy,2,0,0,eyenalyzer_usability,P18_3A,0.3258567316569815,0.018103151758721195
+P18,3B,correct,20602,4,0,easy,2,0,0,eyenalyzer_usability,P18_3B,0.19415590719347636,0.0
+P18,3C,correct,35180,14,0,very easy,1,0,0,eyenalyzer_usability,P18_3C,0.3979533826037521,0.0
+P18,4A,correct,173607,48,9,rather easy,3,0,0,eyenalyzer_usability,P18_4A,0.2764865472014377,0.051841227600269574
+P18,4B,correct,87885,22,0,easy,2,0,0,eyenalyzer_usability,P18_4B,0.25032713204756213,0.0
+P18,5A,correct,72968,22,0,rather easy,3,0,0,eyenalyzer_usability,P18_5A,0.30150202828637207,0.0
+P18,5B,correct,71726,13,0,indecisive,4,0,0,eyenalyzer_usability,P18_5B,0.18124529459331346,0.0
+P18,6,correct,51246,19,0,easy,2,0,0,eyenalyzer_usability,P18_6,0.37076064473324744,0.0
+P19,1A,acceptable,316209,31,66,difficult,6,1,1,eyenalyzer_usability,P19_1A,0.09803642527568791,0.20872271187727104
+P19,1B,acceptable,188922,25,11,rather difficult,5,1,0,eyenalyzer_usability,P19_1B,0.13232974455066113,0.05822508760229089
+P19,1C,acceptable,169665,39,48,indecisive,4,0,0,eyenalyzer_usability,P19_1C,0.22986473344531871,0.2829104411634692
+P19,2A,correct,179483,53,32,rather easy,3,0,0,eyenalyzer_usability,P19_2A,0.29529259038460465,0.1782898658925915
+P19,2B,correct,89206,20,2,easy,2,0,0,eyenalyzer_usability,P19_2B,0.22420016590812275,0.022420016590812275
+P19,3A,wrong,41894,15,1,easy,2,0,0,eyenalyzer_usability,P19_3A,0.3580464983052466,0.023869766553683107
+P19,3B,wrong,23694,4,0,very easy,1,0,0,eyenalyzer_usability,P19_3B,0.1688191103232886,0.0
+P19,3C,wrong,52733,16,0,easy,2,0,0,eyenalyzer_usability,P19_3C,0.30341531868090194,0.0
+P19,4A,correct,82286,17,0,easy,2,0,0,eyenalyzer_usability,P19_4A,0.20659650487324696,0.0
+P19,4B,correct,90803,29,0,rather easy,3,0,0,eyenalyzer_usability,P19_4B,0.31937270795017786,0.0
+P19,5A,correct,34857,17,0,easy,2,0,0,eyenalyzer_usability,P19_5A,0.48770691683162637,0.0
+P19,5B,correct,33086,11,0,rather easy,3,0,0,eyenalyzer_usability,P19_5B,0.3324669044308771,0.0
+P19,6,correct,37371,13,0,easy,2,0,0,eyenalyzer_usability,P19_6,0.3478633164753418,0.0
+P20,1A,acceptable,76048,20,48,very easy,1,0,0,eyenalyzer_usability,P20_1A,0.26299179465600675,0.6311803071744161
+P20,1B,correct,153486,45,17,rather easy,3,0,0,eyenalyzer_usability,P20_1B,0.2931863492435792,0.11075928749201883
+P20,1C,acceptable,102168,41,30,indecisive,4,0,0,eyenalyzer_usability,P20_1C,0.40129981990447106,0.2936340145642471
+P20,2A,correct,71842,37,16,easy,2,0,0,eyenalyzer_usability,P20_2A,0.5150190696250104,0.22271094902703154
+P20,2B,wrong,35162,22,2,easy,2,0,0,eyenalyzer_usability,P20_2B,0.6256754450827599,0.05687958591661453
+P20,3A,correct,27016,15,1,very easy,1,0,0,eyenalyzer_usability,P20_3A,0.5552265324252296,0.03701510216168197
+P20,3B,correct,13101,4,0,very easy,1,0,0,eyenalyzer_usability,P20_3B,0.305320204564537,0.0
+P20,3C,correct,24322,9,8,very easy,1,0,0,eyenalyzer_usability,P20_3C,0.3700353589342982,0.3289203190527095
+P20,4A,correct,35045,17,0,easy,2,0,0,eyenalyzer_usability,P20_4A,0.48509059780282493,0.0
+P20,4B,correct,25223,12,0,easy,2,0,0,eyenalyzer_usability,P20_4B,0.4757562542124252,0.0
+P20,5A,correct,38650,13,0,easy,2,0,0,eyenalyzer_usability,P20_5A,0.33635187580853815,0.0
+P20,5B,correct,43103,23,0,rather easy,3,0,0,eyenalyzer_usability,P20_5B,0.5336055494977148,0.0
+P20,6,correct,24767,15,0,easy,2,0,0,eyenalyzer_usability,P20_6,0.6056446077441757,0.0
+P21,1A,wrong,95444,44,22,very easy,1,0,0,eyenalyzer_usability,P21_1A,0.46100331084195967,0.23050165542097983
+P21,1B,correct,136250,49,26,very easy,1,0,0,eyenalyzer_usability,P21_1B,0.3596330275229358,0.1908256880733945
+P21,1C,correct,186172,68,40,rather easy,3,0,0,eyenalyzer_usability,P21_1C,0.3652536364222332,0.21485508024837247
+P21,2A,correct,126094,47,20,very easy,1,0,0,eyenalyzer_usability,P21_2A,0.3727377987850334,0.158611829270227
+P21,2B,correct,45962,19,2,very easy,1,0,0,eyenalyzer_usability,P21_2B,0.41338497019276793,0.04351420738871241
+P21,3A,correct,61490,22,2,very easy,1,0,0,eyenalyzer_usability,P21_3A,0.35778175313059035,0.03252561392096276
+P21,3B,correct,18682,4,0,very easy,1,0,0,eyenalyzer_usability,P21_3B,0.21410983834707206,0.0
+P21,3C,correct,38082,25,0,easy,2,0,0,eyenalyzer_usability,P21_3C,0.6564781261488367,0.0
+P21,4A,correct,52424,19,0,very easy,1,0,0,eyenalyzer_usability,P21_4A,0.362429421638944,0.0
+P21,4B,acceptable,33568,10,0,very easy,1,0,0,eyenalyzer_usability,P21_4B,0.2979027645376549,0.0
+P21,5A,correct,50695,19,0,rather easy,3,0,0,eyenalyzer_usability,P21_5A,0.37479041325574514,0.0
+P21,5B,correct,22367,9,0,rather easy,3,0,0,eyenalyzer_usability,P21_5B,0.4023785040461394,0.0
+P21,6,correct,36365,17,0,easy,2,0,0,eyenalyzer_usability,P21_6,0.4674824694073972,0.0
+P22,1A,acceptable,177761,74,89,easy,2,0,0,eyenalyzer_usability,P22_1A,0.41628928730148906,0.5006722509436828
+P22,1B,acceptable,105645,25,15,rather easy,3,0,0,eyenalyzer_usability,P22_1B,0.23664158265890484,0.14198494959534289
+P22,1C,acceptable,87325,35,37,easy,2,0,0,eyenalyzer_usability,P22_1C,0.40080160320641284,0.423704551961065
+P22,2A,correct,66449,32,26,very easy,1,0,0,eyenalyzer_usability,P22_2A,0.4815723336694307,0.39127752110641245
+P22,2B,correct,57025,19,2,easy,2,0,0,eyenalyzer_usability,P22_2B,0.33318719859710655,0.035072336694432264
+P22,3A,correct,27613,14,1,very easy,1,0,0,eyenalyzer_usability,P22_3A,0.5070075688987071,0.03621482634990765
+P22,3B,correct,13884,8,0,very easy,1,0,0,eyenalyzer_usability,P22_3B,0.5762028233938347,0.0
+P22,3C,correct,19400,14,0,easy,2,0,0,eyenalyzer_usability,P22_3C,0.7216494845360826,0.0
+P22,4A,correct,40363,18,0,easy,2,0,0,eyenalyzer_usability,P22_4A,0.4459529767361197,0.0
+P22,4B,correct,38580,23,0,easy,2,0,0,eyenalyzer_usability,P22_4B,0.5961638154484189,0.0
+P22,5A,correct,46280,19,0,easy,2,0,0,eyenalyzer_usability,P22_5A,0.4105445116681072,0.0
+P22,5B,correct,32121,8,0,easy,2,0,0,eyenalyzer_usability,P22_5B,0.24905824849786742,0.0
+P22,6,correct,35000,17,0,easy,2,0,0,eyenalyzer_usability,P22_6,0.4857142857142857,0.0
+P23,1A,acceptable,198124,31,52,rather easy,3,0,0,eyenalyzer_usability,P23_1A,0.1564676667137752,0.2624618925521391
+P23,1B,correct,209986,45,17,rather easy,3,0,0,eyenalyzer_usability,P23_1B,0.21430000095244445,0.08095777813759013
+P23,1C,correct,191972,44,34,indecisive,4,0,0,eyenalyzer_usability,P23_1C,0.22920009168003666,0.1771091617527556
+P23,2A,correct,135929,39,17,easy,2,0,0,eyenalyzer_usability,P23_2A,0.28691449212456505,0.12506529143891296
+P23,2B,correct,83125,19,2,easy,2,0,0,eyenalyzer_usability,P23_2B,0.22857142857142856,0.02406015037593985
+P23,3A,correct,50243,14,2,easy,2,0,0,eyenalyzer_usability,P23_3A,0.2786457815019007,0.03980654021455725
+P23,3B,correct,18883,5,0,very easy,1,0,0,eyenalyzer_usability,P23_3B,0.2647884340412011,0.0
+P23,3C,correct,63571,21,0,easy,2,0,0,eyenalyzer_usability,P23_3C,0.3303393056582404,0.0
+P23,4A,correct,68715,14,0,easy,2,0,0,eyenalyzer_usability,P23_4A,0.20374008586189332,0.0
+P23,4B,correct,49406,23,0,easy,2,0,0,eyenalyzer_usability,P23_4B,0.4655305023681334,0.0
+P23,5A,correct,51648,14,0,easy,2,0,0,eyenalyzer_usability,P23_5A,0.27106567534076825,0.0
+P23,5B,correct,89864,24,0,easy,2,0,0,eyenalyzer_usability,P23_5B,0.26707023947298136,0.0
+P23,6,correct,47462,15,0,easy,2,0,0,eyenalyzer_usability,P23_6,0.3160423075302347,0.0
+P24,1A,acceptable,148986,27,75,very easy,1,0,0,eyenalyzer_usability,P24_1A,0.18122508155128672,0.5034030043091298
+P24,1B,acceptable,171843,43,13,rather easy,3,0,0,eyenalyzer_usability,P24_1B,0.2502284061614381,0.07565044837438825
+P24,1C,correct,107491,36,34,indecisive,4,0,0,eyenalyzer_usability,P24_1C,0.33491176005433015,0.3163055511624229
+P24,2A,acceptable,129603,38,58,easy,2,0,0,eyenalyzer_usability,P24_2A,0.2932030894346581,0.44752050492658346
+P24,2B,correct,103046,25,2,easy,2,0,0,eyenalyzer_usability,P24_2B,0.24261009646177434,0.019408807716941947
+P24,3A,correct,50893,15,1,rather easy,3,0,0,eyenalyzer_usability,P24_3A,0.29473601477609884,0.019649067651739925
+P24,3B,correct,20973,8,0,easy,2,0,0,eyenalyzer_usability,P24_3B,0.3814428074190626,0.0
+P24,3C,correct,32575,11,0,easy,2,0,0,eyenalyzer_usability,P24_3C,0.3376822716807367,0.0
+P24,4A,correct,99085,42,0,easy,2,0,0,eyenalyzer_usability,P24_4A,0.4238784881667256,0.0
+P24,4B,correct,32802,11,0,rather easy,3,0,0,eyenalyzer_usability,P24_4B,0.335345405767941,0.0
+P24,5A,correct,76321,31,0,rather easy,3,0,0,eyenalyzer_usability,P24_5A,0.4061791643191258,0.0
+P24,5B,correct,16802,6,0,rather easy,3,0,0,eyenalyzer_usability,P24_5B,0.35710034519700035,0.0
+P24,6,correct,52964,17,0,rather easy,3,0,0,eyenalyzer_usability,P24_6,0.32097273619817235,0.0
+P25,1A,correct,94615,32,41,easy,2,0,0,eyenalyzer_usability,P25_1A,0.3382127569624267,0.4333350948581092
+P25,1B,acceptable,118894,42,39,rather easy,3,0,0,eyenalyzer_usability,P25_1B,0.3532558413376621,0.32802328124211483
+P25,1C,acceptable,86102,29,84,easy,2,0,0,eyenalyzer_usability,P25_1C,0.33680983020138905,0.9755870943764372
+P25,2A,correct,113446,50,17,easy,2,0,0,eyenalyzer_usability,P25_2A,0.44073832484177494,0.1498510304462035
+P25,2B,correct,44633,17,2,very easy,1,0,0,eyenalyzer_usability,P25_2B,0.3808840992091053,0.04480989402460063
+P25,3A,correct,29046,15,1,very easy,1,0,0,eyenalyzer_usability,P25_3A,0.516422226812642,0.03442814845417613
+P25,3B,correct,8655,4,0,very easy,1,0,0,eyenalyzer_usability,P25_3B,0.4621606008087811,0.0
+P25,3C,correct,32367,11,0,easy,2,0,0,eyenalyzer_usability,P25_3C,0.33985231871968363,0.0
+P25,4A,correct,55218,25,0,easy,2,0,0,eyenalyzer_usability,P25_4A,0.45275091455684735,0.0
+P25,4B,correct,23499,7,0,easy,2,0,0,eyenalyzer_usability,P25_4B,0.2978850163836759,0.0
+P25,5A,correct,25572,11,0,easy,2,0,0,eyenalyzer_usability,P25_5A,0.43015798529641797,0.0
+P25,5B,correct,33197,10,0,very easy,1,0,0,eyenalyzer_usability,P25_5B,0.3012320390396722,0.0
+P25,6,wrong,35378,20,0,very easy,1,0,0,eyenalyzer_usability,P25_6,0.5653230821414438,0.0
+P26,1A,acceptable,117416,20,40,easy,2,0,0,eyenalyzer_usability,P26_1A,0.17033453703072834,0.3406690740614567
+P26,1B,correct,118374,33,17,rather easy,3,0,0,eyenalyzer_usability,P26_1B,0.2787774342338689,0.14361261763562946
+P26,1C,acceptable,121452,34,35,indecisive,4,0,0,eyenalyzer_usability,P26_1C,0.27994598689194083,0.2881796923887626
+P26,2A,correct,120484,35,16,easy,2,0,0,eyenalyzer_usability,P26_2A,0.29049500348594004,0.13279771587928688
+P26,2B,correct,49014,16,2,easy,2,0,0,eyenalyzer_usability,P26_2B,0.326437344432203,0.04080466805402538
+P26,3A,correct,52601,16,1,easy,2,0,0,eyenalyzer_usability,P26_3A,0.30417672667820006,0.019011045417387504
+P26,3B,correct,14370,4,0,very easy,1,0,0,eyenalyzer_usability,P26_3B,0.2783576896311761,0.0
+P26,3C,correct,82084,20,0,rather easy,3,0,0,eyenalyzer_usability,P26_3C,0.2436528434286828,0.0
+P26,4A,correct,57805,14,0,rather easy,3,0,0,eyenalyzer_usability,P26_4A,0.24219358187008044,0.0
+P26,4B,correct,34364,7,0,easy,2,0,0,eyenalyzer_usability,P26_4B,0.20370154813176583,0.0
+P26,5A,correct,47976,13,0,rather easy,3,0,0,eyenalyzer_usability,P26_5A,0.27096881774220444,0.0
+P26,5B,correct,42489,7,0,rather easy,3,0,0,eyenalyzer_usability,P26_5B,0.1647485231471675,0.0
+P26,6,correct,43738,16,0,easy,2,0,0,eyenalyzer_usability,P26_6,0.365814623439572,0.0
+P27,1A,acceptable,114046,22,53,easy,2,0,0,eyenalyzer_usability,P27_1A,0.19290461743507004,0.46472476018448694
+P27,1B,acceptable,267297,63,15,rather easy,3,0,0,eyenalyzer_usability,P27_1B,0.23569288095264815,0.05611735260777337
+P27,1C,correct,169640,34,32,rather easy,3,0,0,eyenalyzer_usability,P27_1C,0.20042442820089604,0.1886347559537845
+P27,2A,correct,181582,31,17,rather easy,3,0,0,eyenalyzer_usability,P27_2A,0.17072176757608135,0.09362161447720589
+P27,2B,correct,60794,17,2,indecisive,4,0,0,eyenalyzer_usability,P27_2B,0.27963285850577363,0.03289798335362042
+P27,3A,correct,44214,18,1,indecisive,4,0,0,eyenalyzer_usability,P27_3A,0.40711086986022527,0.022617270547790294
+P27,3B,correct,25818,6,0,rather easy,3,0,0,eyenalyzer_usability,P27_3B,0.23239600278875203,0.0
+P27,3C,acceptable,63323,19,0,indecisive,4,0,0,eyenalyzer_usability,P27_3C,0.30004895535587384,0.0
+P27,4A,correct,52274,21,0,rather easy,3,0,0,eyenalyzer_usability,P27_4A,0.40172934919845427,0.0
+P27,4B,correct,49693,20,0,indecisive,4,0,0,eyenalyzer_usability,P27_4B,0.40247117300223373,0.0
+P27,5A,correct,66644,19,0,indecisive,4,0,0,eyenalyzer_usability,P27_5A,0.28509693295720545,0.0
+P27,5B,correct,33562,17,0,indecisive,4,0,0,eyenalyzer_usability,P27_5B,0.5065252368750373,0.0
+P27,6,correct,59390,21,0,indecisive,4,0,0,eyenalyzer_usability,P27_6,0.353594881293147,0.0
+P28,1A,acceptable,252610,21,75,rather easy,3,0,0,eyenalyzer_usability,P28_1A,0.08313210086694904,0.29690036023910377
+P28,1B,acceptable,200969,38,34,rather difficult,5,1,0,eyenalyzer_usability,P28_1B,0.18908388855992717,0.16918032134309272
+P28,1C,acceptable,169581,29,29,rather difficult,5,1,0,eyenalyzer_usability,P28_1C,0.17100972396671799,0.17100972396671799
+P28,2A,acceptable,225222,38,47,indecisive,4,0,0,eyenalyzer_usability,P28_2A,0.1687224161049986,0.20868298834039303
+P28,2B,correct,129630,23,2,easy,2,0,0,eyenalyzer_usability,P28_2B,0.17742806449124432,0.015428527347064723
+P28,3A,correct,88097,16,1,easy,2,0,0,eyenalyzer_usability,P28_3A,0.1816179892618364,0.011351124328864775
+P28,3B,correct,20591,4,0,very easy,1,0,0,eyenalyzer_usability,P28_3B,0.19425962799281238,0.0
+P28,3C,correct,56822,16,0,easy,2,0,0,eyenalyzer_usability,P28_3C,0.2815810777515751,0.0
+P28,4A,correct,103680,19,0,easy,2,0,0,eyenalyzer_usability,P28_4A,0.18325617283950615,0.0
+P28,4B,correct,69764,13,0,easy,2,0,0,eyenalyzer_usability,P28_4B,0.18634252623129408,0.0
+P28,5A,correct,84290,15,0,rather easy,3,0,0,eyenalyzer_usability,P28_5A,0.1779570530312018,0.0
+P28,5B,correct,39765,14,0,easy,2,0,0,eyenalyzer_usability,P28_5B,0.35206840186093297,0.0
+P28,6,correct,58883,22,0,very easy,1,0,0,eyenalyzer_usability,P28_6,0.37362226788716607,0.0
+P29,1A,wrong,71814,19,25,easy,2,0,0,eyenalyzer_usability,P29_1A,0.26457236750494334,0.34812153619071495
+P29,1B,correct,202173,41,19,indecisive,4,0,0,eyenalyzer_usability,P29_1B,0.20279661478041083,0.09397891904458062
+P29,1C,acceptable,116683,33,50,rather easy,3,0,0,eyenalyzer_usability,P29_1C,0.28281754840036677,0.42851143697025273
+P29,2A,wrong,112932,39,40,rather easy,3,0,0,eyenalyzer_usability,P29_2A,0.34534055892041227,0.3541954450465767
+P29,2B,correct,38977,12,2,easy,2,0,0,eyenalyzer_usability,P29_2B,0.307873874336147,0.05131231238935783
+P29,3A,correct,32735,12,1,very easy,1,0,0,eyenalyzer_usability,P29_3A,0.36658011302886817,0.030548342752405682
+P29,3B,correct,24130,7,0,rather easy,3,0,0,eyenalyzer_usability,P29_3B,0.29009531703273933,0.0
+P29,3C,correct,39256,16,0,rather easy,3,0,0,eyenalyzer_usability,P29_3C,0.4075810067250866,0.0
+P29,4A,correct,37649,17,0,rather easy,3,0,0,eyenalyzer_usability,P29_4A,0.4515392175090972,0.0
+P29,4B,correct,32727,11,0,rather easy,3,0,0,eyenalyzer_usability,P29_4B,0.33611391206037833,0.0
+P29,5A,correct,38368,13,0,indecisive,4,0,0,eyenalyzer_usability,P29_5A,0.33882402001668055,0.0
+P29,5B,correct,94165,37,0,rather difficult,5,1,0,eyenalyzer_usability,P29_5B,0.3929273084479371,0.0
+P29,6,correct,37532,13,0,indecisive,4,0,0,eyenalyzer_usability,P29_6,0.3463710966641799,0.0
+P30,1A,acceptable,141053,35,40,rather easy,3,0,0,eyenalyzer_usability,P30_1A,0.2481336802478501,0.28358134885468583
+P30,1B,acceptable,242525,80,11,indecisive,4,0,0,eyenalyzer_usability,P30_1B,0.3298629007318833,0.04535614885063395
+P30,1C,acceptable,180051,73,55,rather difficult,5,1,0,eyenalyzer_usability,P30_1C,0.40544068069602507,0.30546900600385446
+P30,2A,acceptable,173298,60,24,rather difficult,5,1,0,eyenalyzer_usability,P30_2A,0.3462244226707752,0.13848976906831006
+P30,2B,correct,67570,30,2,easy,2,0,0,eyenalyzer_usability,P30_2B,0.4439840165754033,0.029598934438360223
+P30,3A,correct,60841,15,1,easy,2,0,0,eyenalyzer_usability,P30_3A,0.2465442711329531,0.016436284742196872
+P30,3B,wrong,27890,11,0,easy,2,0,0,eyenalyzer_usability,P30_3B,0.39440659734671923,0.0
+P30,3C,acceptable,63066,24,0,indecisive,4,0,0,eyenalyzer_usability,P30_3C,0.38055370564170865,0.0
+P30,4A,correct,91496,32,0,rather difficult,5,1,0,eyenalyzer_usability,P30_4A,0.34974206522689516,0.0
+P30,4B,correct,35646,13,0,easy,2,0,0,eyenalyzer_usability,P30_4B,0.3646973012399708,0.0
+P30,5A,correct,52521,21,0,easy,2,0,0,eyenalyzer_usability,P30_5A,0.39984006397441024,0.0
+P30,5B,correct,43570,14,0,very easy,1,0,0,eyenalyzer_usability,P30_5B,0.3213220105577232,0.0
+P30,6,correct,79454,32,0,rather easy,3,0,0,eyenalyzer_usability,P30_6,0.4027487602889723,0.0
+P31,1A,wrong,200768,44,20,easy,2,0,0,eyenalyzer_usability,P31_1A,0.21915843162256934,0.0996174689193497
+P31,1B,wrong,170537,37,0,rather easy,3,0,0,eyenalyzer_usability,P31_1B,0.21696171505303832,0.0
+P31,1C,wrong,59568,14,0,easy,2,0,0,eyenalyzer_usability,P31_1C,0.23502551705613753,0.0
+P31,2A,correct,331973,58,30,rather easy,3,0,0,eyenalyzer_usability,P31_2A,0.17471300376837876,0.0903687950526097
+P31,2B,wrong,111646,26,2,rather easy,3,0,0,eyenalyzer_usability,P31_2B,0.2328789208749082,0.01791376314422371
+P31,3A,correct,72976,13,2,easy,2,0,0,eyenalyzer_usability,P31_3A,0.17814075860556897,0.027406270554702915
+P31,3B,correct,42821,6,0,easy,2,0,0,eyenalyzer_usability,P31_3B,0.14011816632026342,0.0
+P31,3C,correct,74685,23,0,rather easy,3,0,0,eyenalyzer_usability,P31_3C,0.30796009908281446,0.0
+P31,4A,correct,155577,33,0,rather easy,3,0,0,eyenalyzer_usability,P31_4A,0.21211361576582657,0.0
+P31,4B,acceptable,27207,9,0,easy,2,0,0,eyenalyzer_usability,P31_4B,0.33079722130334105,0.0
+P31,5A,correct,70172,18,0,rather easy,3,0,0,eyenalyzer_usability,P31_5A,0.2565125691158867,0.0
+P31,5B,correct,39691,11,0,rather easy,3,0,0,eyenalyzer_usability,P31_5B,0.2771409135572296,0.0
+P31,6,correct,58210,13,0,rather easy,3,0,0,eyenalyzer_usability,P31_6,0.22332932485827178,0.0
+P32,1A,acceptable,339335,66,75,easy,2,0,0,eyenalyzer_usability,P32_1A,0.19449806238672698,0.2210205254394625
+P32,1B,acceptable,139560,34,17,easy,2,0,0,eyenalyzer_usability,P32_1B,0.24362281456004586,0.12181140728002293
+P32,1C,acceptable,161696,50,63,easy,2,0,0,eyenalyzer_usability,P32_1C,0.3092222442113596,0.3896200277063131
+P32,2A,acceptable,309938,108,38,easy,2,0,0,eyenalyzer_usability,P32_2A,0.3484567881318199,0.12260516619452923
+P32,2B,correct,47579,17,2,very easy,1,0,0,eyenalyzer_usability,P32_2B,0.35730048971184764,0.04203535173080561
+P32,3A,correct,41244,18,3,very easy,1,0,0,eyenalyzer_usability,P32_3A,0.43642711667151585,0.07273785277858598
+P32,3B,correct,14338,4,0,very easy,1,0,0,eyenalyzer_usability,P32_3B,0.2789789370902497,0.0
+P32,3C,correct,74344,18,0,very easy,1,0,0,eyenalyzer_usability,P32_3C,0.2421177230173249,0.0
+P32,4A,correct,54724,14,0,very easy,1,0,0,eyenalyzer_usability,P32_4A,0.25582925224764275,0.0
+P32,4B,correct,48500,22,0,very easy,1,0,0,eyenalyzer_usability,P32_4B,0.4536082474226804,0.0
+P32,5A,correct,76324,25,2,very easy,1,0,0,eyenalyzer_usability,P32_5A,0.3275509669304544,0.02620407735443635
+P32,5B,correct,43647,20,0,very easy,1,0,0,eyenalyzer_usability,P32_5B,0.4582216418081426,0.0
+P32,6,correct,33967,17,0,very easy,1,0,0,eyenalyzer_usability,P32_6,0.5004857655960196,0.0
+P33,1A,wrong,56134,20,0,very easy,1,0,0,eyenalyzer_usability,P33_1A,0.3562903053407917,0.0
+P33,1B,acceptable,127377,42,17,easy,2,0,0,eyenalyzer_usability,P33_1B,0.32972985703855484,0.13346208499179602
+P33,1C,acceptable,111378,52,17,easy,2,0,0,eyenalyzer_usability,P33_1C,0.46687855770439407,0.15263337463412882
+P33,2A,wrong,87849,32,35,very easy,1,0,0,eyenalyzer_usability,P33_2A,0.36426140308939203,0.39841090962902254
+P33,2B,correct,91720,44,4,easy,2,0,0,eyenalyzer_usability,P33_2B,0.4797208896641954,0.04361098996947231
+P33,3A,correct,56152,19,1,easy,2,0,0,eyenalyzer_usability,P33_3A,0.33836728878757655,0.017808804673030344
+P33,3B,correct,27641,12,0,very easy,1,0,0,eyenalyzer_usability,P33_3B,0.434137694005282,0.0
+P33,3C,correct,38018,14,15,easy,2,0,0,eyenalyzer_usability,P33_3C,0.3682466200220948,0.394549950023673
+P33,4A,correct,45763,24,0,very easy,1,0,0,eyenalyzer_usability,P33_4A,0.5244411424076219,0.0
+P33,4B,acceptable,18492,10,0,very easy,1,0,0,eyenalyzer_usability,P33_4B,0.5407743889249405,0.0
+P33,5A,correct,41015,19,0,very easy,1,0,0,eyenalyzer_usability,P33_5A,0.4632451542118737,0.0
+P33,5B,correct,30645,16,0,easy,2,0,0,eyenalyzer_usability,P33_5B,0.5221080110947952,0.0
+P33,6,wrong,25416,19,0,easy,2,0,0,eyenalyzer_usability,P33_6,0.7475605917532263,0.0
+P34,1A,correct,138733,24,27,very easy,1,0,0,eyenalyzer_usability,P34_1A,0.17299416865489825,0.19461843973676055
+P34,1B,correct,150165,36,17,easy,2,0,0,eyenalyzer_usability,P34_1B,0.23973629008091102,0.1132088036493191
+P34,1C,acceptable,145570,42,38,easy,2,0,0,eyenalyzer_usability,P34_1C,0.2885209864669918,0.2610427972796593
+P34,2A,correct,103462,33,28,very easy,1,0,0,eyenalyzer_usability,P34_2A,0.31895768494713034,0.2706307629854439
+P34,2B,correct,55879,18,2,easy,2,0,0,eyenalyzer_usability,P34_2B,0.32212459063333276,0.035791621181481416
+P34,3A,correct,62894,40,1,easy,2,0,0,eyenalyzer_usability,P34_3A,0.6359907145355678,0.015899767863389196
+P34,3B,correct,15402,6,0,very easy,1,0,0,eyenalyzer_usability,P34_3B,0.38955979742890534,0.0
+P34,3C,correct,75088,16,0,rather easy,3,0,0,eyenalyzer_usability,P34_3C,0.21308331557639038,0.0
+P34,4A,correct,57126,14,0,rather easy,3,0,0,eyenalyzer_usability,P34_4A,0.2450722963274166,0.0
+P34,4B,correct,31550,8,0,easy,2,0,0,eyenalyzer_usability,P34_4B,0.25356576862123614,0.0
+P34,5A,correct,89373,22,0,indecisive,4,0,0,eyenalyzer_usability,P34_5A,0.24615935461492844,0.0
+P34,5B,correct,73203,12,0,rather difficult,5,1,0,eyenalyzer_usability,P34_5B,0.16392770788082456,0.0
+P34,6,correct,34142,16,0,indecisive,4,0,0,eyenalyzer_usability,P34_6,0.4686310116571964,0.0
+P35,1A,acceptable,97098,15,29,rather easy,3,0,0,eyenalyzer_usability,P35_1A,0.15448309954890935,0.29866732579455807
+P35,1B,acceptable,110733,24,11,indecisive,4,0,0,eyenalyzer_usability,P35_1B,0.21673755790956625,0.09933804737521787
+P35,1C,correct,148720,38,34,rather difficult,5,1,0,eyenalyzer_usability,P35_1C,0.25551371705217857,0.228617536309844
+P35,2A,correct,139085,25,16,easy,2,0,0,eyenalyzer_usability,P35_2A,0.1797461983679045,0.11503756695545889
+P35,2B,correct,67451,15,2,rather easy,3,0,0,eyenalyzer_usability,P35_2B,0.22238365628382087,0.029651154171176117
+P35,3A,correct,52334,11,1,easy,2,0,0,eyenalyzer_usability,P35_3A,0.2101884052432453,0.019108036840295026
+P35,3B,correct,23856,4,0,easy,2,0,0,eyenalyzer_usability,P35_3B,0.1676727028839705,0.0
+P35,3C,wrong,33603,9,0,easy,2,0,0,eyenalyzer_usability,P35_3C,0.2678332291759664,0.0
+P35,4A,correct,67856,14,0,easy,2,0,0,eyenalyzer_usability,P35_4A,0.2063192643244518,0.0
+P35,4B,acceptable,34440,8,0,easy,2,0,0,eyenalyzer_usability,P35_4B,0.23228803716608595,0.0
+P35,5A,correct,82483,19,0,rather easy,3,0,0,eyenalyzer_usability,P35_5A,0.23035049646593841,0.0
+P35,5B,correct,46136,11,0,easy,2,0,0,eyenalyzer_usability,P35_5B,0.23842552453615395,0.0
+P35,6,correct,43175,14,0,easy,2,0,0,eyenalyzer_usability,P35_6,0.3242617255356109,0.0
+P36,1A,acceptable,142318,31,33,easy,2,0,0,eyenalyzer_usability,P36_1A,0.21782206045616154,0.23187509661462358
+P36,1B,acceptable,193159,34,11,rather easy,3,0,0,eyenalyzer_usability,P36_1B,0.17602079116168545,0.05694790302289824
+P36,1C,correct,139539,44,32,rather easy,3,0,0,eyenalyzer_usability,P36_1C,0.3153240312744108,0.22932656819957148
+P36,2A,acceptable,147977,33,24,easy,2,0,0,eyenalyzer_usability,P36_2A,0.22300762956405387,0.16218736695567554
+P36,2B,correct,99609,40,2,rather easy,3,0,0,eyenalyzer_usability,P36_2B,0.4015701392444458,0.02007850696222229
+P36,3A,correct,43814,16,1,very easy,1,0,0,eyenalyzer_usability,P36_3A,0.36518007942666725,0.022823754964166703
+P36,3B,correct,25299,7,0,very easy,1,0,0,eyenalyzer_usability,P36_3B,0.2766907782916321,0.0
+P36,3C,correct,34447,14,10,very easy,1,0,0,eyenalyzer_usability,P36_3C,0.40642145905303795,0.29030104218074143
+P36,4A,correct,45784,16,0,very easy,1,0,0,eyenalyzer_usability,P36_4A,0.34946706272933775,0.0
+P36,4B,correct,35811,9,3,very easy,1,0,0,eyenalyzer_usability,P36_4B,0.25131942699170645,0.08377314233056882
+P36,5A,correct,38781,18,0,easy,2,0,0,eyenalyzer_usability,P36_5A,0.4641448131817127,0.0
+P36,5B,correct,36013,6,0,easy,2,0,0,eyenalyzer_usability,P36_5B,0.16660650320717518,0.0
+P36,6,correct,40733,14,0,easy,2,0,0,eyenalyzer_usability,P36_6,0.34370166695308474,0.0
+P37,1A,acceptable,109121,19,26,very easy,1,0,0,eyenalyzer_usability,P37_1A,0.1741186389420918,0.23826761118391512
+P37,1B,correct,173726,45,17,rather easy,3,0,0,eyenalyzer_usability,P37_1B,0.2590285852434293,0.09785524331418441
+P37,1C,correct,189758,43,43,rather easy,3,0,0,eyenalyzer_usability,P37_1C,0.22660441193520167,0.22660441193520167
+P37,2A,wrong,101500,30,16,very easy,1,0,0,eyenalyzer_usability,P37_2A,0.2955665024630542,0.15763546798029557
+P37,2B,wrong,61854,18,2,easy,2,0,0,eyenalyzer_usability,P37_2B,0.2910078572121447,0.03233420635690497
+P37,3A,correct,55053,16,1,very easy,1,0,0,eyenalyzer_usability,P37_3A,0.29062903020725483,0.018164314387953427
+P37,3B,correct,19260,4,0,very easy,1,0,0,eyenalyzer_usability,P37_3B,0.20768431983385252,0.0
+P37,3C,correct,45449,16,0,very easy,1,0,0,eyenalyzer_usability,P37_3C,0.3520429492398073,0.0
+P37,4A,correct,62193,14,0,very easy,1,0,0,eyenalyzer_usability,P37_4A,0.22510571929316806,0.0
+P37,4B,correct,55024,10,0,very easy,1,0,0,eyenalyzer_usability,P37_4B,0.18173887758069207,0.0
+P37,5A,correct,46680,17,0,very easy,1,0,0,eyenalyzer_usability,P37_5A,0.36418166238217653,0.0
+P37,5B,correct,82533,8,0,easy,2,0,0,eyenalyzer_usability,P37_5B,0.09693092459985703,0.0
+P37,6,correct,67137,26,0,easy,2,0,0,eyenalyzer_usability,P37_6,0.38726782549115984,0.0
+P38,1A,acceptable,236383,29,64,indecisive,4,0,0,eyenalyzer_usability,P38_1A,0.12268225718431527,0.2707470503377992
+P38,1B,correct,226415,41,21,indecisive,4,0,0,eyenalyzer_usability,P38_1B,0.18108340878475368,0.09275003864584944
+P38,1C,acceptable,178084,29,40,rather easy,3,0,0,eyenalyzer_usability,P38_1C,0.16284450034815032,0.2246131039284832
+P38,2A,correct,152733,39,17,easy,2,0,0,eyenalyzer_usability,P38_2A,0.2553475673233682,0.1113053498589041
+P38,2B,correct,82933,19,6,easy,2,0,0,eyenalyzer_usability,P38_2B,0.229100599278936,0.07234755766703242
+P38,3A,correct,34693,11,1,very easy,1,0,0,eyenalyzer_usability,P38_3A,0.3170668434554521,0.028824258495950193
+P38,3B,correct,28564,4,0,very easy,1,0,0,eyenalyzer_usability,P38_3B,0.1400364094664613,0.0
+P38,3C,correct,39881,14,0,easy,2,0,0,eyenalyzer_usability,P38_3C,0.35104435696196185,0.0
+P38,4A,correct,73776,27,0,easy,2,0,0,eyenalyzer_usability,P38_4A,0.36597267404033834,0.0
+P38,4B,correct,27881,7,0,very easy,1,0,0,eyenalyzer_usability,P38_4B,0.25106703489831783,0.0
+P38,5A,correct,80244,21,0,easy,2,0,0,eyenalyzer_usability,P38_5A,0.2617018094810827,0.0
+P38,5B,correct,55701,11,0,easy,2,0,0,eyenalyzer_usability,P38_5B,0.19748298953340154,0.0
+P38,6,correct,77563,21,0,easy,2,0,0,eyenalyzer_usability,P38_6,0.2707476502971778,0.0
+P39,1A,correct,126159,25,38,rather easy,3,0,0,eyenalyzer_usability,P39_1A,0.19816263603864964,0.30120720677874746
+P39,1B,correct,124602,31,17,indecisive,4,0,0,eyenalyzer_usability,P39_1B,0.2487921542190334,0.13643440715237315
+P39,1C,correct,129556,41,34,indecisive,4,0,0,eyenalyzer_usability,P39_1C,0.31646546667078324,0.2624347772391861
+P39,2A,wrong,121979,30,18,easy,2,0,0,eyenalyzer_usability,P39_2A,0.2459439739627313,0.14756638437763878
+P39,2B,correct,56534,19,2,rather easy,3,0,0,eyenalyzer_usability,P39_2B,0.3360809424417165,0.03537694130965437
+P39,3A,correct,42925,18,1,easy,2,0,0,eyenalyzer_usability,P39_3A,0.4193360512521841,0.023296447291788005
+P39,3B,correct,21483,5,0,easy,2,0,0,eyenalyzer_usability,P39_3B,0.2327421682260392,0.0
+P39,3C,correct,45094,14,0,easy,2,0,0,eyenalyzer_usability,P39_3C,0.3104625892579944,0.0
+P39,4A,correct,90268,31,0,rather easy,3,0,0,eyenalyzer_usability,P39_4A,0.3434218106084105,0.0
+P39,4B,correct,31221,14,0,indecisive,4,0,0,eyenalyzer_usability,P39_4B,0.44841613016879667,0.0
+P39,5A,correct,47377,19,0,indecisive,4,0,0,eyenalyzer_usability,P39_5A,0.401038478586656,0.0
+P39,5B,correct,35443,8,0,indecisive,4,0,0,eyenalyzer_usability,P39_5B,0.22571452755127952,0.0
+P39,6,correct,24890,13,0,rather easy,3,0,0,eyenalyzer_usability,P39_6,0.5222981116914424,0.0
+P40,1A,acceptable,135564,76,55,easy,2,0,0,eyenalyzer_usability,P40_1A,0.5606208137853708,0.40571243102888677
+P40,1B,correct,128044,64,27,rather easy,3,0,0,eyenalyzer_usability,P40_1B,0.49982818406172874,0.2108650151510418
+P40,1C,acceptable,80810,45,56,easy,2,0,0,eyenalyzer_usability,P40_1C,0.5568617745328548,0.692983541640886
+P40,2A,wrong,98813,51,36,easy,2,0,0,eyenalyzer_usability,P40_2A,0.5161264206126724,0.36432453219718053
+P40,2B,correct,69876,27,2,rather easy,3,0,0,eyenalyzer_usability,P40_2B,0.3863987635239567,0.0286221306314042
+P40,3A,correct,29561,18,1,very easy,1,0,0,eyenalyzer_usability,P40_3A,0.6089103886877981,0.033828354927099895
+P40,3B,correct,10108,5,0,very easy,1,0,0,eyenalyzer_usability,P40_3B,0.4946576968737633,0.0
+P40,3C,correct,23147,17,0,very easy,1,0,0,eyenalyzer_usability,P40_3C,0.7344364280468312,0.0
+P40,4A,correct,31652,22,0,easy,2,0,0,eyenalyzer_usability,P40_4A,0.6950587640591431,0.0
+P40,4B,wrong,23303,8,0,easy,2,0,0,eyenalyzer_usability,P40_4B,0.3433034373256662,0.0
+P40,5A,correct,23483,16,0,easy,2,0,0,eyenalyzer_usability,P40_5A,0.6813439509432355,0.0
+P40,5B,correct,20450,13,0,easy,2,0,0,eyenalyzer_usability,P40_5B,0.6356968215158925,0.0
+P40,6,correct,30144,14,0,easy,2,0,0,eyenalyzer_usability,P40_6,0.46443736730360935,0.0
+P41,1A,acceptable,112280,25,50,very easy,1,0,0,eyenalyzer_usability,P41_1A,0.22265764161026005,0.4453152832205201
+P41,1B,acceptable,227042,26,15,indecisive,4,0,0,eyenalyzer_usability,P41_1B,0.11451625690400895,0.0660670712907744
+P41,1C,acceptable,165538,37,41,rather difficult,5,1,0,eyenalyzer_usability,P41_1C,0.22351363433169422,0.24767727047566115
+P41,2A,wrong,112641,35,2,very easy,1,0,0,eyenalyzer_usability,P41_2A,0.3107216732805994,0.017755524187462825
+P41,2B,correct,65663,16,2,very easy,1,0,0,eyenalyzer_usability,P41_2B,0.24366842818634543,0.03045855352329318
+P41,3A,correct,37770,18,1,very easy,1,0,0,eyenalyzer_usability,P41_3A,0.4765687053216838,0.026476039184537992
+P41,3B,correct,16204,7,0,very easy,1,0,0,eyenalyzer_usability,P41_3B,0.43199210071587263,0.0
+P41,3C,correct,20335,10,0,very easy,1,0,0,eyenalyzer_usability,P41_3C,0.49176297024834026,0.0
+P41,4A,correct,59606,14,0,easy,2,0,0,eyenalyzer_usability,P41_4A,0.23487568365600778,0.0
+P41,4B,acceptable,30968,9,0,very easy,1,0,0,eyenalyzer_usability,P41_4B,0.2906225781451821,0.0
+P41,5A,correct,53782,18,0,very easy,1,0,0,eyenalyzer_usability,P41_5A,0.33468446692201853,0.0
+P41,5B,correct,68127,13,0,easy,2,0,0,eyenalyzer_usability,P41_5B,0.1908200860158234,0.0
+P41,6,correct,32010,14,0,very easy,1,0,0,eyenalyzer_usability,P41_6,0.43736332396126215,0.0

@@ -1,0 +1,10 @@
+.venv/
+node_modules/
+.pip-cache/
+.npm-cache/
+data/
+frontend/dist/
+test-results/
+playwright-report/
+__pycache__/
+.pytest_cache/

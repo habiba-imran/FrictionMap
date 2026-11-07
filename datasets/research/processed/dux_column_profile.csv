@@ -1,0 +1,42 @@
+column,file_storage,analysis_parse_dtype,missing,missing_pct,unique_nonmissing_if_measured,invalid_numeric,nonfinite_numeric
+session,TSV text,string -> integer-valued numeric,0,0.0,36.0,0.0,0.0
+timestamp,TSV text,string -> integer-valued numeric,0,0.0,,0.0,0.0
+type,TSV text,string -> string,0,0.0,10.0,,
+target,TSV text,string -> string,0,0.0,328.0,,
+alt,TSV text,string -> boolean token (nullable),505298,85.53673540554357,2.0,,
+control,TSV text,string -> boolean token (nullable),505298,85.53673540554357,2.0,,
+shift,TSV text,string -> boolean token (nullable),505298,85.53673540554357,2.0,,
+meta,TSV text,string -> boolean token (nullable),505298,85.53673540554357,1.0,,
+key,TSV text,string -> restricted string; values excluded,505298,85.53673540554357,,,
+repeat,TSV text,string -> boolean token (nullable),505298,85.53673540554357,2.0,,
+button,TSV text,string -> string,577888,97.82475479823543,2.0,,
+x,TSV text,string -> numeric,89898,15.217913863675605,,0.0,0.0
+y,TSV text,string -> numeric,89898,15.217913863675605,,0.0,0.0
+xPosition,TSV text,string -> numeric,589065,99.71679492431501,,0.0,0.0
+yPosition,TSV text,string -> numeric,589065,99.71679492431501,,0.0,0.0
+selectedValue,TSV text,string -> restricted string; values excluded,589468,99.78501467655711,,,
+enteredText,TSV text,string -> restricted string; values excluded,589378,99.76977949615565,,,
+emotion_affectiva_Anger,TSV text,string -> numeric,0,0.0,,0.0,0.0
+emotion_affectiva_Confusion,TSV text,string -> numeric,0,0.0,,0.0,0.0
+emotion_affectiva_Contempt,TSV text,string -> numeric,0,0.0,,0.0,0.0
+emotion_affectiva_Disgust,TSV text,string -> numeric,0,0.0,,0.0,0.0
+emotion_affectiva_Engagement,TSV text,string -> numeric,0,0.0,,0.0,0.0
+emotion_affectiva_Fear,TSV text,string -> numeric,0,0.0,,0.0,0.0
+emotion_affectiva_Joy,TSV text,string -> numeric,0,0.0,,0.0,0.0
+emotion_affectiva_Neutral,TSV text,string -> numeric,0,0.0,,0.0,0.0
+emotion_affectiva_Sadness,TSV text,string -> numeric,0,0.0,,0.0,0.0
+emotion_affectiva_Sentimentality,TSV text,string -> numeric,0,0.0,,0.0,0.0
+emotion_affectiva_Surprise,TSV text,string -> numeric,0,0.0,,0.0,0.0
+emotion_affectiva_Valence,TSV text,string -> numeric,0,0.0,,0.0,0.0
+emotion_manual_Anger,TSV text,string -> numeric,0,0.0,6.0,0.0,0.0
+emotion_manual_Confusion,TSV text,string -> numeric,0,0.0,8.0,0.0,0.0
+emotion_manual_Contempt,TSV text,string -> numeric,0,0.0,5.0,0.0,0.0
+emotion_manual_Disgust,TSV text,string -> numeric,0,0.0,6.0,0.0,0.0
+emotion_manual_Engagement,TSV text,string -> numeric,0,0.0,3.0,0.0,0.0
+emotion_manual_Fear,TSV text,string -> numeric,0,0.0,5.0,0.0,0.0
+emotion_manual_Joy,TSV text,string -> numeric,0,0.0,6.0,0.0,0.0
+emotion_manual_Neutral,TSV text,string -> numeric,0,0.0,1.0,0.0,0.0
+emotion_manual_Sadness,TSV text,string -> numeric,0,0.0,3.0,0.0,0.0
+emotion_manual_Sentimentality,TSV text,string -> numeric,0,0.0,4.0,0.0,0.0
+emotion_manual_Surprise,TSV text,string -> numeric,0,0.0,6.0,0.0,0.0
+emotion_manual_Judgement,TSV text,string -> numeric,0,0.0,6.0,0.0,0.0

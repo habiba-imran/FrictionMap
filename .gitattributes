@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# Dataset checksums refer to exact file bytes, including existing line endings.
+*.csv -text
+*.xlsx binary
+*.sqlite binary

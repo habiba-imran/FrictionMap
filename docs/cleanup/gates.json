@@ -1,0 +1,12 @@
+{
+  "immutable_dataset_hashes": true,
+  "locked_participant_split": true,
+  "all_19_features": true,
+  "python_imports_and_entrypoints": true,
+  "generator_types_and_plans": true,
+  "demo_build": true,
+  "backend_29_tests": true,
+  "playwright_10_tests": true,
+  "standalone_handoff": true,
+  "documentation_links": true
+}

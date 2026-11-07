@@ -1,0 +1,57 @@
+{
+  "performance": {
+    "sheets": [
+      "Sheet 1"
+    ],
+    "comments": [],
+    "formula_count": 0,
+    "hidden_sheets": [],
+    "merged_ranges": {
+      "Sheet 1": []
+    }
+  },
+  "questionnaire": {
+    "sheets": [
+      "Sheet 1"
+    ],
+    "comments": [],
+    "formula_count": 0,
+    "hidden_sheets": [],
+    "merged_ranges": {
+      "Sheet 1": []
+    }
+  },
+  "navigation_method": {
+    "sheets": [
+      "Sheet 1"
+    ],
+    "comments": [],
+    "formula_count": 0,
+    "hidden_sheets": [],
+    "merged_ranges": {
+      "Sheet 1": []
+    }
+  },
+  "dialog_boxes": {
+    "sheets": [
+      "Sheet 1"
+    ],
+    "comments": [],
+    "formula_count": 0,
+    "hidden_sheets": [],
+    "merged_ranges": {
+      "Sheet 1": []
+    }
+  },
+  "info_fields": {
+    "sheets": [
+      "Sheet 1"
+    ],
+    "comments": [],
+    "formula_count": 0,
+    "hidden_sheets": [],
+    "merged_ranges": {
+      "Sheet 1": []
+    }
+  }
+}

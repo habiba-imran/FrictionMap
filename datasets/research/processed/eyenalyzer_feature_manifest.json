@@ -1,0 +1,36 @@
+{
+  "prediction_time": "after task attempt, before collecting its difficulty rating",
+  "baseline_predictors": [
+    "duration_ms",
+    "click_count",
+    "keypress_count"
+  ],
+  "optional_predictors": [
+    "clicks_per_second",
+    "keypresses_per_second"
+  ],
+  "label": "difficulty_binary",
+  "positive_categories": [
+    "rather difficult",
+    "difficult",
+    "very difficult"
+  ],
+  "exclude_predictors": [
+    "source",
+    "participant_id",
+    "task_id",
+    "task_attempt_id",
+    "outcome_score",
+    "difficulty_raw",
+    "difficulty_ordinal_7",
+    "difficulty_binary_strict"
+  ],
+  "participants_with_high": 18,
+  "threshold_sensitivity": {
+    "4": 106,
+    "5": 40,
+    "6": 11,
+    "7": 3
+  },
+  "zero_duration_rows": 0
+}

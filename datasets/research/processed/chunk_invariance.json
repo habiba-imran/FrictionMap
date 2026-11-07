@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "chunksizes": [50000, 17000],
+  "csv_files_compared": 9,
+  "byte_identical": true,
+  "mismatches": []
+}

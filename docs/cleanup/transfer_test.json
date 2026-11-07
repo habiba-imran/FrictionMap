@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "cwd_outside_package": true,
+  "pythonpath_cleared": true,
+  "results": [
+    {
+      "script": "load_datasets.py",
+      "exit_code": 0,
+      "stdout": "Eyenalyzer train (429, 3) {0: 397, 1: 32} 33 groups\nEyenalyzer test (104, 3) {0: 96, 1: 8} 8 groups\nDUX: {'dux_session_features': (36, 31), 'dux_session_element_features': (3695, 8), 'dux_event_type_transitions': (1163, 5)}\nSynthetic: (500, 19) {1: 250, 0: 250} 250 seeded groups; condition is not human difficulty\n",
+      "stderr": ""
+    },
+    {
+      "script": "validate_package.py",
+      "exit_code": 0,
+      "stdout": "{\n  \"passed\": true,\n  \"hashes_checked\": 17,\n  \"eyenalyzer_train\": 429,\n  \"eyenalyzer_test\": 104,\n  \"participant_overlap\": 0,\n  \"dux_rows\": [\n    36,\n    3695,\n    1163\n  ],\n  \"synthetic_attempts\": 500,\n  \"synthetic_features\": 19,\n  \"human_numeric_labels\": 0,\n  \"models_trained\": 0\n}\n",
+      "stderr": ""
+    }
+  ]
+}
