@@ -12,6 +12,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pytest
+import scripts.regression_data as regression
 
 from scripts.regression_data import (
     DataValidationError, FEATURES, LockedTestFeatures, TARGET,
@@ -105,6 +106,24 @@ def test_folds_are_grouped_reproducible_and_exclude_test(real_data):
         assert set(real_data.train.attempt_ids.iloc[a.train_indices]).isdisjoint(set(real_data.test.attempt_ids))
         coverage[a.validation_indices] += 1
     assert (coverage == 1).all()
+
+
+def test_training_only_mode_never_parses_test_features(monkeypatch, real_data):
+    original = regression._read_features
+    calls = []
+
+    def check(path):
+        calls.append(path.name)
+        assert path.name != "eyenalyzer_test.csv"
+        return original(path)
+
+    monkeypatch.setattr(regression, "_read_features", check)
+    data = load_regression_data(training_only=True)
+    assert calls == ["eyenalyzer_train.csv"]
+    assert not hasattr(data.test, "X") and not hasattr(data.test, "y")
+    assert data.train.X.equals(real_data.train.X)
+    assert data.train.y.equals(real_data.train.y)
+    assert len(make_grouped_folds(data)) == 5
 
 
 def test_manifest_and_existing_binary_loader_compatibility():

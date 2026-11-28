@@ -1,0 +1,122 @@
+{
+  "Dummy Regressor": {
+    "folds_completed": 5,
+    "fold_metrics": {
+      "mae": {
+        "mean": 0.8981684981684982,
+        "std_population": 0.048631115984609286,
+        "defined_folds": 5
+      },
+      "rmse": {
+        "mean": 1.31298608139478,
+        "std_population": 0.08487096794022732,
+        "defined_folds": 5
+      },
+      "r2": {
+        "mean": -0.1744410479920821,
+        "std_population": 0.07122859135493473,
+        "defined_folds": 5
+      }
+    },
+    "pooled_oof": {
+      "mae": 0.8951048951048951,
+      "rmse": 1.3115943428818684,
+      "r2": -0.16183367461523224
+    },
+    "full_training_smoke": {
+      "prediction_count": 429,
+      "prediction_min": 2.0,
+      "prediction_max": 2.0
+    }
+  },
+  "Linear Regression": {
+    "folds_completed": 5,
+    "fold_metrics": {
+      "mae": {
+        "mean": 0.8229243908456224,
+        "std_population": 0.07626285917092279,
+        "defined_folds": 5
+      },
+      "rmse": {
+        "mean": 1.0581607081570996,
+        "std_population": 0.1135038309855494,
+        "defined_folds": 5
+      },
+      "r2": {
+        "mean": 0.23459467937851758,
+        "std_population": 0.11853010742293947,
+        "defined_folds": 5
+      }
+    },
+    "pooled_oof": {
+      "mae": 0.818839131854682,
+      "rmse": 1.0614935824344662,
+      "r2": 0.23900879767940775
+    },
+    "full_training_smoke": {
+      "prediction_count": 429,
+      "prediction_min": 1.769390536107109,
+      "prediction_max": 5.043195930937312
+    }
+  },
+  "Random Forest Regressor": {
+    "folds_completed": 5,
+    "fold_metrics": {
+      "mae": {
+        "mean": 0.8693164071517796,
+        "std_population": 0.08789325871602402,
+        "defined_folds": 5
+      },
+      "rmse": {
+        "mean": 1.100678108926791,
+        "std_population": 0.12515757857818427,
+        "defined_folds": 5
+      },
+      "r2": {
+        "mean": 0.17191068672160761,
+        "std_population": 0.13422978329953847,
+        "defined_folds": 5
+      }
+    },
+    "pooled_oof": {
+      "mae": 0.8658934584449698,
+      "rmse": 1.10569039899647,
+      "r2": 0.17431961544039043
+    },
+    "full_training_smoke": {
+      "prediction_count": 429,
+      "prediction_min": 1.1090703903617023,
+      "prediction_max": 4.910570160316339
+    }
+  },
+  "Gradient Boosting Regressor": {
+    "folds_completed": 5,
+    "fold_metrics": {
+      "mae": {
+        "mean": 0.8410698864811822,
+        "std_population": 0.07342592878747288,
+        "defined_folds": 5
+      },
+      "rmse": {
+        "mean": 1.0627884575464794,
+        "std_population": 0.10458034381081889,
+        "defined_folds": 5
+      },
+      "r2": {
+        "mean": 0.2291905416669655,
+        "std_population": 0.10019745126209088,
+        "defined_folds": 5
+      }
+    },
+    "pooled_oof": {
+      "mae": 0.8379268346270244,
+      "rmse": 1.0659348829252462,
+      "r2": 0.23262748516582632
+    },
+    "full_training_smoke": {
+      "prediction_count": 429,
+      "prediction_min": 1.4262050646604172,
+      "prediction_max": 4.238123295887231
+    }
+  }
+}

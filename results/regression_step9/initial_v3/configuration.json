@@ -1,0 +1,116 @@
+{
+  "schema_version": "step9-initial-1",
+  "experiment": "fixed_initial_grouped_regression",
+  "features": [
+    "duration_ms",
+    "click_count",
+    "keypress_count"
+  ],
+  "target": "difficulty_ordinal_7",
+  "seed": 42,
+  "cross_validation": {
+    "method": "GroupKFold",
+    "n_splits": 5,
+    "shuffle": false
+  },
+  "models": {
+    "Dummy Regressor": {
+      "pipeline": [
+        "model"
+      ],
+      "parameters": {
+        "constant": null,
+        "quantile": null,
+        "strategy": "median"
+      }
+    },
+    "Linear Regression": {
+      "pipeline": [
+        "scale",
+        "model"
+      ],
+      "parameters": {
+        "copy_X": true,
+        "fit_intercept": true,
+        "n_jobs": null,
+        "positive": false,
+        "tol": 1e-06
+      }
+    },
+    "Random Forest Regressor": {
+      "pipeline": [
+        "model"
+      ],
+      "parameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "criterion": "squared_error",
+        "max_depth": 6,
+        "max_features": 1.0,
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 200,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    "Gradient Boosting Regressor": {
+      "pipeline": [
+        "model"
+      ],
+      "parameters": {
+        "alpha": 0.9,
+        "ccp_alpha": 0.0,
+        "criterion": "deprecated",
+        "init": null,
+        "learning_rate": 0.03,
+        "loss": "squared_error",
+        "max_depth": 2,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 100,
+        "n_iter_no_change": null,
+        "random_state": 42,
+        "subsample": 1.0,
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+      }
+    }
+  },
+  "versions": {
+    "python": "3.11.0",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "platform": "Windows"
+  },
+  "input_sha256": {
+    "datasets/final/eyenalyzer/eyenalyzer_train.csv": "90cde6eb57ec7c234bd56ca50d900ecdbe75b3a4e8b4965b04cf2d014429561d",
+    "datasets/final/eyenalyzer/eyenalyzer_split_metadata.csv": "086925a214ca8bc76819f57c80fc1bc91cfc0166f2ba1de12b5f90beb8c614ec",
+    "datasets/final/eyenalyzer/all_task_features.csv": "d457944e0d788d6c11b9f7e137f1f3f1fea203efb438c86d5a394af857705417"
+  },
+  "source_sha256": {
+    "scripts/regression_data.py": "8919e2bf36963409e88a3cdb0f256fc8a4a88ae8787f5e4b19427b9b3cb85f00",
+    "scripts/regression_training.py": "6b146379722d69bc7b028e1e72ff473d0986b12b759b4f38f8a6486346f9782c"
+  },
+  "git_head_before_run": "4c50ee7af9108afce2b7287b0682ce327745fbfc",
+  "limitations": [
+    "Fixed initial configurations; no hyperparameter search or final selection.",
+    "Ordinal 1\u20137 ratings are treated as equally spaced for regression metrics.",
+    "The held-out test set is excluded from fitting, diagnostics and selection."
+  ]
+}

@@ -54,11 +54,27 @@ class LockedTestFeatures:
 
 
 @dataclass(frozen=True)
+class LockedTestIdentities:
+    """Held-out identities for overlap checks, without features or targets."""
+
+    groups: pd.Series
+    attempt_ids: pd.Series
+
+
+@dataclass(frozen=True)
 class RegressionData:
     """Training data and target-free test features from the frozen split."""
 
     train: TrainingData
     test: LockedTestFeatures
+
+
+@dataclass(frozen=True)
+class TrainingCVData:
+    """Training rows plus held-out identities; no test features or targets."""
+
+    train: TrainingData
+    test: LockedTestIdentities
 
 
 @dataclass(frozen=True)
@@ -75,7 +91,7 @@ def _require(condition: bool, message: str) -> None:
 
 
 def _rows(path: Path, required: set[str], *, metadata: bool = False,
-          training_ids: set[str] | None = None) -> list[dict[str, str]]:
+          training_ids: set[str] | None = None, omit_test_features: bool = False) -> list[dict[str, str]]:
     try:
         with path.open(newline="", encoding="utf-8-sig") as stream:
             reader = csv.DictReader(stream)
@@ -89,6 +105,8 @@ def _rows(path: Path, required: set[str], *, metadata: bool = False,
                     training_ids is not None and row.get("task_attempt_id") not in training_ids
                 )
                 columns = required - {"difficulty_raw", TARGET} if locked else required
+                if locked and omit_test_features:
+                    columns = columns - set(FEATURES)
                 result.append({name: row.get(name) for name in columns})
             return result
     except (OSError, csv.Error, UnicodeError) as exc:
@@ -184,18 +202,23 @@ def _check_eye_hashes(root: Path) -> None:
         _require(digest == manifest[relative], f"SHA-256 mismatch: {relative}")
 
 
-def load_regression_data(project_root: str | Path = PROJECT_ROOT) -> RegressionData:
+def load_regression_data(project_root: str | Path = PROJECT_ROOT, *,
+                         training_only: bool = False) -> RegressionData | TrainingCVData:
     """Load and reconcile the frozen split without returning test targets.
 
     Args:
         project_root: Repository root; defaults to the module's project root.
+        training_only: Return held-out identities only, without test features.
     Returns:
         RegressionData with train X (429×3), y/groups/attempt_ids (429), and
-        target-free test X (104×3), groups and attempt_ids (104).
+        target-free test X (104×3), groups and attempt_ids (104). When
+        training_only is True, return TrainingCVData without test features.
     Raises:
         DataValidationError: Missing, invalid, unaligned or modified data.
 
     The held-out target fields in metadata and the full table are not inspected.
+    In training-only mode, test feature values are not retained or checked;
+    the frozen test CSV is still read as bytes for its integrity hash.
     Training target values are checked against both source rating and attempt ID.
     """
     root = Path(project_root)
@@ -227,7 +250,7 @@ def load_regression_data(project_root: str | Path = PROJECT_ROOT) -> RegressionD
 
     full = _rows(directory / "all_task_features.csv", {
         "participant_id", "task_id", "task_attempt_id", "difficulty_raw", TARGET, *FEATURES
-    }, training_ids=train_ids)
+    }, training_ids=train_ids, omit_test_features=training_only)
     _require(len(full) == 533, "Expected 533 full-feature rows")
     full_by_id: dict[str, dict[str, str]] = {}
     for row in full:
@@ -238,8 +261,17 @@ def load_regression_data(project_root: str | Path = PROJECT_ROOT) -> RegressionD
 
     output = {}
     for split in ("train", "test"):
-        X = _read_features(directory / f"eyenalyzer_{split}.csv")
         entries = per_split[split]
+        if training_only and split == "test":
+            for _, person, task, attempt in entries:
+                _require(_identity(full_by_id[attempt], "Full task features") == (person, task, attempt),
+                         "test: feature/metadata identity mismatch")
+            output[split] = LockedTestIdentities(
+                pd.Series([entry[1] for entry in entries], name="participant_id", dtype="string"),
+                pd.Series([entry[3] for entry in entries], name="task_attempt_id", dtype="string"),
+            )
+            continue
+        X = _read_features(directory / f"eyenalyzer_{split}.csv")
         _require(len(X) == len(entries), f"{split}: feature and metadata row counts differ")
         labels = []
         for i, (row, person, task, attempt) in enumerate(entries):
@@ -265,14 +297,16 @@ def load_regression_data(project_root: str | Path = PROJECT_ROOT) -> RegressionD
         else:
             output[split] = LockedTestFeatures(X, groups, attempts)
     _check_eye_hashes(root)
+    if training_only:
+        return TrainingCVData(train=output['train'], test=output['test'])
     return RegressionData(train=output['train'], test=output['test'])
 
 
-def make_grouped_folds(data: RegressionData) -> tuple[GroupedFold, ...]:
+def make_grouped_folds(data: RegressionData | TrainingCVData) -> tuple[GroupedFold, ...]:
     """Build five participant-separated folds over training rows only.
 
     Args:
-        data: Output of load_regression_data, including locked test identities.
+        data: Full or training-only output, including locked test identities.
     Returns:
         Five GroupedFold objects containing zero-based training-row indices.
     Raises:
@@ -281,8 +315,10 @@ def make_grouped_folds(data: RegressionData) -> tuple[GroupedFold, ...]:
     train, test = data.train, data.test
     _require(len(train.X) == len(train.y) == len(train.groups) == len(train.attempt_ids) == 429,
              "Grouped CV requires 429 aligned training rows")
-    _require(len(test.X) == len(test.groups) == len(test.attempt_ids) == 104,
+    _require(len(test.groups) == len(test.attempt_ids) == 104,
              "Grouped CV requires 104 held-out identities")
+    if isinstance(test, LockedTestFeatures):
+        _require(len(test.X) == 104, "Grouped CV requires 104 held-out feature rows")
     _require(not train.groups.isna().any() and not train.attempt_ids.isna().any(), "Missing CV group or attempt ID")
     _require(train.attempt_ids.is_unique and test.attempt_ids.is_unique, "Duplicate CV attempt ID")
     _require(set(train.attempt_ids).isdisjoint(set(test.attempt_ids)), "Locked test attempt in training data")

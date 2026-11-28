@@ -25,6 +25,7 @@ __pycache__/
 # Recovery archives, historical databases and generated research runs
 /archive/
 /datasets/simulation_runs/
+/results/regression_step9/**/oof_predictions.csv
 /scratch/
 *.sqlite
 *.sqlite-*

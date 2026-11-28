@@ -141,9 +141,9 @@ The backend tests emitted a non-blocking TestClient dependency deprecation warni
 
 ## Project progress and future scope
 
-Habiba completed Steps 1–5, covering the research, dataset preparation, feature engineering and experimental website described above. Zainab completed Step 6 and reviewed Step 7. Step 8 implements and verifies the regression data-loading pipeline; Steps 9–19 remain upcoming.
+Habiba completed Steps 1–5, covering the research, dataset preparation, feature engineering and experimental website described above. Zainab completed Step 6 and reviewed Step 7. Step 8 implemented the regression data-loading pipeline. Step 9 completed initial candidate training and grouped cross-validation; Steps 10–19 remain upcoming.
 
-The selected direction for subsequent ML work is regression only: Linear Regression, Random Forest Regressor and Gradient Boosting Regressor, with a numerical difficulty score and a derived difficulty level. The original proposal specified binary classification. Zainab subsequently confirmed that the supervisor directed the team to use its best research findings and did not require separate approval. The display thresholds remain a documented proposal for later implementation, not established psychological thresholds. DUX has no verified difficulty target, and synthetic assigned conditions are not human difficulty ratings. No regression models have been trained and no regression results are reported.
+The selected direction for subsequent ML work is regression only: Linear Regression, Random Forest Regressor and Gradient Boosting Regressor, with a numerical difficulty score and a derived difficulty level. The original proposal specified binary classification. Zainab subsequently confirmed that the supervisor directed the team to use its best research findings and did not require separate approval. The display thresholds remain a documented proposal for later implementation, not established psychological thresholds. DUX has no verified difficulty target, and synthetic assigned conditions are not human difficulty ratings. Step 9 trained initial research candidates; no final model has been selected or deployed.
 
 For Step 7 and each subsequent step, update this same master Markdown report with the implementation, methodology, test evidence and results in the appropriate section; update the progress summary; and regenerate the same master PDF. Preserve earlier sections and avoid duplicate or separate step reports. The handoff documentation is a preparation-phase transfer snapshot, while this file is the continuing project report.
 
@@ -272,4 +272,70 @@ The command `.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider test
 
 The existing project and standalone handoff validators both passed on an isolated temporary project copy, checking 34 and 17 hashes respectively and independently replaying synthetic features without changing the original validation reports. The first isolated project-validator attempt failed only because two README-linked files were omitted from the temporary copy; after including them, the complete check passed with no broken links. No website, SDK or backend code was changed, so frontend/browser integration tests were not rerun for this data-only change.
 
-The implemented files are `scripts/regression_data.py` and `tests/test_regression_data.py`; root `requirements.txt` now declares the installed scikit-learn and pytest versions for reproducibility. This master Markdown and its existing PDF were updated. All distributed prepared datasets retained their original manifest hashes. Step 9 may implement the planned regression model training and grouped comparison after Zainab reviews this pipeline; no Step 9 work or model artifacts are included here.
+The implemented files are `scripts/regression_data.py` and `tests/test_regression_data.py`; root `requirements.txt` now declares the installed scikit-learn and pytest versions for reproducibility. This master Markdown and its existing PDF were updated. All distributed prepared datasets retained their original manifest hashes. At the end of Step 8, Step 9 training was still upcoming and no model artifacts had been created.
+
+## Step 9 — Regression Model Training and Grouped Cross-Validation
+
+### Objective and training inputs
+
+Step 9 executed an initial, fixed-configuration regression experiment on the 429 Eyenalyzer training tasks. The target is `difficulty_ordinal_7`, the ordered human-reported difficulty category encoded from 1 to 7. X contains exactly `duration_ms`, `click_count` and `keypress_count` in that order. Participant IDs and task attempt IDs remain separate for grouping and alignment. The original 104-row participant-held-out test partition was not used to fit, tune, predict, score, rank or select any model.
+
+The existing Step 8 loader in `scripts/regression_data.py` gained a backward-compatible `training_only=True` option. It returns the validated training data and held-out identity metadata for separation checks, without returning or evaluating test features or targets. The standalone Step 8 preflight, run before this training experiment, did read test features solely for its existing split-integrity checks; no test outcomes or model performance were calculated. During training, the frozen test CSV was read as bytes only for its manifest hash; shared CSV parsing can transiently read complete lines before held-out feature and target fields are discarded. This is an API and methodology boundary, not a security mechanism.
+
+### Fixed candidates and preprocessing
+
+`scripts/regression_training.py` implements four pipelines with the same five participant-grouped folds and predictors. These are initial configurations, not tuned or selected models. The Dummy Regressor is a median-prediction reference, as specified in Step 7. Linear Regression uses ordinary least squares with an intercept and a `StandardScaler` fitted inside each fold to improve numerical conditioning; scaling is not a requirement of ordinary least squares. Random Forest uses 200 trees, maximum depth 6, minimum split 2, minimum leaf 3 and `max_features=1.0`. Gradient Boosting uses 100 trees, learning rate 0.03, maximum depth 2, minimum leaf 3 and subsample 1.0. Both stochastic estimators use `random_state=42`; Random Forest uses one worker for repeatable, laptop-friendly execution. Neither tree pipeline scales inputs.
+
+Each fold uses a fresh pipeline fitted only on that fold's training rows. Its validation predictions are raw, unrounded and unclipped. Exactly one out-of-fold prediction is assigned to each training row for each estimator. Training-fold metrics are recorded separately as an overfitting diagnostic and are not presented as unseen-data performance. Each candidate was also fitted on all 429 training rows for an in-sample prediction smoke test; those fits were not saved, selected as final or evaluated on the test set. A fitted Linear Regression pipeline exposes its scaled-input coefficients via `named_steps['model'].coef_`; because Step 9 retains no fitted model, interpretation would require a future documented refit. No hyperparameter search or deployment was performed.
+
+### Aggregate training-side results
+
+The following are actual five-fold grouped cross-validation results. MAE and RMSE are in encoded rating points. Mean CV values are unweighted means of the five fold metrics; pooled OOF values are computed across all 429 held-out-fold predictions. The two summaries need not be equal because fold sizes differ. R² may be negative; the median Dummy baseline is not the mean-based R² reference.
+
+| Model | Mean CV MAE | Mean CV RMSE | Mean CV R² | Pooled OOF MAE | Pooled OOF RMSE | Pooled OOF R² |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Dummy Regressor | 0.898168 | 1.312986 | -0.174441 | 0.895105 | 1.311594 | -0.161834 |
+| Linear Regression | 0.822924 | 1.058161 | 0.234595 | 0.818839 | 1.061494 | 0.239009 |
+| Random Forest Regressor | 0.869316 | 1.100678 | 0.171911 | 0.865893 | 1.105690 | 0.174320 |
+| Gradient Boosting Regressor | 0.841070 | 1.062788 | 0.229191 | 0.837927 | 1.065935 | 0.232627 |
+
+The corresponding population standard deviations of fold MAE, RMSE and R² are respectively: Dummy 0.048631, 0.084871 and 0.071229; Linear 0.076263, 0.113504 and 0.118530; Random Forest 0.087893, 0.125158 and 0.134230; Gradient Boosting 0.073426, 0.104580 and 0.100197. No final winner is declared here. These results are preliminary and do not establish performance on an unseen website or the locked test set.
+
+### Fold-wise validation results
+
+Each row below is based on its participant-held-out fold. Folds 1–3 have 338 training and 91 validation rows; folds 4–5 have 351 training and 78 validation rows. Validation groups contain seven, seven, seven, six and six participants respectively, with zero overlap in every fold.
+
+| Model | Fold | Validation MAE | Validation RMSE | Validation R² |
+| --- | ---: | ---: | ---: | ---: |
+| Dummy | 1 | 0.824176 | 1.181357 | -0.262232 |
+| Dummy | 2 | 0.901099 | 1.374813 | -0.127016 |
+| Dummy | 3 | 0.868132 | 1.244769 | -0.150762 |
+| Dummy | 4 | 0.961538 | 1.400549 | -0.251862 |
+| Dummy | 5 | 0.935897 | 1.363442 | -0.080332 |
+| Linear | 1 | 0.797865 | 1.004364 | 0.087654 |
+| Linear | 2 | 0.808928 | 1.178319 | 0.172117 |
+| Linear | 3 | 0.727167 | 0.899202 | 0.399487 |
+| Linear | 4 | 0.819622 | 1.010841 | 0.347883 |
+| Linear | 5 | 0.961040 | 1.198076 | 0.165833 |
+| Random Forest | 1 | 0.847808 | 1.038190 | 0.025165 |
+| Random Forest | 2 | 0.888100 | 1.257629 | 0.056921 |
+| Random Forest | 3 | 0.759084 | 0.932748 | 0.353845 |
+| Random Forest | 4 | 0.827612 | 1.040240 | 0.309400 |
+| Random Forest | 5 | 1.023978 | 1.234583 | 0.114222 |
+| Gradient Boosting | 1 | 0.804954 | 0.990015 | 0.113537 |
+| Gradient Boosting | 2 | 0.842492 | 1.183532 | 0.164776 |
+| Gradient Boosting | 3 | 0.772043 | 0.948999 | 0.331134 |
+| Gradient Boosting | 4 | 0.804877 | 0.996461 | 0.366305 |
+| Gradient Boosting | 5 | 0.980984 | 1.194936 | 0.170201 |
+
+For an illustrative training-side held-out-fold sample, three actual Linear Regression predictions were 3.591054, 2.950083 and 3.267097 for observed ratings 5, 4 and 5 respectively. Their absolute errors were 1.408946, 1.049917 and 1.732903. These are not final test predictions. The training set has only two rating-7 observations, and some folds lack rating 6 or 7; overall MAE can conceal weak performance on rare difficult tasks. Treating ordinal categories as equally spaced is an interpretive assumption, not a verified continuous psychological scale.
+
+### Artifacts, verification and reproducibility
+
+The final run is `results/regression_step9/initial_v3/`. Its `configuration.json` records fixed settings, seed, package versions, input and source hashes and the Git revision before execution; `fold_metrics.csv` records fold counts, distributions and training/validation metrics; `summary.json` records fold means, population standard deviations, pooled metrics and in-sample smoke-test ranges; and `status.json` records completion and the absence of saved model artifacts or test evaluation. These aggregate files contain no participant IDs. `oof_predictions.csv` contains individual training-side results linked by anonymous training-row number and is Git-ignored; keep it local or private. The reproducibility run is under the Git-ignored `scratch/regression_step9_repro_v3/`.
+
+The command `.\.venv\Scripts\python.exe -B -m scripts.regression_training run --output results/regression_step9/initial_v3` completed successfully. Artifact verification with the `verify` subcommand passed for four models, 20 fold rows and 1,716 OOF rows. The `compare` subcommand compared a second run with tolerance `1e-10`; the maximum absolute difference over all 1,716 OOF predictions was 0.0, with matching fold metrics and full-training prediction ranges. The combined Step 8 and Step 9 test command `.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider tests/test_regression_data.py tests/test_regression_training.py` passed 42 tests without warnings. All 34 distributed prepared-data hashes matched before and after training. Existing binary loading remains covered by the Step 8 tests.
+
+During implementation an artificial non-finite-prediction test initially failed because its mock estimator did not mark itself as fitted; the fixture was corrected and the complete suite passed. Earlier provisional experiment runs were preserved under Git-ignored `scratch/` while source-hash recording and comparison handling were improved; none was overwritten. No prepared data, SDK, backend or website code was modified. The temporary PDF renderer was reused for this report; a durable repository export workflow remains future work.
+
+Step 10 should examine these training-side outputs, fold variability and participant-aware errors in detail. Final model selection, final test evaluation, artifact management, dashboard integration and difficulty-level presentation remain later steps.
