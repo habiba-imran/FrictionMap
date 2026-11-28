@@ -141,9 +141,9 @@ The backend tests emitted a non-blocking TestClient dependency deprecation warni
 
 ## Project progress and future scope
 
-Habiba completed Steps 1–5, covering the research, dataset preparation, feature engineering and experimental website described above. Zainab completed Step 6. Step 7 is the regression methodology-design phase; Steps 8–19 remain upcoming.
+Habiba completed Steps 1–5, covering the research, dataset preparation, feature engineering and experimental website described above. Zainab completed Step 6 and reviewed Step 7. Step 8 implements and verifies the regression data-loading pipeline; Steps 9–19 remain upcoming.
 
-The currently selected direction for subsequent ML work is regression only: Linear Regression, Random Forest Regressor and Gradient Boosting Regressor, with a numerical difficulty score and a derived difficulty level. The original proposal specified binary classification; supervisor approval of the regression-only revision has not yet been confirmed. The target definition, any mapping from original ratings and the derived-level thresholds require a documented, defensible decision before training. DUX has no verified difficulty target, and synthetic assigned conditions are not human difficulty ratings. No regression models have been trained and no regression results are reported.
+The selected direction for subsequent ML work is regression only: Linear Regression, Random Forest Regressor and Gradient Boosting Regressor, with a numerical difficulty score and a derived difficulty level. The original proposal specified binary classification. Zainab subsequently confirmed that the supervisor directed the team to use its best research findings and did not require separate approval. The display thresholds remain a documented proposal for later implementation, not established psychological thresholds. DUX has no verified difficulty target, and synthetic assigned conditions are not human difficulty ratings. No regression models have been trained and no regression results are reported.
 
 For Step 7 and each subsequent step, update this same master Markdown report with the implementation, methodology, test evidence and results in the appropriate section; update the progress summary; and regenerate the same master PDF. Preserve earlier sections and avoid duplicate or separate step reports. The handoff documentation is a preparation-phase transfer snapshot, while this file is the continuing project report.
 
@@ -151,7 +151,7 @@ For Step 7 and each subsequent step, update this same master Markdown report wit
 
 ### Scope and project context
 
-Step 7 specifies an experiment; it does not train, tune, evaluate, select or save a model. The proposed regression-only revision replaces the original binary-classification direction for this experiment, subject to supervisor approval. The existing preparation documents and loader retain their historical binary-label definitions; they are not evidence that the regression revision has been approved.
+Step 7 specifies an experiment; it does not train, tune, evaluate, select or save a model. The proposed regression-only revision replaces the original binary-classification direction for this experiment. The original preparation documents and loader retain their historical binary-label definitions. After the initial Step 7 draft, Zainab confirmed that the supervisor directed the team to use its best research findings and that no separate approval was required; this clarification supersedes earlier approval-pending statements.
 
 The existing React experimental website sends interaction events through the JavaScript SDK to FastAPI and SQLite. Backend and research code extract behavioral features for export and analysis. A difficulty regressor, inference integration, developer dashboard and recommendations are planned, not implemented. Detecting potentially problematic interactions will require separate event-level analysis: a regressor using three task-level totals cannot identify the exact responsible interface element or establish causation.
 
@@ -222,7 +222,7 @@ Select using grouped training-side MAE first, then review RMSE, fold stability, 
 
 ### Proposed difficulty-level display
 
-The following display thresholds are a proposal for team and supervisor review, not established psychological or clinical boundaries and not an approved classification system.
+The following display thresholds are a proposal for project review, not established psychological or clinical boundaries and not an established classification system.
 
 | Unrounded score after display clipping | Proposed level |
 | --- | --- |
@@ -230,7 +230,7 @@ The following display thresholds are a proposal for team and supervisor review, 
 | 3.5 to below 4.5 | Moderate |
 | 4.5 to 7.0 | High |
 
-The boundaries place encoded categories 1–3 in Low, 4 in Moderate and 5–7 in High. Exactly 3.5 is Moderate and exactly 4.5 is High. Preserve raw, unclipped predictions for the prespecified primary evaluation and diagnostic plots. For the proposed display only, clip values below 1 or above 7 to that range and determine the level from the unrounded clipped value. Show a rounded score with enough precision, or a boundary-aware notation such as `<3.50`, to avoid displaying a score that appears inconsistent with its level. Near-boundary outputs should be described as borderline, and any uncertainty interval must come from a separately justified, validated method; do not invent a probability or confidence. These display rules and thresholds require approval before implementation in Step 12.
+The boundaries place encoded categories 1–3 in Low, 4 in Moderate and 5–7 in High. Exactly 3.5 is Moderate and exactly 4.5 is High. Preserve raw, unclipped predictions for the prespecified primary evaluation and diagnostic plots. For the proposed display only, clip values below 1 or above 7 to that range and determine the level from the unrounded clipped value. Show a rounded score with enough precision, or a boundary-aware notation such as `<3.50`, to avoid displaying a score that appears inconsistent with its level. Near-boundary outputs should be described as borderline, and any uncertainty interval must come from a separately justified, validated method; do not invent a probability or confidence. These display rules and thresholds remain proposed for review before implementation in Step 12.
 
 ### Dataset limitations and future validation
 
@@ -240,6 +240,36 @@ The custom website's optional human survey uses a 1–5 scale, unlike Eyenalyzer
 
 ### Reproducibility and next step
 
-The current environment reports Python 3.11, scikit-learn 1.9.1, pandas 3.0.1 and NumPy 2.3.5; the root requirements file does not currently declare scikit-learn. Before future training, record and pin the verified environment and dependency versions without changing frozen data. Log input hashes, schema and target mapping, code revision, group assignments, seeds, grids, per-fold and aggregate metrics, exclusions, warnings and approval status. Store later results separately from prepared datasets; save a selected fitted pipeline and its feature schema only after the planned training and evaluation steps. Future regression code can be placed in a focused `ml_training/` area with separate responsibilities for loading/validation, experiments, evaluation and artifacts; no directories or placeholder results are needed during design.
+The Step 7 environment reported Python 3.11, scikit-learn 1.9.1, pandas 3.0.1 and NumPy 2.3.5; the root requirements file did not yet declare scikit-learn. Before future training, record and pin the verified environment and dependency versions without changing frozen data. Log input hashes, schema and target mapping, code revision, group assignments, seeds, grids, per-fold and aggregate metrics, exclusions, warnings and approval status. Store later results separately from prepared datasets; save a selected fitted pipeline and its feature schema only after the planned training and evaluation steps. Future regression code can be placed in a focused `ml_training/` area with separate responsibilities for loading/validation, experiments, evaluation and artifacts; no directories or placeholder results are needed during design.
 
-Step 8 is expected to prepare and review the regression loading and validation workflow according to the agreed methodology; its exact deliverables require confirmation before work starts. Supervisor approval of the regression revision and team/supervisor review of the display thresholds and selection conventions remain pending. No model was fitted, tuned, evaluated or saved in Step 7.
+Step 8 was expected to prepare and review the regression loading and validation workflow according to the agreed methodology. At the time of the initial Step 7 draft, approval of the regression revision and review of the display thresholds and selection conventions were recorded as pending; the later supervisor-direction clarification is recorded above. No model was fitted, tuned, evaluated or saved in Step 7.
+
+## Step 8 — Regression Data Preparation and Loading Pipeline
+
+### Objective and scope
+
+Step 8 implements and tests a reusable, leakage-conscious loader for the existing Eyenalyzer regression experiment. It does not rebuild or edit prepared data, fit a scaler or imputer, train a model, tune hyperparameters, or calculate predictive performance. The original frozen test partition remains reserved for later final evaluation. Research sources remain separate: DUX has no verified difficulty target, and synthetic conditions are not human ratings.
+
+### Data, identities and target boundary
+
+The loader reads the existing `datasets/final/eyenalyzer/eyenalyzer_train.csv`, `eyenalyzer_test.csv`, `eyenalyzer_split_metadata.csv` and `all_task_features.csv`. It returns 429 training rows for 33 participants and 104 locked test-feature rows for eight different participants. Training X contains exactly `duration_ms`, `click_count` and `keypress_count`, in that order and in their original units. Training y is `difficulty_ordinal_7`, the documented numerical encoding of the original seven ordered human ratings. The existing `difficulty_binary` column is never returned as the regression target or included in X. The previous handoff binary loader remains unchanged.
+
+The split metadata is checked in its documented one-based `split_data_row` order; invalid order is rejected rather than silently sorted. Each metadata identity must be unique, its `task_attempt_id` must match its participant/task fields, and its participant, task, attempt and predictors must reconcile with the full task-feature row bearing that ID. Training ordinal values are checked against the original verbal rating and the full task-feature record. Missing, invalid or mismatched data raise `DataValidationError`; no observations are repaired, relabeled or discarded. The original public workbooks are absent in this clone, so reconciliation verifies the distributed prepared records rather than independently rereading the raw source.
+
+The ordinary API returns training labels but only test features, groups and attempt IDs. Test-target values are not used in validation, model preparation or returned objects. CSV row parsing may transiently read a complete line before the held-out rating fields are discarded; this boundary is methodological and an API design, not cryptographic access control. The full metadata and test CSVs remain accessible as project files. A future evaluation-only target interface has not been implemented and must be designed separately when final evaluation is authorized.
+
+### Implementation and grouped folds
+
+The regression-specific implementation is `scripts/regression_data.py`. Its `load_regression_data(project_root=...)` returns a `RegressionData` object: `train.X`, `train.y`, `train.groups` and `train.attempt_ids`, plus target-free `test.X`, `test.groups` and `test.attempt_ids`. The configurable root defaults to the repository location. `make_grouped_folds(data)` returns five `GroupedFold` objects containing zero-based indices into the training object. `verify_prepared_hashes()` checks the distributed prepared-file manifest. Feature schema, numeric and finite values, positive duration, nonnegative integer event counts, missingness, target mapping, row counts, source hashes and participant/attempt separation are checked explicitly.
+
+The approved `GroupKFold(n_splits=5, shuffle=False)` produces training/validation sizes 338/91, 338/91, 338/91, 351/78 and 351/78. It checks participant separation, excludes all locked test attempts and verifies that every training observation appears in exactly one validation partition. The training data contain only two examples rated 7, limiting evaluation of the hardest tasks; several validation folds lack a high rating. No learned preprocessing is performed. Any future scaling or imputation belongs within training-side model pipelines.
+
+### Verification and compatibility
+
+The read-only command `.\.venv\Scripts\python.exe -B -m scripts.regression_data` passed with exit code 0. It reported training shape `(429, 3)`, locked test-feature shape `(104, 3)`, 33/8 participant groups, the three approved predictors, the ordinal target name, 34 matching prepared-data hashes, five folds and zero participant overlap in each fold. It does not print participant identifiers or test-outcome distributions.
+
+The command `.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider tests/test_regression_data.py` passed with exit code 0: **26 tests passed**, including temporary-copy negative cases for missing targets or features, duplicate or misaligned IDs and metadata, invalid ratings, participant overlap, invalid or infinite inputs, negative counts and changed hashes. Tests also checked the legacy binary training loader, target-free test interface, reproducible folds and full training validation coverage. No warnings were reported by that test run.
+
+The existing project and standalone handoff validators both passed on an isolated temporary project copy, checking 34 and 17 hashes respectively and independently replaying synthetic features without changing the original validation reports. The first isolated project-validator attempt failed only because two README-linked files were omitted from the temporary copy; after including them, the complete check passed with no broken links. No website, SDK or backend code was changed, so frontend/browser integration tests were not rerun for this data-only change.
+
+The implemented files are `scripts/regression_data.py` and `tests/test_regression_data.py`; root `requirements.txt` now declares the installed scikit-learn and pytest versions for reproducibility. This master Markdown and its existing PDF were updated. All distributed prepared datasets retained their original manifest hashes. Step 9 may implement the planned regression model training and grouped comparison after Zainab reviews this pipeline; no Step 9 work or model artifacts are included here.
