@@ -1,4 +1,6 @@
-# Final data preparation report
+# FrictionMap master project report
+
+Habiba's original data preparation report is preserved in Sections 1–16 and the subsequent organization and cleanup notes. Zainab's later work and the current project status are recorded after those notes. The original preparation-phase scope and historical references describe the work and workspace at that time; the Step 6 section records the state of the GitHub clone.
 
 ## 1. Introduction and objectives
 This report documents the dataset-preparation contribution to FrictionMap, a semester project investigating behavioral indications of website task difficulty. The objective was to produce traceable numerical observations and defensible labels for subsequent classical ML research while establishing an event collection method. Training and predictive evaluation are outside this contribution.
@@ -80,3 +82,164 @@ The physical cleanup supersedes earlier staged-retention decisions. Original wor
 ## Verified final cleanup
 
 The legacy root directories have been physically removed. Post-removal verification passed: 29 backend tests, 10 browser tests, 40 immutable data hashes, all 19 synthetic features and the independently transferred handoff. The only filesystem exception is an OS-restricted generated test-cache ancestor preserved intact under archive; it is unused by the app and datasets. See root FINAL_CLEANUP_REPORT.md and docs/cleanup for complete evidence. No new research data or models were generated.
+
+## Step 6 — Repository Setup, Environment Configuration and System Verification
+
+This step was completed by Zainab after Habiba's dataset preparation and experimental website work. Its purpose was to establish the development environment, verify the prepared handoff and confirm that the existing collection system operated locally. The results below describe setup and software verification; they are not model-training results.
+
+### GitHub setup
+
+The private repository is `habiba-imran/FrictionMap`, and the working branch is `feature/ml-training`. The completed setup was committed and pushed to GitHub. At the end of Step 6, the working tree was clean and the branch was synchronized with its remote-tracking branch. These statements describe the checkpoint before subsequent documentation changes.
+
+### Python environment
+
+The project was configured on Windows using VS Code, PowerShell and Python 3.11, with a project-local virtual environment. The research and machine-learning dependencies were installed from the project requirements, and the FastAPI backend requirements were installed for the experimental website.
+
+### Prepared datasets and handoff
+
+The prepared Eyenalyzer split contains 429 training and 104 test tasks, with no participant overlap. DUX contains 36 session rows, 3,695 element rows and 1,163 transition rows. The synthetic dataset contains 500 attempts and 19 engineered features, subject to the applicability and missingness described in Section 9. The standalone handoff integrity validation passed. Original raw public-data files were not distributed in this Git clone; the prepared files are available. This checkout distinction qualifies the historical statements above about the earlier local workspace's original files.
+
+### Existing website and SDK
+
+The existing experimental system comprises a React/Vite frontend, a FastAPI backend, a SQLite database and a JavaScript interaction-tracking SDK. A manual experimental session was completed successfully. Local SQLite persistence recorded the following test activity:
+
+| Record | Local count |
+| --- | ---: |
+| Participants | 1 |
+| Task attempts | 2 |
+| Interaction events | 93 |
+| Submissions | 5 |
+| Validation occurrences | 2 |
+| Ratings | 2 |
+
+These are local software-test records, not research training observations.
+
+### Problems and solutions
+
+| Problem | Resolution |
+| --- | --- |
+| Missing scikit-learn dependency | Installed the required research and ML dependencies in the project environment. |
+| npm `Invalid Version` lockfile problem | Corrected the lockfile and verified a clean dependency installation. |
+| Vite security advisory | Updated Vite to 6.4.6 and checked the resulting dependency audit. |
+| Missing test-results directory | Ensured the directory existed before writing test outputs. |
+| Incorrect Playwright Python path | Corrected the Python executable path used for browser testing. |
+| Port 8000 conflicts | Cleared the port conflict before starting the backend. |
+| Missing Chromium installation | Installed the Playwright Chromium browser needed for browser tests. |
+
+### Final testing
+
+| Check | Step 6 result |
+| --- | --- |
+| `npm ci` | Passed |
+| `npm audit` | Zero vulnerabilities |
+| Frontend production build | Passed |
+| Backend tests | 29 passed |
+| Playwright tests | 10 passed |
+| Git commit and push | Verified |
+
+The backend tests emitted a non-blocking TestClient dependency deprecation warning. The counts above are the completed Step 6 verification results, not new experiments performed for this report update.
+
+## Project progress and future scope
+
+Habiba completed Steps 1–5, covering the research, dataset preparation, feature engineering and experimental website described above. Zainab completed Step 6. Step 7 is the regression methodology-design phase; Steps 8–19 remain upcoming.
+
+The currently selected direction for subsequent ML work is regression only: Linear Regression, Random Forest Regressor and Gradient Boosting Regressor, with a numerical difficulty score and a derived difficulty level. The original proposal specified binary classification; supervisor approval of the regression-only revision has not yet been confirmed. The target definition, any mapping from original ratings and the derived-level thresholds require a documented, defensible decision before training. DUX has no verified difficulty target, and synthetic assigned conditions are not human difficulty ratings. No regression models have been trained and no regression results are reported.
+
+For Step 7 and each subsequent step, update this same master Markdown report with the implementation, methodology, test evidence and results in the appropriate section; update the progress summary; and regenerate the same master PDF. Preserve earlier sections and avoid duplicate or separate step reports. The handoff documentation is a preparation-phase transfer snapshot, while this file is the continuing project report.
+
+## Step 7 — Regression Experiment Design and Methodology
+
+### Scope and project context
+
+Step 7 specifies an experiment; it does not train, tune, evaluate, select or save a model. The proposed regression-only revision replaces the original binary-classification direction for this experiment, subject to supervisor approval. The existing preparation documents and loader retain their historical binary-label definitions; they are not evidence that the regression revision has been approved.
+
+The existing React experimental website sends interaction events through the JavaScript SDK to FastAPI and SQLite. Backend and research code extract behavioral features for export and analysis. A difficulty regressor, inference integration, developer dashboard and recommendations are planned, not implemented. Detecting potentially problematic interactions will require separate event-level analysis: a regressor using three task-level totals cannot identify the exact responsible interface element or establish causation.
+
+The documentation review covered the available checkout, including the master report, preparation chapters, feature dictionary, handoff, cleanup evidence, code and the existing master PDF. The historical `archive/` and original proposal are not in this clone, so their contents and any diagrams could not be inspected. Earlier workspace-specific claims about those files remain historical. Zainab authorized proceeding with the material available in this checkout. The master PDF was previously generated from this Markdown using a temporary local renderer; no durable repository PDF-generation procedure was found.
+
+### Objective, target and predictors
+
+The supervised objective is to estimate the numerical representation of a person's reported website-task difficulty from three task-level interaction measurements. The response is the original seven-category ordered human rating encoded as integers, not a directly observed continuous quantity. Regression produces a real-valued estimate: for example, 5.6 is a model estimate on the chosen numeric encoding, not a human response or a probability. The ordering is supported, but equal spacing between verbal categories is an assumption; MAE and RMSE consequently depend on that assumption and do not establish a psychological measurement scale.
+
+| Original verbal rating | Encoded value |
+| --- | ---: |
+| very easy | 1 |
+| easy | 2 |
+| rather easy | 3 |
+| indecisive | 4 |
+| rather difficult | 5 |
+| difficult | 6 |
+| very difficult | 7 |
+
+The prepared inputs are `datasets/final/eyenalyzer/eyenalyzer_train.csv` and the locked `eyenalyzer_test.csv`. The row-aligned `eyenalyzer_split_metadata.csv` supplies `difficulty_raw`, `difficulty_ordinal_7`, `participant_id`, `task_attempt_id` and the one-based `split_data_row`. The target is `difficulty_ordinal_7`, ordered by `split_data_row` within each split; the existing `load_eyenalyzer` return value `y` is instead `difficulty_binary` and must not be mistaken for the regression target. The full `all_task_features.csv` supports a read-only reconciliation by `task_attempt_id`. Identical prepared files are also available in the standalone handoff. No CSV needs to be rewritten to load the ordinal target.
+
+| Predictor | Meaning and unit | Training observations: minimum to maximum |
+| --- | --- | --- |
+| `duration_ms` | Recorded task duration, milliseconds | 8,655–339,335 |
+| `click_count` | Recorded click count, events | 4–108 |
+| `keypress_count` | Recorded keypress count, events | 0–198 |
+
+The ranges describe this training partition only; they are not universal validity limits. Valid zero keypresses and legitimate extremes are retained. Operational inputs should be finite numerical values with positive duration and nonnegative counts, and deviations from observed training ranges should be flagged for review rather than silently clipped.
+
+### Read-only data integrity checks
+
+The available prepared files were checked without fitting a model. The three inputs are integer-valued and contain no missing cells in either split. The metadata has 429 training rows from 33 participants and 104 test rows from eight participants, with no participant overlap. For both splits, row numbers are consecutive; identifiers, original ratings, ordinal labels, all three predictors and existing binary labels reconcile with the corresponding records in `all_task_features.csv`. The seven-category encoding above agrees with every prepared metadata row. All 34 distributed prepared-data files listed in the source manifest matched their SHA-256 hashes. The standalone handoff validator also passed from a temporary transferred copy with PYTHONPATH cleared, checking its 17 manifest files and independently replaying the synthetic features. These checks establish consistency among the distributed files, not independent comparison with the unavailable original workbooks. Test data were inspected for integrity only, not used for design or model selection.
+
+Training target counts for values 1–7 are 87, 170, 88, 52, 25, 5 and 2 respectively. The rare high categories limit evaluation and uncertainty estimates. The frozen 429/104 split and participant memberships remain unchanged.
+
+### Candidate models and reference baseline
+
+The three candidate families use the same approved X and y; only the training partition and participant-grouped folds may be used for design selection.
+
+| Method | Purpose and proposed configuration | Strengths and limitations |
+| --- | --- | --- |
+| Linear Regression | Ordinary least squares with intercept; standardized inputs inside a pipeline. | Interpretable baseline with coefficients in scaled units; assumes an additive linear relationship and may extrapolate outside 1–7. |
+| Random Forest Regressor | Average randomized decision trees. Proposed grid: `n_estimators` 200 or 500; `max_depth` 3, 6 or none; `min_samples_leaf` 1, 3 or 5; `max_features` 1.0 or 0.67. | Captures nonlinearities and interactions; depth and leaf sizes constrain variance. Ensembles can overfit and provide no causal explanation. |
+| Gradient Boosting Regressor | Sequential trees correcting residual errors. Proposed grid: `n_estimators` 100 or 200; `learning_rate` 0.03 or 0.1; `max_depth` 1 or 2; `min_samples_leaf` 3 or 5; `subsample` 0.8 or 1.0. | Models nonlinear relationships; shrinkage, shallow trees and larger leaves constrain complexity. Results can be sensitive to settings and scarce ratings. |
+| Dummy Regressor | Training-fold median prediction, evaluated under the same grouped splits. | A reference for MAE, not a fourth deployment candidate. A separate mean baseline can aid interpretation of R². |
+
+Use `random_state=42` for stochastic estimators, fixed package versions and a recorded environment. Search spaces are candidate settings to be tested later, not tuned results. On the limited data, treat the grids and any later changes as preregistered choices, record the number of fits and avoid enlarging the search in response to test-set performance.
+
+### Preprocessing and leakage controls
+
+The feature matrix contains only `duration_ms`, `click_count` and `keypress_count`, in that order. Participant IDs are used only for grouping; task IDs, metadata, ratings and binary labels are excluded from X. Validate schema, units, finiteness and missingness explicitly. Because no approved predictors are missing in the prepared snapshot, the initial policy is to fail with a clear validation error on missing or non-finite input, not silently replace it. A future imputation policy, if justified, must be documented and learned only within each training fold; distinguish invalid capture from genuinely missing measurements.
+
+Use scikit-learn pipelines so transformations are fitted on each fold's training rows only. Standardization is proposed for Linear Regression to improve numerical conditioning, although ordinary least squares does not require scaling. Tree ensembles do not generally require feature scaling and should use passthrough preprocessing. Inference must apply the saved pipeline and the same column order, validation, units and fitted transformations. Neither scaling, imputation nor feature selection may be fitted using validation or locked test rows.
+
+### Participant-grouped validation and tuning
+
+Use five-fold `GroupKFold(n_splits=5, shuffle=False)` on the 429 training rows, grouped by `participant_id`; keep the aligned X, y and groups in the same row order. The read-only split check found validation sizes of 91, 91, 91, 78 and 78 rows, corresponding to 7, 7, 7, 6 and 6 participants. No participant appears on both sides of any fold. Category 7 is absent from validation folds 1, 3 and 4; category 6 is absent from fold 2. All validation folds contain multiple target values. GroupKFold does not guarantee equal rating distributions, and the two training observations in category 7 cannot populate five validation folds.
+
+For future tuning, use nested participant-grouped validation: within each outer training partition, run a four-fold GroupKFold grid search on that partition alone, with negative MAE as the optimization scorer; fit every pipeline separately inside each inner training fold. Assess the inner-selected configuration on the untouched outer validation fold. Record the group assignments, category counts, fold sizes, search grids, versions and random states. Generate one outer out-of-fold prediction per training row. Compare candidate families using pooled out-of-fold MAE, with fold-level MAE and RMSE, participant-level errors and variability as supporting evidence. Nested estimates describe each family and its search; choosing a family using those same estimates can still introduce selection optimism. The locked test remains the final independent assessment.
+
+After the family is selected from training-side evidence, perform its documented five-fold grouped search on the full training partition to choose final hyperparameters, then refit its complete pipeline on all 429 training rows. Do not use the locked 104 rows for fold design, feature choices, thresholds or hyperparameters. Evaluate that chosen pipeline once on the locked test set. If R² is undefined because a validation target is constant or has fewer than two observations, report it as undefined and retain MAE and RMSE; do not silently replace it with a finite number. The scikit-learn default can replace non-finite R² values, so diagnostic calculation should explicitly disable that replacement and record non-finite cases.
+
+### Metrics and selection
+
+MAE is the primary comparison metric: the average absolute difference between observed and predicted encoded ratings, in rating points. RMSE gives larger errors more weight. R² compares squared error with a mean-prediction reference and can be negative; it is not a percentage of correct predictions. Report fold-level values and their spread, pooled out-of-fold MAE and RMSE, and clearly distinguish pooled metrics from unweighted fold means. Include the percentage of estimates within one rating point, actual-versus-predicted and residual plots, error by observed low/middle/high rating group, and participant-level error variation where sample sizes permit. Preserve denominators and flag small groups. Because participants, not tasks, are independent units, describe uncertainty using participant-aware methods rather than treating 429 rows as independent people.
+
+Select using grouped training-side MAE first, then review RMSE, fold stability, participant variation and the median Dummy baseline. Compare training and validation errors for overfitting. Prefer the simpler model when observed differences are small relative to fold and participant variability; document the comparison and judgment before examining the test set. No fixed meaningful-improvement margin has been approved. If every candidate performs poorly against the baseline, report that result rather than claiming success; do not repeatedly inspect the test set to rescue the result.
+
+### Proposed difficulty-level display
+
+The following display thresholds are a proposal for team and supervisor review, not established psychological or clinical boundaries and not an approved classification system.
+
+| Unrounded score after display clipping | Proposed level |
+| --- | --- |
+| 1.0 to below 3.5 | Low |
+| 3.5 to below 4.5 | Moderate |
+| 4.5 to 7.0 | High |
+
+The boundaries place encoded categories 1–3 in Low, 4 in Moderate and 5–7 in High. Exactly 3.5 is Moderate and exactly 4.5 is High. Preserve raw, unclipped predictions for the prespecified primary evaluation and diagnostic plots. For the proposed display only, clip values below 1 or above 7 to that range and determine the level from the unrounded clipped value. Show a rounded score with enough precision, or a boundary-aware notation such as `<3.50`, to avoid displaying a score that appears inconsistent with its level. Near-boundary outputs should be described as borderline, and any uncertainty interval must come from a separately justified, validated method; do not invent a probability or confidence. These display rules and thresholds require approval before implementation in Step 12.
+
+### Dataset limitations and future validation
+
+Eyenalyzer supplies human-reported ordinal task difficulty and only the three baseline predictors. Repeated tasks and 41 participants constrain generalization, and participant-held-out validation alone does not establish performance on new tasks or websites. DUX contains real behavioral records but no verified difficulty target; it is reserved for behavioral analysis, not supervised difficulty regression. The 500 synthetic attempts and 19 engineered features have no genuine human difficulty ratings. Their routine and review-pressure conditions are assigned simulation settings, not numerical human difficulty. Artificial labels inferred from these features cannot establish perceived difficulty.
+
+The custom website's optional human survey uses a 1–5 scale, unlike Eyenalyzer's seven-category scale. Do not pool or convert targets without an independently justified, approved methodology. A separate consented human-rated study on the experimental website, with sound grouping and attention to task and capture differences, is needed before claiming transfer to that environment. These requirements do not imply such a study has been completed.
+
+### Reproducibility and next step
+
+The current environment reports Python 3.11, scikit-learn 1.9.1, pandas 3.0.1 and NumPy 2.3.5; the root requirements file does not currently declare scikit-learn. Before future training, record and pin the verified environment and dependency versions without changing frozen data. Log input hashes, schema and target mapping, code revision, group assignments, seeds, grids, per-fold and aggregate metrics, exclusions, warnings and approval status. Store later results separately from prepared datasets; save a selected fitted pipeline and its feature schema only after the planned training and evaluation steps. Future regression code can be placed in a focused `ml_training/` area with separate responsibilities for loading/validation, experiments, evaluation and artifacts; no directories or placeholder results are needed during design.
+
+Step 8 is expected to prepare and review the regression loading and validation workflow according to the agreed methodology; its exact deliverables require confirmation before work starts. Supervisor approval of the regression revision and team/supervisor review of the display thresholds and selection conventions remain pending. No model was fitted, tuned, evaluated or saved in Step 7.
