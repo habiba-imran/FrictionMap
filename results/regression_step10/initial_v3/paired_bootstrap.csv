@@ -1,0 +1,5 @@
+model_a,model_b,estimand,observed_difference,ci_low,ci_high,spans_zero,participants_a_better,participants_b_better,participants_tied
+Linear Regression,Gradient Boosting Regressor,participant-balanced MAE(A)-MAE(B),-0.0190877027723422,-0.042594743175873,0.00487323919711433,True,21,12,0
+Linear Regression,Dummy Regressor,participant-balanced MAE(A)-MAE(B),-0.0762657632502131,-0.178956273160697,0.0246196506150544,True,21,12,0
+Gradient Boosting Regressor,Dummy Regressor,participant-balanced MAE(A)-MAE(B),-0.0571780604778709,-0.156146809555107,0.0412556821738999,True,21,12,0
+Random Forest Regressor,Dummy Regressor,participant-balanced MAE(A)-MAE(B),-0.0292114366599252,-0.134668925970834,0.075516316041027,True,20,13,0

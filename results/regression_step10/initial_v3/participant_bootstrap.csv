@@ -1,0 +1,5 @@
+model,estimand,estimate,ci_low,ci_high
+Dummy Regressor,participant-balanced MAE,0.895104895104895,0.752855477855478,1.05827505827506
+Linear Regression,participant-balanced MAE,0.818839131854682,0.724832945520259,0.920046779761712
+Random Forest Regressor,participant-balanced MAE,0.86589345844497,0.772517427194358,0.964468926088716
+Gradient Boosting Regressor,participant-balanced MAE,0.837926834627024,0.74671437094138,0.933309617901008

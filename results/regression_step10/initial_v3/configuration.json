@@ -1,0 +1,35 @@
+{
+  "experiment": "training-side OOF analysis only",
+  "seed": 42,
+  "bootstrap_replicates": 5000,
+  "bootstrap_method": "paired participant-cluster percentile; participant-balanced MAE; resample 33 participants with replacement",
+  "residual": "actual minus predicted",
+  "mae_difference": "model A minus model B; negative favors A",
+  "fold_std": "population (ddof=0)",
+  "step9_artifacts_sha256": {
+    "configuration.json": "f64df27ee9dddaf9b44b3bc2df4f583a80bb10af0925dbd23eafb84e21adc609",
+    "fold_metrics.csv": "49ff0d5f49c39fd04aa26fb03f6b11763a1f66ab5d362e621b127b1cc95fd35d",
+    "summary.json": "3132694055c4e2126a482dbf58558c7bbd30f96acdb670cfe53c988a425c6f8a",
+    "status.json": "eba091eb7296403068a6feeaec3ebeb721a4cdf2af2470086ce37f267cdab82d",
+    "oof_predictions.csv": "b279a75b2236120ec3d765d8e3e50acc935ecae85d63fd6f50a1ebce828f7868"
+  },
+  "evaluation_source_sha256": "764e0c5c7d73308e90f5aaf84a6815731bfec4188eaa508a79dc62fcbec59cc8",
+  "git_head_before_evaluation": "096db504601e45f41ac0fffbe7e838575dba6e7a",
+  "versions": {
+    "python": "3.11.0",
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "matplotlib": "3.11.2"
+  },
+  "step9_artifact_check": {
+    "models": 4,
+    "fold_rows": 20,
+    "oof_rows": 1716,
+    "status": "PASS"
+  },
+  "limitations": [
+    "Conditional on fixed OOF predictions and one grouped CV design; not retraining uncertainty.",
+    "Ordinal ratings assumed equally spaced; only 33 participants and two rating-7 observations.",
+    "No website-specific validation; no held-out test metrics or final model selection."
+  ]
+}

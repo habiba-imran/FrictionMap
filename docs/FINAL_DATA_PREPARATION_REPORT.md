@@ -141,7 +141,7 @@ The backend tests emitted a non-blocking TestClient dependency deprecation warni
 
 ## Project progress and future scope
 
-Habiba completed Steps 1–5, covering the research, dataset preparation, feature engineering and experimental website described above. Zainab completed Step 6 and reviewed Step 7. Step 8 implemented the regression data-loading pipeline. Step 9 completed initial candidate training and grouped cross-validation; Steps 10–19 remain upcoming.
+Habiba completed Steps 1–5, covering the research, dataset preparation, feature engineering and experimental website described above. Zainab completed Step 6 and reviewed Step 7. Step 8 implemented the regression data-loading pipeline. Step 9 completed initial candidate training and grouped cross-validation. Step 10 analyzed those training-side predictions; Steps 11–19 remain upcoming.
 
 The selected direction for subsequent ML work is regression only: Linear Regression, Random Forest Regressor and Gradient Boosting Regressor, with a numerical difficulty score and a derived difficulty level. The original proposal specified binary classification. Zainab subsequently confirmed that the supervisor directed the team to use its best research findings and did not require separate approval. The display thresholds remain a documented proposal for later implementation, not established psychological thresholds. DUX has no verified difficulty target, and synthetic assigned conditions are not human difficulty ratings. Step 9 trained initial research candidates; no final model has been selected or deployed.
 
@@ -339,3 +339,77 @@ The command `.\.venv\Scripts\python.exe -B -m scripts.regression_training run --
 During implementation an artificial non-finite-prediction test initially failed because its mock estimator did not mark itself as fitted; the fixture was corrected and the complete suite passed. Earlier provisional experiment runs were preserved under Git-ignored `scratch/` while source-hash recording and comparison handling were improved; none was overwritten. No prepared data, SDK, backend or website code was modified. The temporary PDF renderer was reused for this report; a durable repository export workflow remains future work.
 
 Step 10 should examine these training-side outputs, fold variability and participant-aware errors in detail. Final model selection, final test evaluation, artifact management, dashboard integration and difficulty-level presentation remain later steps.
+
+## Step 10 — Detailed Model Evaluation and Comparison
+
+### Evaluation objective and provenance
+
+Step 10 analyzed the fixed Step 9 models without fitting or tuning any research model. The original `results/regression_step9/initial_v3/` configuration, source and input hashes, fold metrics, summary and locally retained out-of-fold (OOF) predictions were checked against the Step 8 training-only loader. The verification reconstructed the participant-grouped folds, matched every target and fold assignment by validated training row, checked the 20 fold records and all 1,716 finite predictions, and recalculated saved metrics. Each of the four models has 429 predictions generated when the corresponding participant was held out. The Step 9 repeat experiment also matched all predictions to tolerance 10⁻¹⁰. The 104-row test partition was not used for prediction, scoring or model comparison. As documented in Step 9, the loader uses held-out identities and hashes only for integrity and separation checks; shared CSV parsing may transiently read fields before discarding them.
+
+The fixed candidates remain the median Dummy Regressor, Linear Regression with fold-fitted scaling, 200-tree Random Forest and 100-stage Gradient Boosting. No model or hyperparameter was changed. `scripts/regression_evaluation.py` is an analysis-only command. Its results are in `results/regression_step10/initial_v3/`; participant-linked details remain local and Git-ignored. The reproducibility configuration records input hashes, software versions, code hash, seed and bootstrap method.
+
+### Overall and fold-level comparison
+
+The table reports unweighted means over five folds and pooled OOF metrics across tasks. MAE and RMSE are expressed in ordinal rating points; the standard deviation is the population standard deviation across folds. Mean fold and pooled measures differ because folds have different sizes and the metrics aggregate differently. The absolute and percentage improvements below use pooled OOF MAE relative to Dummy.
+
+| Model | Fold MAE | MAE SD | Fold RMSE | Fold R² | OOF MAE | OOF RMSE | OOF R² | MAE gain |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Dummy | 0.898 | 0.049 | 1.313 | -0.174 | 0.895 | 1.312 | -0.162 | Reference |
+| Linear | 0.823 | 0.076 | 1.058 | 0.235 | 0.819 | 1.061 | 0.239 | 0.076 (8.5%) |
+| Random Forest | 0.869 | 0.088 | 1.101 | 0.172 | 0.866 | 1.106 | 0.174 | 0.029 (3.3%) |
+| Gradient Boosting | 0.841 | 0.073 | 1.063 | 0.229 | 0.838 | 1.066 | 0.233 | 0.057 (6.4%) |
+
+Linear has the lowest observed mean-fold and pooled MAE, but this is not a final model decision. Its mean-fold advantage over Gradient Boosting is 0.018 rating points. Linear has lower validation MAE in folds 1, 2, 3 and 5; Gradient Boosting is lower in fold 4. All three candidates have greater validation MAE than Dummy in fold 5. Linear and Gradient Boosting predictions are strongly correlated on matched OOF observations (Pearson 0.919; Spearman 0.926), though individual absolute errors differ by as much as 1.212 points. The full per-fold MAE, RMSE, R² and training scores are retained in `fold_comparison.csv`.
+
+![Figure 10.1. Mean participant-grouped validation MAE for the four fixed models; lower is better.](../results/regression_step10/initial_v3/figures/01_model_comparison.png)
+
+### Participant-level variation and paired uncertainty
+
+Each of the 33 training participants contributes 13 observations. Thus pooled task-weighted MAE and equally weighted participant MAE coincide in this dataset, although they are different estimands in general. Participant MAE varies considerably: Linear has median 0.777 and range 0.378–1.425; Gradient Boosting has median 0.795 and range 0.426–1.397; Random Forest has median 0.822 and range 0.447–1.427. Linear and Gradient Boosting each beat Dummy for 21 of 33 participants; Random Forest does so for 20. Linear beats Gradient Boosting for 21 participants and Gradient Boosting is better for 12. The advantage is therefore not consistent for every participant.
+
+Exploratory participant-level Spearman correlations between MAE and mean duration, mean clicks and mean keypresses are respectively 0.256, 0.203 and 0.099 for Linear, and 0.257, 0.243 and 0.014 for Gradient Boosting. Correlation with the participant's proportion of ratings 5–7 is 0.363 for Linear and 0.440 for Gradient Boosting. These are descriptive associations among only 33 people, not causal explanations or evidence that a feature should be changed.
+
+A paired participant-cluster bootstrap resampled 33 participant IDs with replacement, carrying all tasks for each selected participant and preserving multiplicity. The same resamples were used for every model. It used 5,000 replicates, seed 42 and 95% percentile intervals for the equally weighted mean participant MAE difference. The sign is model A minus model B; negative favors A.
+
+| Model A minus model B | Difference | 95% interval | Participants favoring A / B |
+| --- | ---: | ---: | ---: |
+| Linear − Gradient Boosting | -0.019 | -0.043 to 0.005 | 21 / 12 |
+| Linear − Dummy | -0.076 | -0.179 to 0.025 | 21 / 12 |
+| Gradient Boosting − Dummy | -0.057 | -0.156 to 0.041 | 21 / 12 |
+| Random Forest − Dummy | -0.029 | -0.135 to 0.076 | 20 / 13 |
+
+All intervals span zero, so these descriptive results do not establish reliable superiority. They are conditional on the existing OOF predictions and one grouped CV design; they do not capture the full uncertainty of retraining on new participants, alternative splits, other websites or population sampling. The small number of independent participants and reuse of training data across folds further limit inference. No causal or definitive significance claim is made.
+
+![Figure 10.2. Paired participant-bootstrap intervals for MAE differences; negative values favor the first model.](../results/regression_step10/initial_v3/figures/07_paired_intervals.png)
+
+### Difficulty rating and residual diagnostics
+
+The following OOF MAEs are descriptive by observed human rating. Rating 6 has only five examples and rating 7 only two; their values are highly unstable and should not be treated as reliable estimates for very difficult tasks.
+
+| Observed rating | Count | Dummy MAE | Linear MAE | Random Forest MAE | Gradient Boosting MAE |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 87 | 1.000 | 1.129 | 1.051 | 1.117 |
+| 2 | 170 | 0.000 | 0.386 | 0.478 | 0.409 |
+| 3 | 88 | 1.000 | 0.633 | 0.716 | 0.662 |
+| 4 | 52 | 2.000 | 1.334 | 1.347 | 1.305 |
+| 5 | 25 | 3.000 | 1.767 | 1.826 | 1.869 |
+| 6 | 5 | 4.000 | 2.053 | 2.244 | 2.300 |
+| 7 | 2 | 5.000 | 4.004 | 4.434 | 4.252 |
+
+For the two rating-7 observations, mean predicted values are approximately 3.00, 2.57 and 2.75 for Linear, Random Forest and Gradient Boosting respectively. All three underpredict both observations, but two examples cannot establish population behavior. At rating 1 the three models overpredict on average. These findings suggest compression toward middle ratings within this sample.
+
+![Figure 10.3. OOF MAE by observed rating. Rating 7 has only two observations.](../results/regression_step10/initial_v3/figures/06_rating_mae.png)
+
+Residual is defined as observed minus predicted: positive indicates underprediction. Mean OOF residuals are 0.490 for Dummy, 0.007 for Linear, 0.004 for Random Forest and 0.006 for Gradient Boosting. Overall means near zero do not remove the strong rating-specific errors. The proportions within one rating point are 80.4%, 65.3%, 66.4% and 67.6%, respectively; these are tolerance diagnostics, not classification accuracy. Maximum absolute errors are 5.00, 4.95, 5.44 and 5.10 points. None of the recorded OOF predictions falls outside 1–7; predictions were not clipped. Residual-versus-feature Spearman correlations for the three candidates are small in this sample and cannot establish causation. Detailed values, ±0.5 and ±2 tolerances and nine figures are retained with the results.
+
+### Training-versus-validation and research limitations
+
+Mean training versus validation MAE is 0.895 versus 0.898 for Dummy, 0.807 versus 0.823 for Linear, 0.651 versus 0.869 for Random Forest, and 0.760 versus 0.841 for Gradient Boosting. The larger Random Forest gap merits investigation but does not by itself prove harmful overfitting. Training scores are not estimates of unseen-person performance. Five folds alone cannot establish stability.
+
+These regression metrics treat adjacent categories of an ordinal human rating as equally spaced, an assumption rather than a measured continuous psychological scale. Predictions are approximate numerical estimates, not probabilities. Proposed Low/Moderate/High boundaries have not been optimized or validated here. Eyenalyzer cross-validation does not establish performance on the FrictionMap website. A consented human-rated target-website evaluation is planned for Step 13 if feasible; its 1–5 survey scale cannot simply be merged with the Eyenalyzer 1–7 scale without a justified and approved design.
+
+### Verification, reproducibility and next steps
+
+Two independent executions of the analysis with the same existing OOF inputs and seed produced matching output files. The combined regression data, training and evaluation tests passed 62 tests. The prepared-data manifest verified 34 files. No new research model was trained, no final model or deployable artifact was selected, and no backend or SDK integration occurred. The ordinary evaluation command requires the local ignored Step 9 OOF file; if absent, explicitly reproduce Step 9 in a new directory and compare it with the recorded aggregate artifacts before analysis. The existing master PDF is regenerated from this Markdown using `node scripts/render_master_report.cjs` and the installed Playwright/Chrome environment.
+
+Step 11 may review the verified training-side comparisons, participant uncertainty, high-rating errors and complexity before choosing a candidate and considering the previously planned final held-out evaluation. Any tuning, final selection and deployment must follow the separately approved later workflow; Step 10 itself does not make that decision.
