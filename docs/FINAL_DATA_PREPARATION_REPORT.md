@@ -141,9 +141,9 @@ The backend tests emitted a non-blocking TestClient dependency deprecation warni
 
 ## Project progress and future scope
 
-Habiba completed Steps 1–5, covering the research, dataset preparation, feature engineering and experimental website described above. Zainab completed Step 6 and reviewed Step 7. Step 8 implemented the regression data-loading pipeline. Step 9 completed initial candidate training and grouped cross-validation. Step 10 analyzed those training-side predictions; Steps 11–19 remain upcoming.
+Habiba completed Steps 1–5, covering the research, dataset preparation, feature engineering and experimental website described above. Zainab completed Step 6 and reviewed Step 7. Step 8 implemented the regression data-loading pipeline. Step 9 completed initial candidate training and grouped cross-validation. Step 10 analyzed those training-side predictions. Step 11 selected, refitted and evaluated an experimental research model; Steps 12–19 remain upcoming.
 
-The selected direction for subsequent ML work is regression only: Linear Regression, Random Forest Regressor and Gradient Boosting Regressor, with a numerical difficulty score and a derived difficulty level. The original proposal specified binary classification. Zainab subsequently confirmed that the supervisor directed the team to use its best research findings and did not require separate approval. The display thresholds remain a documented proposal for later implementation, not established psychological thresholds. DUX has no verified difficulty target, and synthetic assigned conditions are not human difficulty ratings. Step 9 trained initial research candidates; no final model has been selected or deployed.
+The selected direction for subsequent ML work is regression only: Linear Regression, Random Forest Regressor and Gradient Boosting Regressor, with a numerical difficulty score and a derived difficulty level. The original proposal specified binary classification. Zainab subsequently confirmed that the supervisor directed the team to use its best research findings and did not require separate approval. The display thresholds remain a documented proposal for later implementation, not established psychological thresholds. DUX has no verified difficulty target, and synthetic assigned conditions are not human difficulty ratings. Step 11 selected an experimental Linear Regression pipeline; it has not been deployed or validated on the FrictionMap website.
 
 For Step 7 and each subsequent step, update this same master Markdown report with the implementation, methodology, test evidence and results in the appropriate section; update the progress summary; and regenerate the same master PDF. Preserve earlier sections and avoid duplicate or separate step reports. The handoff documentation is a preparation-phase transfer snapshot, while this file is the continuing project report.
 
@@ -413,3 +413,58 @@ These regression metrics treat adjacent categories of an ordinal human rating as
 Two independent executions of the analysis with the same existing OOF inputs and seed produced matching output files. The combined regression data, training and evaluation tests passed 62 tests. The prepared-data manifest verified 34 files. No new research model was trained, no final model or deployable artifact was selected, and no backend or SDK integration occurred. The ordinary evaluation command requires the local ignored Step 9 OOF file; if absent, explicitly reproduce Step 9 in a new directory and compare it with the recorded aggregate artifacts before analysis. The existing master PDF is regenerated from this Markdown using `node scripts/render_master_report.cjs` and the installed Playwright/Chrome environment.
 
 Step 11 may review the verified training-side comparisons, participant uncertainty, high-rating errors and complexity before choosing a candidate and considering the previously planned final held-out evaluation. Any tuning, final selection and deployment must follow the separately approved later workflow; Step 10 itself does not make that decision.
+
+## Step 11 — Final Regression Model Selection, Held-Out Evaluation and Model Artifact
+
+### Selection and approval
+
+The objective was to select one experimental regression pipeline using only the previously recorded training-side evidence, refit it on the frozen training partition and perform the single approved participant-held-out evaluation. The three candidates and median Dummy baseline were compared in Steps 9–10. Linear Regression had the lowest mean grouped-CV MAE (0.823 rating points) and a relatively simple, interpretable structure. Gradient Boosting was close (0.841), and the participant-bootstrap interval for their difference crossed zero; the selection is a pragmatic research choice, not proof of superiority. Random Forest had a higher mean CV MAE (0.869) and a larger observed training–validation gap. The Dummy is a reference rather than a deployment candidate.
+
+Zainab explicitly approved the Linear Regression configuration and one held-out evaluation. Before test outcomes were accessed for this evaluation, the approved configuration, rationale, dataset and source hashes, code revision, versions, baseline and test protocol were written to `results/regression_step11/initial_v1/selection_lock.json` and verified. Its SHA-256 is `2defd9ba7588194802856d61a29de9c092df33bed248e5f0a5b98033f20dd1ff`. This is an audit safeguard, not cryptographic access control. The code revision before the lock was `57b5550d5473c2797485cc931c837588d8b8ae53`; the lock also records hashes for the newly written, then-uncommitted workflow code.
+
+### Frozen configuration and training
+
+The approved feature order is `duration_ms`, `click_count`, `keypress_count`; the target is the original ordered human difficulty rating encoded as `difficulty_ordinal_7` on 1–7. The pipeline is `StandardScaler(copy=True, with_mean=True, with_std=True)` followed by `LinearRegression(copy_X=True, fit_intercept=True, n_jobs=None, positive=False, tol=1e-6)`. The separate reference is `DummyRegressor(strategy="median", constant=None, quantile=None)`. No hyperparameter search or predictor changes were performed.
+
+The selected pipeline and Dummy were fitted on all 429 training tasks from 33 participants. The scaler was fitted only on training inputs. The complete Linear pipeline and Dummy were saved locally; the Linear model reloaded with identical predictions on eight training-side feature rows, maximum absolute difference 0.0 at tolerance 10⁻¹². This is a serialization check, not an estimate of generalization. The model is experimental and research-only.
+
+### One held-out evaluation
+
+The selection lock was verified before the held-out evaluation. A durable start marker was created before reading the held-out labels. The existing loader checked the frozen features and participant identities; the evaluation-only code reconciled each held-out target with the original rating, task identity and split-row metadata. It then evaluated only the frozen Linear pipeline and training-fitted median Dummy on 104 tasks from eight participants, with no train–test participant overlap. No model fitting or tuning occurred during evaluation. Errors below use raw, unclipped predictions; residual means observed minus predicted.
+
+| Held-out metric | Linear Regression | Median Dummy |
+| --- | ---: | ---: |
+| MAE, rating points | 1.027 | 1.058 |
+| RMSE, rating points | 1.289 | 1.448 |
+| R² | 0.140 | -0.084 |
+| Mean residual | -0.011 | 0.404 |
+| Median absolute error | 0.967 | 1.000 |
+| Within ±1 rating point | 51.9% | 78.8% |
+| Maximum absolute error | 3.840 | 5.000 |
+| Predictions outside 1–7 | 0 | 0 |
+
+The within-one-point figure is a tolerance diagnostic, not classification accuracy. Linear's held-out MAE is modestly lower than the Dummy's, but its within-one-point fraction is lower. Linear's held-out MAE of 1.027 is higher than its training-side mean grouped-CV MAE of 0.823 and pooled OOF MAE of 0.819. These summaries use different participant sets and aggregation, so the difference does not establish a precise generalization gap. Only eight independent held-out participants are available. No arbitrary research-performance threshold was set; successful execution does not imply acceptable prediction quality for every use.
+
+### Participant and rating-level limitations
+
+Each held-out participant has 13 tasks. Linear's participant-level MAE has a mean of 1.027, median 0.994 and range 0.632–1.802; the Dummy range is 0.462–2.077. Participant-linked rows and individual errors remain local and Git-ignored. The following rating-specific results are descriptive, with particularly small counts at the high end.
+
+| Observed rating | Test count | Linear MAE | Dummy MAE | Linear mean prediction |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 34 | 1.202 | 1.000 | 2.202 |
+| 2 | 29 | 0.383 | 0.000 | 2.366 |
+| 3 | 19 | 0.639 | 1.000 | 2.590 |
+| 4 | 14 | 1.388 | 2.000 | 2.621 |
+| 5 | 4 | 2.030 | 3.000 | 2.970 |
+| 6 | 3 | 3.821 | 4.000 | 2.179 |
+| 7 | 1 | 3.664 | 5.000 | 3.336 |
+
+The model substantially underpredicted all three rating-6 tasks and the one rating-7 task. These tiny groups cannot support reliable category-level performance claims, but the observed errors are concerning. Similar underprediction of the two training-side rating-7 OOF observations was already reported in Step 10. The human rating is ordinal, and regression assumes equal numeric spacing between categories; predicted values are approximate scores, not probabilities. Neither this Eyenalyzer result nor technical serialization establishes reliability on FrictionMap's own website. Its 1–5 survey scale differs from the 1–7 training target and requires a justified study design before any merging.
+
+### Artifact, verification and remaining work
+
+The locally saved `artifacts/regression_step11/initial_v1/linear_pipeline.joblib` has SHA-256 `37670ee93df16d25dc0e7ac786c4eee90d2ab2f280fc3c731937fe396035e15b`; its accompanying manifest records schema, versions, the selection-lock hash and intended research-only use. The Linear and Dummy serialized files are Git-ignored. Joblib/pickle deserialization can execute code: load only trusted local artifacts after checking the manifest and hash, in the recorded Python 3.11.0, scikit-learn 1.9.1, NumPy 2.3.5, pandas 3.0.1 and joblib 1.6.0 environment. The standalone inference utility validates exact feature names and order, numeric finiteness, positive duration and nonnegative integer counts; it preserves raw predictions.
+
+The saved evaluation was audited without rerunning the held-out evaluation or rereading held-out source labels: frozen predictions reproduced with maximum absolute difference 8.88 × 10⁻¹⁶ at tolerance 10⁻¹². Forty-one new Step 11 software tests passed; the combined selected Step 8, Step 9, Step 10 and Step 11 suite passed 83 tests. The other prior Step 8 corruption tests were not rerun because their fixtures repeatedly copy real held-out metadata; the selected Step 8 checks include the loader, split, hashes and historical binary-loader compatibility. All 34 prepared-data manifest hashes matched after evaluation. No original data, frontend, SDK, backend or dashboard functionality changed.
+
+Step 12 may later implement an approved display interpretation while preserving raw output. Separate consented human-rated validation is needed before claiming that this model predicts difficulty on the FrictionMap website. UI-element attribution and recommendations require separate behavioral analysis. No production readiness or website-specific reliability is claimed.

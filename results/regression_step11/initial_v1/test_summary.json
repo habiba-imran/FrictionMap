@@ -1,0 +1,52 @@
+{
+  "selection_id": "step11-linear-research-v1",
+  "scope": "one frozen Eyenalyzer held-out evaluation",
+  "raw_predictions": true,
+  "residual_definition": "actual minus prediction",
+  "models": {
+    "Linear Regression": {
+      "mae": 1.0266026760612734,
+      "rmse": 1.2891401206814428,
+      "r2": 0.14028513372306728,
+      "n": 104,
+      "participants": 8,
+      "mean_signed_error_actual_minus_prediction": -0.011035407209035552,
+      "median_absolute_error": 0.9670742083693238,
+      "within_one_point_fraction": 0.5192307692307693,
+      "absolute_error_q25": 0.41504438394627996,
+      "absolute_error_q75": 1.2829923094730205,
+      "maximum_absolute_error": 3.8399532454320107,
+      "prediction_below_1": 0,
+      "prediction_above_7": 0,
+      "participant_mae_mean": 1.0266026760612736,
+      "participant_mae_min": 0.6324004253783134,
+      "participant_mae_median": 0.9939047740792377,
+      "participant_mae_max": 1.801652966549638
+    },
+    "Dummy Regressor": {
+      "mae": 1.0576923076923077,
+      "rmse": 1.4478100172860549,
+      "r2": -0.08436961928448428,
+      "n": 104,
+      "participants": 8,
+      "mean_signed_error_actual_minus_prediction": 0.40384615384615385,
+      "median_absolute_error": 1.0,
+      "within_one_point_fraction": 0.7884615384615384,
+      "absolute_error_q25": 0.0,
+      "absolute_error_q75": 1.0,
+      "maximum_absolute_error": 5.0,
+      "prediction_below_1": 0,
+      "prediction_above_7": 0,
+      "participant_mae_mean": 1.0576923076923077,
+      "participant_mae_min": 0.46153846153846156,
+      "participant_mae_median": 1.0,
+      "participant_mae_max": 2.076923076923077
+    }
+  },
+  "limitations": [
+    "Only eight held-out participants",
+    "Ordinal seven-category target treated numerically",
+    "Not validated on the FrictionMap website",
+    "Experimental research only"
+  ]
+}

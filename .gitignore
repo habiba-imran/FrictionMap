@@ -27,6 +27,8 @@ __pycache__/
 /datasets/simulation_runs/
 /results/regression_step9/**/oof_predictions.csv
 /results/regression_step10/**/participant_details.csv
+/results/regression_step11/**/private_*.csv
+/artifacts/regression_step11/**/*.joblib
 /scratch/
 *.sqlite
 *.sqlite-*

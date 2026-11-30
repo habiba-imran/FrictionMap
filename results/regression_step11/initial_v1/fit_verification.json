@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "training_rows": 429,
+  "training_participants": 33,
+  "fit_used_test_data": false,
+  "reload_training_sample_rows": 8,
+  "reload_max_abs_difference": 0.0,
+  "reload_tolerance": 1e-12,
+  "model_sha256": "37670ee93df16d25dc0e7ac786c4eee90d2ab2f280fc3c731937fe396035e15b",
+  "baseline_sha256": "61bc62608aef6cdfc2808c79ba560c0a0f963a897132508ffaa2a180618af2f2",
+  "lock_sha256": "2defd9ba7588194802856d61a29de9c092df33bed248e5f0a5b98033f20dd1ff"
+}

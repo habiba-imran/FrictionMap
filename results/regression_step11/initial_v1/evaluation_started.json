@@ -1,0 +1,8 @@
+{
+  "status": "started",
+  "recorded_utc": "2026-11-30T16:20:57.319964+00:00",
+  "selection_lock_sha256": "2defd9ba7588194802856d61a29de9c092df33bed248e5f0a5b98033f20dd1ff",
+  "model_sha256": "37670ee93df16d25dc0e7ac786c4eee90d2ab2f280fc3c731937fe396035e15b",
+  "baseline_sha256": "61bc62608aef6cdfc2808c79ba560c0a0f963a897132508ffaa2a180618af2f2",
+  "test_outcomes_access_may_follow": true
+}
