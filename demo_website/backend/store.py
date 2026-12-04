@@ -19,8 +19,22 @@ def canonical(event):
     return json.dumps(event.model_dump(),sort_keys=True,separators=(',',':'))
 
 class Store:
-    def __init__(self,path):
+    def __init__(self,path,read_only=False):
         self.path = Path(path)
+        self.read_only = read_only
+        self.has_context = False
+        if read_only and not self.path.is_file():
+            raise ValueError('Read-only study database does not exist')
+        if not read_only and self.path.resolve() == (Path(__file__).resolve().parents[1]/'data'/'study.sqlite').resolve():
+            raise ValueError('Historical study.sqlite is protected; select a separate QA database')
+        if self.path.exists() and self.path.stat().st_size:
+            with sqlite3.connect(self.path.resolve().as_uri()+'?mode=ro',uri=True) as existing:
+                tables = {r[0] for r in existing.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            self.has_context = 'study_context' in tables
+            if 'participants' in tables and not self.has_context and not read_only:
+                raise ValueError('Historical database is read-only; no automatic migration is permitted')
+        if read_only:
+            return
         self.path.parent.mkdir(parents=True,exist_ok=True)
         with self.transaction() as db:
             db.executescript('''
@@ -51,15 +65,25 @@ class Store:
                   task_attempt_id TEXT PRIMARY KEY REFERENCES attempts(task_attempt_id),
                   difficulty_rating_1_5 INTEGER CHECK(difficulty_rating_1_5 BETWEEN 1 AND 5),
                   difficulty_binary INTEGER CHECK(difficulty_binary IN (0,1)), recorded_at TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS study_context(
+                  participant_id TEXT PRIMARY KEY REFERENCES participants(participant_id),
+                  study_phase TEXT NOT NULL CHECK(study_phase IN ('qa','synthetic','pilot','main')),
+                  protocol_version TEXT NOT NULL, consent_policy_version TEXT NOT NULL,
+                  instrument_version TEXT NOT NULL, withdrawn_at TEXT);
+                CREATE TABLE IF NOT EXISTS ratings_1_7(
+                  task_attempt_id TEXT PRIMARY KEY REFERENCES attempts(task_attempt_id),
+                  difficulty_rating_1_7 INTEGER CHECK(difficulty_rating_1_7 BETWEEN 1 AND 7),
+                  instrument_version TEXT NOT NULL, recorded_at TEXT NOT NULL);
             ''')
+        self.has_context = True
 
     @contextmanager
     def transaction(self):
-        db = sqlite3.connect(self.path,timeout=15)
+        db = sqlite3.connect(self.path.resolve().as_uri()+'?mode=ro',uri=True,timeout=15) if self.read_only else sqlite3.connect(self.path,timeout=15)
         db.row_factory = sqlite3.Row
         db.execute('PRAGMA foreign_keys=ON')
         try:
-            db.execute('BEGIN IMMEDIATE')
+            db.execute('BEGIN' if self.read_only else 'BEGIN IMMEDIATE')
             yield db
             db.commit()
         except Exception:
@@ -73,7 +97,11 @@ class Store:
                             JOIN participants p USING(participant_id) WHERE task_attempt_id=?''',(attempt_id,)).fetchone()
         if row is None:
             raise HTTPException(404,'Unknown task attempt')
-        return dict(row)
+        data = dict(row)
+        context = db.execute('SELECT * FROM study_context WHERE participant_id=?',(data['participant_id'],)).fetchone() if self.has_context else None
+        data.update(dict(context) if context else {'study_phase':'legacy_unverified','protocol_version':'legacy-1.0',
+                    'consent_policy_version':'legacy-unverified','instrument_version':'legacy-1-5', 'withdrawn_at':None})
+        return data
 
     def session(self,db,session_id):
         row = db.execute('SELECT * FROM participants WHERE session_id=?',(session_id,)).fetchone()
@@ -81,11 +109,15 @@ class Store:
             raise HTTPException(404,'Unknown session')
         data = dict(row)
         data.pop('registration_id')
-        data['assignments'] = [dict(r) for r in db.execute('''SELECT a.*,r.recorded_at AS rating_recorded_at FROM attempts a
-            LEFT JOIN ratings r USING(task_attempt_id) WHERE participant_id=? ORDER BY task_order''',(row['participant_id'],))]
+        context = db.execute('SELECT * FROM study_context WHERE participant_id=?',(row['participant_id'],)).fetchone() if self.has_context else None
+        data.update(dict(context) if context else {'study_phase':'legacy_unverified','withdrawn_at':None})
+        rating_time = 'COALESCE(v.recorded_at,r.recorded_at)' if self.has_context else 'r.recorded_at'
+        join = 'LEFT JOIN ratings_1_7 v USING(task_attempt_id)' if self.has_context else ''
+        data['assignments'] = [dict(r) for r in db.execute(f'''SELECT a.*,{rating_time} AS rating_recorded_at FROM attempts a
+            LEFT JOIN ratings r USING(task_attempt_id) {join} WHERE a.participant_id=? ORDER BY task_order''',(row['participant_id'],))]
         return data
 
-    def register(self,registration):
+    def register(self,registration,policy_version='development-unapproved-1'):
         with self.transaction() as db:
             previous = db.execute('SELECT * FROM participants WHERE registration_id=?',(registration.registration_id,)).fetchone()
             if previous:
@@ -96,6 +128,9 @@ class Store:
             participant_id,session_id = str(uuid4()),str(uuid4())
             db.execute('INSERT INTO participants VALUES (?,?,?,?,?,?,?,?)',
                        (participant_id,session_id,registration.registration_id,1,registration.study_mode,registration.scenario_id,block,now()))
+            phase = 'synthetic' if registration.study_mode=='synthetic' else 'qa'
+            db.execute('INSERT INTO study_context VALUES (?,?,?,?,?,NULL)',(participant_id,phase,'step13a-qa-1',
+                       policy_version,'synthetic-none' if phase=='synthetic' else 'eyenalyzer-style-1-7-v1'))
             # Four-block Latin counterbalance; human and synthetic enrollment have separate counters.
             plans = [ [('profile','A'),('appointment','B')], [('appointment','A'),('profile','B')],
                       [('profile','B'),('appointment','A')], [('appointment','B'),('profile','A')] ]
@@ -168,6 +203,7 @@ class Store:
     def start(self,attempt_id,event):
         with self.transaction() as db:
             a = self.attempt(db,attempt_id)
+            if a['withdrawn_at']: conflict('Session withdrawn')
             if event.event_type!='task_start' or event.sequence_no!=1 or event.timestamp!=0:
                 conflict('Start must be task_start, sequence 1, elapsed 0')
             if a['terminal_status']!='not_started':
@@ -176,7 +212,8 @@ class Store:
                     return {'accepted':False}
                 conflict('Task already started')
             pending = db.execute('''SELECT 1 FROM attempts a LEFT JOIN ratings r USING(task_attempt_id)
-                WHERE a.participant_id=? AND a.task_order<? AND (a.terminal_status IN ('running','not_started') OR r.task_attempt_id IS NULL)''',
+                LEFT JOIN ratings_1_7 v USING(task_attempt_id)
+                WHERE a.participant_id=? AND a.task_order<? AND (a.terminal_status IN ('running','not_started') OR (r.task_attempt_id IS NULL AND v.task_attempt_id IS NULL))''',
                 (a['participant_id'],a['task_order'])).fetchone()
             if pending:
                 conflict('Finish previous task and answer or skip its survey first')
@@ -187,12 +224,14 @@ class Store:
     def batch(self,attempt_id,events):
         with self.transaction() as db:
             a = self.attempt(db,attempt_id)
+            if a['withdrawn_at']: conflict('Session withdrawn')
             accepted = sum(self.add_event(db,a,event) for event in events)
             return {'accepted':accepted,'deduplicated':len(events)-accepted}
 
     def end(self,attempt_id,event,timeout_ms):
         with self.transaction() as db:
             a = self.attempt(db,attempt_id)
+            if a['withdrawn_at']: conflict('Session withdrawn')
             if event.event_type!='task_end':
                 conflict('End requires task_end')
             if a['terminal_status'] not in {'not_started','running'}:
@@ -217,17 +256,30 @@ class Store:
     def interrupt(self,attempt_id,reason):
         with self.transaction() as db:
             a = self.attempt(db,attempt_id)
+            if a['withdrawn_at']: conflict('Session withdrawn')
             if a['terminal_status'] in {'running','not_started'}:
                 db.execute("UPDATE attempts SET terminal_status='incomplete',interruption_reason=? WHERE task_attempt_id=?",(reason,attempt_id))
         return {'ok':True}
 
-    def rate(self,attempt_id,rating):
+    def rate(self,attempt_id,rating,instrument):
         with self.transaction() as db:
             a = self.attempt(db,attempt_id)
+            if a['withdrawn_at']: conflict('Session withdrawn')
             if a['terminal_status'] in {'not_started','running'}:
                 conflict('Survey is only available after task terminal/interrupted state')
             if a['study_mode']=='synthetic' and rating is not None:
                 conflict('Synthetic sessions cannot submit difficulty ratings')
+            if a['study_mode']=='human':
+                if instrument != 'difficulty_rating_1_7' or a['study_phase']!='qa':
+                    conflict('New QA human sessions require the versioned 1–7 instrument')
+                previous = db.execute('SELECT * FROM ratings_1_7 WHERE task_attempt_id=?',(attempt_id,)).fetchone()
+                if previous:
+                    if previous['difficulty_rating_1_7'] != rating: conflict('Rating already recorded; immutable survey response')
+                    return {'saved':False}
+                db.execute('INSERT INTO ratings_1_7 VALUES (?,?,?,?)',(attempt_id,rating,a['instrument_version'],now()))
+                return {'saved':True}
+            if instrument != 'difficulty_rating_1_5':
+                conflict('Synthetic skip uses the legacy null-only instrument')
             previous = db.execute('SELECT * FROM ratings WHERE task_attempt_id=?',(attempt_id,)).fetchone()
             if previous:
                 if previous['difficulty_rating_1_5'] != rating:
@@ -236,10 +288,22 @@ class Store:
             db.execute('INSERT INTO ratings VALUES (?,?,?,?)',(attempt_id,rating,difficulty_label(rating),now()))
             return {'saved':True}
 
+    def withdraw(self,session_id):
+        """Stop an isolated QA session and exclude it; does not promise deletion."""
+        with self.transaction() as db:
+            session=self.session(db,session_id)
+            if session['study_phase']!='qa': conflict('Withdrawal QA is available only for new QA sessions')
+            if not session['withdrawn_at']:
+                db.execute('UPDATE study_context SET withdrawn_at=? WHERE participant_id=?',(now(),session['participant_id']))
+                db.execute("UPDATE attempts SET terminal_status='incomplete',interruption_reason='withdrawn' WHERE participant_id=? AND terminal_status IN ('not_started','running')",(session['participant_id'],))
+        return {'withdrawn':True,'deletion_requested':False}
+
     def snapshot(self):
         with self.transaction() as db:
             participants = [dict(r) for r in db.execute('SELECT * FROM participants')]
             attempts = [self.attempt(db,r[0]) for r in db.execute('SELECT task_attempt_id FROM attempts ORDER BY rowid')]
             events = [json.loads(r[0]) for r in db.execute('SELECT payload FROM events ORDER BY task_attempt_id,sequence_no')]
             ratings = [dict(r) for r in db.execute('SELECT * FROM ratings')]
+            if self.has_context:
+                ratings += [dict(r) for r in db.execute('SELECT * FROM ratings_1_7')]
         return participants,attempts,events,ratings

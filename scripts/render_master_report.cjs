@@ -26,7 +26,7 @@ for (let i = 0; i < lines.length; i++) {
     flush(); const cells = x => x.trim().slice(1, -1).split('|').map(c => c.trim());
     const headers = cells(line); let rows = []; i += 2;
     for (; i < lines.length && lines[i].startsWith('|'); i++) rows.push(cells(lines[i])); i--;
-    const classes = [headers[0] === 'Method' ? 'model-table' : '', headers.length >= 8 ? 'compact' : '', rows.length <= 8 ? 'small' : ''].filter(Boolean).join(' ');
+    const classes = [headers[0] === 'Method' ? 'model-table' : '', headers[0] === 'Model input' ? 'feature-compatibility' : '', headers.length >= 8 ? 'compact' : '', rows.length <= 8 ? 'small' : ''].filter(Boolean).join(' ');
     out.push('<table class="' + classes + '"><thead><tr>' + headers.map(c => '<th>' + inline(c) + '</th>').join('') + '</tr></thead><tbody>' + rows.map(r => '<tr>' + r.map(c => '<td>' + inline(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table>');
     continue;
   }
@@ -43,6 +43,9 @@ h2 { font-size: 14pt; color: #17354a; margin: 6mm 0 2.4mm; } h3 { font-size: 11.
 table { width: 100%; border-collapse: collapse; margin: 3mm 0 4mm; font-size: 9pt; line-height: 1.32; }
 table.small { break-inside: avoid; } table.compact { font-size: 7.7pt; } table.compact th, table.compact td { padding: 1.5mm 1mm; overflow-wrap: normal; }
 table.model-table th:first-child, table.model-table td:first-child { width: 23%; overflow-wrap: normal; }
+table.feature-compatibility th:nth-child(1), table.feature-compatibility td:nth-child(1) { width: 20%; }
+table.feature-compatibility th:nth-child(2), table.feature-compatibility td:nth-child(2) { width: 32%; }
+table.feature-compatibility th:nth-child(3), table.feature-compatibility td:nth-child(3) { width: 48%; }
 thead { display: table-header-group; } tr { break-inside: avoid; } th,td { border: .5pt solid #b8c3c9; padding: 1.7mm 1.5mm; text-align: left; vertical-align: top; overflow-wrap: normal; }
 th { background: #e8eff2; color: #17354a; } code { font-family: Consolas, monospace; font-size: .87em; overflow-wrap: anywhere; }
 figure { margin: 4mm auto; text-align: center; } figure img { max-width: 100%; max-height: 115mm; object-fit: contain; }

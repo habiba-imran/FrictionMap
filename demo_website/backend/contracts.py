@@ -1,3 +1,4 @@
+
 """Strict allowlisted wire contract: values and raw selectors cannot enter storage."""
 from __future__ import annotations
 
@@ -31,6 +32,7 @@ class Strict(BaseModel):
 class Registration(Strict):
     consent: Literal[True]
     study_mode: Literal['human','synthetic'] = 'human'
+    study_phase: Literal['qa','pilot','main'] | None = None
     scenario_id: SCENARIOS | None = None
     registration_id: str = Field(min_length=36, max_length=36)
 
@@ -121,6 +123,13 @@ class Batch(Strict):
 
 class Rating(Strict):
     difficulty_rating_1_5: int | None = Field(default=None, ge=1,le=5)
+    difficulty_rating_1_7: int | None = Field(default=None, ge=1,le=7)
+
+    @model_validator(mode='after')
+    def one_instrument(self):
+        if len(self.model_fields_set & {'difficulty_rating_1_5','difficulty_rating_1_7'}) != 1:
+            raise ValueError('Provide exactly one rating instrument, including an explicit null for a skip')
+        return self
 
 class Interrupt(Strict):
     reason: Literal['page_exit','reload']

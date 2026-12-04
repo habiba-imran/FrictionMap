@@ -25,7 +25,7 @@ export default defineConfig({
   use:{baseURL:'http://127.0.0.1:5173',browserName:'chromium',headless:true,launchOptions:executable?{executablePath:executable}:{},screenshot:'only-on-failure',trace:'off',viewport:{width:1366,height:950}},
   webServer:[
     {command:`"${python}" -m backend.run`,url:'http://127.0.0.1:8000/api/health',reuseExistingServer:false,timeout:60000,
-     env:{FRICTIONMAP_DB:db,FRICTIONMAP_EXPORT_DIR:path.join(appRoot,'test-results','e2e-exports'),FRICTIONMAP_TEST_RUN:process.env.FRICTIONMAP_TEST_RUN!,FRICTIONMAP_BACKEND_PID:process.env.FRICTIONMAP_BACKEND_PID!,FRICTIONMAP_TIMEOUT_MS:'20000',PYTHONDONTWRITEBYTECODE:'1'}},
+     env:{FRICTIONMAP_DB:db,FRICTIONMAP_PHASE:'qa',FRICTIONMAP_EXPORT_DIR:path.join(appRoot,'test-results','e2e-exports'),FRICTIONMAP_TEST_RUN:process.env.FRICTIONMAP_TEST_RUN!,FRICTIONMAP_BACKEND_PID:process.env.FRICTIONMAP_BACKEND_PID!,FRICTIONMAP_TIMEOUT_MS:'20000',PYTHONDONTWRITEBYTECODE:'1'}},
     {command:'npm run dev',url:'http://127.0.0.1:5173',reuseExistingServer:false,timeout:60000},
   ],
 });

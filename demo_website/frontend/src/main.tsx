@@ -5,7 +5,7 @@ import {PROFILE_SAMPLE,APPOINTMENT_SAMPLE,FIELD_LABELS,MESSAGES,validateProfile,
 import './style.css';
 
 type Attempt={task_attempt_id:string;task_family:'profile'|'appointment';task_id:string;variant_id:'A'|'B';task_order:number;terminal_status:string;rating_recorded_at:string|null};
-type Session={participant_id:string;session_id:string;study_mode:'human'|'synthetic';scenario_id:string|null;assignments:Attempt[]};
+type Session={participant_id:string;session_id:string;study_mode:'human'|'synthetic';scenario_id:string|null;withdrawn_at?:string|null;assignments:Attempt[]};
 type Outcome='completed'|'abandoned'|'timeout'|'failed';
 async function api<T>(path:string,payload?:unknown):Promise<T>{
   const response=await fetch('/api'+path,{method:payload===undefined?'GET':'POST',headers:payload===undefined?{}:{'Content-Type':'application/json'},body:payload===undefined?undefined:JSON.stringify(payload)});
@@ -13,7 +13,7 @@ async function api<T>(path:string,payload?:unknown):Promise<T>{
   return response.json();
 }
 const names={profile:'Profile registration',appointment:'Appointment booking'};
-const anchors=['Very easy','Easy','Neither easy nor difficult','Difficult','Very difficult'];
+const anchors=['Very easy','Easy','Rather easy','Indecisive','Rather difficult','Difficult','Very difficult'];
 function Mark(){return <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M5 25V7h7v10h8V7h7v18h-7v-5h-8v5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round"/></svg>;}
 
 function App(){
@@ -22,17 +22,20 @@ function App(){
   const registrationId=useRef(crypto.randomUUID());
   const query=new URLSearchParams(location.search);
   const synthetic=query.get('mode')==='synthetic';
+  const qa=query.get('mode')==='qa';
   const scenario=query.get('scenario')||'smooth';
   const [timeoutMs,setTimeoutMs]=useState(300000);
+  const [qaReady,setQaReady]=useState(false),[withdrawError,setWithdrawError]=useState(''),[withdrawDone,setWithdrawDone]=useState(false);
   function accept(s:Session){
+    if(s.withdrawn_at){setSession(s);setWithdrawDone(true);setScreen('withdrawn');localStorage.removeItem('frictionmap.session');return;}
     setSession(s);localStorage.setItem('frictionmap.session',s.session_id);
     const next=s.assignments.find(a=>!a.rating_recorded_at);
     setScreen(!next?'complete':next.terminal_status==='not_started'?'instructions':'survey');
   }
   useEffect(()=>{
-    void api<{task_timeout_ms:number}>('/health').then(c=>setTimeoutMs(c.task_timeout_ms)).catch(()=>{});
+    void api<{task_timeout_ms:number;qa_enabled:boolean}>('/health').then(c=>{setTimeoutMs(c.task_timeout_ms);setQaReady(c.qa_enabled);}).catch(()=>{});
     const saved=localStorage.getItem('frictionmap.session');
-    if(saved){setBusy(true);void (async()=>{
+    if(saved&&(qa||synthetic)){setBusy(true);void (async()=>{
       const interrupted=sessionStorage.getItem('frictionmap.activeAttempt');
       if(interrupted){await api(`/attempts/${interrupted}/interrupt`,{reason:'reload'});sessionStorage.removeItem('frictionmap.activeAttempt');}
       return api<Session>(`/sessions/${saved}/recover`,{});
@@ -40,15 +43,22 @@ function App(){
   },[]);
   async function register(){
     setBusy(true);setError('');
-    try{accept(await api<Session>('/sessions',{consent,study_mode:synthetic?'synthetic':'human',scenario_id:synthetic?scenario:null,registration_id:registrationId.current}));}
+    try{accept(await api<Session>('/sessions',{consent,study_mode:synthetic?'synthetic':'human',study_phase:synthetic?null:'qa',scenario_id:synthetic?scenario:null,registration_id:registrationId.current}));}
     catch(e){setError((e as Error).message);}finally{setBusy(false);}
   }
   const attempt=session?.assignments.find(a=>!a.rating_recorded_at);
   async function refresh(){if(session)accept(await api<Session>(`/sessions/${session.session_id}`));}
+  async function withdraw(){
+    if(!session)return;
+    setScreen('withdrawn');setWithdrawError('');
+    try{await api(`/sessions/${session.session_id}/withdraw`,{});localStorage.removeItem('frictionmap.session');sessionStorage.removeItem('frictionmap.activeAttempt');setWithdrawDone(true);}
+    catch{setWithdrawError('Withdrawal could not be saved. Keep this page open and retry.');}
+  }
   return <div className="app" data-screen={screen} data-study-mode={session?.study_mode||(synthetic?'synthetic':'human')} data-attempt-id={attempt?.task_attempt_id} data-family={attempt?.task_family} data-variant={attempt?.variant_id}>
     <a className="skip" href="#main">Skip to content</a>
     <header><a className="brand" href="#main"><Mark/><span>FrictionMap<span className="brand-sub">INTERACTION STUDY</span></span></a><span className="local-label"><span/>Local research session</span></header>
     {((session?.study_mode==='synthetic')||(!session&&synthetic))&&<div className="synthetic-banner" role="status">Synthetic test session · scenario: {session?.scenario_id||scenario} · difficulty ratings disabled</div>}
+    {qa&&<div className="synthetic-banner" role="status">SOFTWARE QA ONLY — fictional test records; do not recruit participants or use these results as research data.</div>}
     <div className="layout">
       <aside className="study-rail"><p className="eyebrow">A LITTLE CONTEXT</p><h2>Every interaction<br/>tells a story.</h2><p>Help us understand what makes everyday website tasks feel straightforward—or difficult.</p>
         <ol className="journey"><li className={screen==='intro'?'current':''}><span>01</span><div>Get comfortable<small>Introduction & consent</small></div></li><li className={screen==='instructions'||screen==='task'?'current':''}><span>02</span><div>Try two tasks<small>Profile & appointment forms</small></div></li><li className={screen==='survey'?'current':''}><span>03</span><div>Share your experience<small>A short rating after each task</small></div></li></ol>
@@ -58,15 +68,20 @@ function App(){
       <main id="main" tabIndex={-1}>
         {error&&<div className="error-banner" role="alert">{error}</div>}
         {screen==='intro'&&<section className="card welcome"><div className="pill">RESEARCH, AT YOUR PACE</div><h1>Small tasks.<br/>Useful insights.</h1><p className="lead">Try two familiar forms, then tell us how each one felt. There are no right or wrong difficulty ratings.</p>
-          <div className="facts"><div><b>02</b><span>short tasks</span></div><div><b>~8 min</b><span>typical session</span></div><div><b>1–5</b><span>difficulty scale</span></div></div>
+          <div className="facts"><div><b>02</b><span>short tasks</span></div><div><b>~8 min</b><span>typical session</span></div><div><b>1–7</b><span>QA difficulty scale</span></div></div>
           <div className="consent-copy"><h2>Before you begin</h2><p>We record clicks, keyboard counts, field focus, change-event counts, scrolling, page visibility, validation results, navigation, and task timing. We do not collect typed characters, form values, clipboard data, or browser fingerprints.</p><p>Use only the fictional details supplied. Please do not enter your real name, contact details, or date of birth. You can give up on a task or skip a rating.</p><p>Your random study ID links these two tasks. The records stay in this local research system until a researcher exports them. Reloading during a task marks its capture incomplete.</p></div>
-          <label className="consent"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)}/><span>I consent to this interaction study and understand that I should use fictional information.</span></label>
-          <button className="primary" disabled={!consent||busy} onClick={()=>void register()}>{busy?'Connecting…':'Start Experiment'}<span aria-hidden="true">→</span></button>
+          <p className="callout">Development consent is unapproved. Researcher contact, retention, withdrawal deadline and institutional requirements are pending. Genuine research enrollment is disabled.</p>
+          <label className="consent"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)}/><span>I acknowledge this is an isolated software test using fictional information.</span></label>
+          <button className="primary" disabled={!consent||busy||!qaReady||(!qa&&!synthetic)} onClick={()=>void register()}>{busy?'Connecting…':'Start Experiment'}<span aria-hidden="true">→</span></button>
+          <button className="secondary" onClick={()=>setScreen('declined')}>Decline</button>
         </section>}
         {screen==='instructions'&&attempt&&<section className="card"><div className="eyebrow">TASK {attempt.task_order} OF 2 · INSTRUCTIONS</div><h1>{names[attempt.task_family]}</h1><p className="lead">{attempt.task_family==='profile'?'Create a fictional profile using the details below. Complete every field, then register the profile.':'Book a consultation for the fictional participant. Choose the specified service, date and time, then review and confirm.'}</p><Sample family={attempt.task_family}/><div className="callout">Take a moment to read. The task timer starts with your first interaction inside the form, after you open it.</div><button className="primary" onClick={()=>setScreen('task')}>Start Task<span aria-hidden="true">→</span></button></section>}
         {screen==='task'&&session&&attempt&&<TaskView key={attempt.task_attempt_id} session={session} attempt={attempt} timeoutMs={timeoutMs} onEnd={refresh}/>}
         {screen==='survey'&&session&&attempt&&<Survey key={attempt.task_attempt_id} session={session} attempt={attempt} onDone={refresh}/>}
-        {screen==='complete'&&<section className="card complete"><div className="completion-mark" aria-hidden="true">✓</div><div className="eyebrow">SESSION COMPLETE</div><h1>Thank you for<br/>taking part.</h1><p className="lead">Your interaction study has been saved locally. Your feedback will help us build a better understanding of website difficulty.</p><div className="callout">You can close this tab. No more task interactions are being recorded.</div><a className="secondary" href="/api/export.zip">Download local study export</a><button className="text-button" onClick={()=>{localStorage.removeItem('frictionmap.session');location.assign(location.pathname+location.search);}}>Start a new participant session</button></section>}
+        {screen==='complete'&&<section className="card complete"><div className="completion-mark" aria-hidden="true">✓</div><div className="eyebrow">SESSION COMPLETE</div><h1>Thank you for<br/>taking part.</h1><p className="lead">Your software test session has been saved locally.</p><div className="callout">You can close this tab. No more task interactions are being recorded.</div><button className="text-button" onClick={()=>{localStorage.removeItem('frictionmap.session');location.assign(location.pathname+location.search);}}>Start a new participant session</button></section>}
+        {screen==='declined'&&<section className="card"><h1>Session declined</h1><p>No study session or task was created.</p></section>}
+        {screen==='withdrawn'&&<section className="card"><h1>Session stopped</h1><p>{withdrawDone?'This QA session is marked withdrawn and excluded from new exports. No deletion policy is implied.':'Stopping this QA session and saving its withdrawal status.'}</p>{withdrawError&&<div role="alert">{withdrawError}<button onClick={()=>void withdraw()}>Retry withdrawal</button></div>}</section>}
+        {session&&session.study_mode==='human'&&screen!=='withdrawn'&&<button className="text-button" onClick={()=>void withdraw()}>Stop and withdraw this QA session</button>}
       </main>
     </div><footer><span>FrictionMap / Experimental collection prototype</span><span>Fictional tasks. Independent feedback.</span></footer>
   </div>;
@@ -149,7 +164,7 @@ function TaskView({session,attempt,timeoutMs,onEnd}:{session:Session;attempt:Att
 function Survey({session,attempt,onDone}:{session:Session;attempt:Attempt;onDone:()=>Promise<void>}){
   const [rating,setRating]=useState<number|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
   const synthetic=session.study_mode==='synthetic';
-  async function save(value:number|null){setBusy(true);setError('');try{await api(`/attempts/${attempt.task_attempt_id}/rating`,{difficulty_rating_1_5:value});await onDone();}catch(e){setError((e as Error).message);setBusy(false);}}
+  async function save(value:number|null){setBusy(true);setError('');try{await api(`/attempts/${attempt.task_attempt_id}/rating`,synthetic?{difficulty_rating_1_5:value}:{difficulty_rating_1_7:value});await onDone();}catch(e){setError((e as Error).message);setBusy(false);}}
   return <section className="card survey"><div className="eyebrow">TASK {attempt.task_order} OF 2 · YOUR EXPERIENCE</div><h1>How difficult was this task to complete?</h1><p className="lead">{names[attempt.task_family]} · {attempt.terminal_status==='incomplete'?'Capture interrupted':attempt.terminal_status==='completed'?'Task completed':`Task ${attempt.terminal_status}`}. Please rate how it felt to you.</p>
     {synthetic&&<div className="callout">Automated behavior cannot provide a human difficulty rating. Continue without a rating; the label will remain missing.</div>}
     <fieldset disabled={synthetic||busy}><legend className="sr-only">Task difficulty rating</legend><div className="rating-options">{anchors.map((label,i)=><label key={label} className={rating===i+1?'selected':''}><input type="radio" name="difficulty" value={i+1} checked={rating===i+1} onChange={()=>setRating(i+1)}/><b>{i+1}</b><span>{label}</span></label>)}</div></fieldset>

@@ -1,21 +1,24 @@
 """Loopback-only FastAPI application. Run via python -m backend.run."""
 import os
 from pathlib import Path
-from typing import Literal
 from fastapi import FastAPI,HTTPException,Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse,Response
+from fastapi.responses import JSONResponse
 from .contracts import Batch,Event,Interrupt,Rating,Registration
-from .exporting import build_exports,write_exports,zipped_exports
 from .store import Store
+from .study_policy import load_policy,missing_policy_items
 
 BASE=Path(__file__).resolve().parents[1]
 ORIGINS=['http://127.0.0.1:5173','http://localhost:5173']
 
-def create_app(db_path=None,export_path=None,timeout_ms=None):
+def create_app(db_path=None,export_path=None,timeout_ms=None,phase=None,consent_policy=None):
     app=FastAPI(title='FrictionMap local collection',docs_url='/api/docs',redoc_url=None)
-    app.state.store=Store(db_path or os.environ.get('FRICTIONMAP_DB',str(BASE/'data'/'study.sqlite')))
+    app.state.phase=phase or os.environ.get('FRICTIONMAP_PHASE','disabled')
+    if app.state.phase not in {'disabled','qa','pilot','main'}:
+        raise ValueError('FRICTIONMAP_PHASE must be disabled, qa, pilot or main')
+    app.state.policy=load_policy(consent_policy)
+    app.state.store=Store(db_path or os.environ.get('FRICTIONMAP_DB',str(BASE/'test-results'/'disabled-default.sqlite')))
     app.state.export_path=Path(export_path or os.environ.get('FRICTIONMAP_EXPORT_DIR',str(BASE/'exports')))
     app.state.timeout_ms=timeout_ms or int(os.environ.get('FRICTIONMAP_TIMEOUT_MS','300000'))
     app.add_middleware(CORSMiddleware,allow_origins=ORIGINS,allow_methods=['GET','POST'],allow_headers=['Content-Type'])
@@ -44,11 +47,16 @@ def create_app(db_path=None,export_path=None,timeout_ms=None):
 
     @app.get('/api/health')
     def health():
-        return {'ok':True,'schema_version':'1.0','feature_version':'custom-1.0','task_timeout_ms':app.state.timeout_ms,'test_run_id':os.environ.get('FRICTIONMAP_TEST_RUN')}
+        return {'ok':True,'schema_version':'1.0','feature_version':'custom-1.0','task_timeout_ms':app.state.timeout_ms,
+                'test_run_id':os.environ.get('FRICTIONMAP_TEST_RUN'),'study_phase':app.state.phase,
+                'qa_enabled':app.state.phase=='qa','research_enrollment_enabled':False,
+                'consent_policy':app.state.policy,'missing_policy_items':missing_policy_items(app.state.policy)}
 
     @app.post('/api/sessions')
     def register(payload:Registration):
-        return app.state.store.register(payload)
+        if app.state.phase!='qa' or (payload.study_mode=='human' and payload.study_phase!='qa') or (payload.study_mode=='synthetic' and payload.study_phase is not None):
+            raise HTTPException(403,'Genuine study enrollment is disabled; only explicitly configured isolated QA is available')
+        return app.state.store.register(payload,app.state.policy['version'])
 
     @app.get('/api/sessions/{session_id}')
     def session(session_id:str):
@@ -83,23 +91,12 @@ def create_app(db_path=None,export_path=None,timeout_ms=None):
 
     @app.post('/api/attempts/{attempt_id}/rating')
     def rating(attempt_id:str,payload:Rating):
-        return app.state.store.rate(attempt_id,payload.difficulty_rating_1_5)
+        instrument=next(iter(payload.model_fields_set))
+        return app.state.store.rate(attempt_id,getattr(payload,instrument),instrument)
 
-    @app.post('/api/export')
-    def export():
-        return write_exports(app.state.store,app.state.export_path)
-
-    @app.get('/api/export.zip')
-    def download():
-        return Response(zipped_exports(app.state.store),media_type='application/zip',headers={'Content-Disposition':'attachment; filename="frictionmap-export.zip"'})
-
-    @app.get('/api/export/{mode}/{dataset}.csv')
-    def csv_export(mode:Literal['human','synthetic'],dataset:Literal['events','attempts','ratings','task_features','labeled_training']):
-        files,_=build_exports(app.state.store)
-        name=f'{mode}/{dataset}.csv'
-        if name not in files:
-            raise HTTPException(404,'No such source-specific export')
-        return Response(files[name],media_type='text/csv',headers={'Content-Disposition':f'attachment; filename="{dataset}.csv"'})
+    @app.post('/api/sessions/{session_id}/withdraw')
+    def withdraw(session_id:str):
+        return app.state.store.withdraw(session_id)
 
     return app
 

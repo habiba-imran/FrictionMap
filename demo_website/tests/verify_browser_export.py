@@ -1,11 +1,12 @@
 """Independent checks against browser-generated CSVs, not scenario labels as difficulty."""
 import json
+import os
 import sys
 from pathlib import Path
 import pandas as pd
 
 scenario,*ids=sys.argv[1:]
-root=Path('test-results/e2e-exports')
+root=Path(os.environ.get('FRICTIONMAP_BROWSER_EXPORT','test-results/e2e-exports'))
 events=pd.read_csv(root/'synthetic/events.csv')
 features=pd.read_csv(root/'synthetic/task_features.csv')
 for attempt_id in ids:
