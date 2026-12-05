@@ -2,6 +2,8 @@
 from contextlib import contextmanager
 from datetime import datetime, timezone
 import json
+import hashlib
+import time
 from pathlib import Path
 import sqlite3
 from uuid import uuid4
@@ -74,6 +76,9 @@ class Store:
                   task_attempt_id TEXT PRIMARY KEY REFERENCES attempts(task_attempt_id),
                   difficulty_rating_1_7 INTEGER CHECK(difficulty_rating_1_7 BETWEEN 1 AND 7),
                   instrument_version TEXT NOT NULL, recorded_at TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS attempt_leases(
+                  task_attempt_id TEXT PRIMARY KEY REFERENCES attempts(task_attempt_id),
+                  owner_hash TEXT NOT NULL, expires_at REAL NOT NULL);
             ''')
         self.has_context = True
 
@@ -200,13 +205,51 @@ class Store:
             conflict('Sequence number collision')
         return True
 
-    def start(self,attempt_id,event):
+    def owner_hash(self,owner):
+        if not owner or len(owner)<32 or len(owner)>128:
+            raise HTTPException(403,'A valid task ownership token is required')
+        return hashlib.sha256(owner.encode()).hexdigest()
+
+    def require_owner(self,db,attempt_id,owner,allow_expired=False):
+        digest=self.owner_hash(owner)
+        lease=db.execute('SELECT * FROM attempt_leases WHERE task_attempt_id=?',(attempt_id,)).fetchone()
+        if not lease or lease['owner_hash']!=digest or (not allow_expired and lease['expires_at']<=time.time()):
+            conflict('This task is active in another tab or its ownership has expired')
+
+    def recover(self,session_id):
+        # Recovery and lease expiry must be decided under the same write lock.
+        with self.transaction() as db:
+            session=self.session(db,session_id)
+            if not session['withdrawn_at']:
+                for a in session['assignments']:
+                    if a['terminal_status']=='running':
+                        lease=db.execute('SELECT expires_at FROM attempt_leases WHERE task_attempt_id=?',(a['task_attempt_id'],)).fetchone()
+                        if lease and lease['expires_at']>time.time():
+                            session['recovery_state']='active_elsewhere'
+                            return session
+                        db.execute("UPDATE attempts SET terminal_status='incomplete',interruption_reason='owner_expired' WHERE task_attempt_id=?",(a['task_attempt_id'],))
+            session=self.session(db,session_id)
+            session['recovery_state']='ready'
+            return session
+
+    def heartbeat(self,attempt_id,owner,lease_seconds):
+        with self.transaction() as db:
+            a=self.attempt(db,attempt_id)
+            if a['withdrawn_at']: conflict('Session withdrawn')
+            if a['terminal_status']!='running': conflict('Attempt is not running')
+            self.require_owner(db,attempt_id,owner)
+            db.execute('UPDATE attempt_leases SET expires_at=? WHERE task_attempt_id=?',(time.time()+lease_seconds,attempt_id))
+        return {'ok':True}
+
+    def start(self,attempt_id,event,owner,lease_seconds):
         with self.transaction() as db:
             a = self.attempt(db,attempt_id)
             if a['withdrawn_at']: conflict('Session withdrawn')
+            digest=self.owner_hash(owner)
             if event.event_type!='task_start' or event.sequence_no!=1 or event.timestamp!=0:
                 conflict('Start must be task_start, sequence 1, elapsed 0')
             if a['terminal_status']!='not_started':
+                self.require_owner(db,attempt_id,owner,allow_expired=a['terminal_status']!='running')
                 if db.execute('SELECT 1 FROM events WHERE event_id=?',(event.event_id,)).fetchone():
                     self.add_event(db,a,event,'start')
                     return {'accepted':False}
@@ -217,21 +260,24 @@ class Store:
                 (a['participant_id'],a['task_order'])).fetchone()
             if pending:
                 conflict('Finish previous task and answer or skip its survey first')
+            db.execute('INSERT INTO attempt_leases VALUES (?,?,?)',(attempt_id,digest,time.time()+lease_seconds))
             self.add_event(db,a,event,'start')
             db.execute("UPDATE attempts SET terminal_status='running',started_at=? WHERE task_attempt_id=?",(now(),attempt_id))
             return {'accepted':True}
 
-    def batch(self,attempt_id,events):
+    def batch(self,attempt_id,events,owner):
         with self.transaction() as db:
             a = self.attempt(db,attempt_id)
             if a['withdrawn_at']: conflict('Session withdrawn')
+            self.require_owner(db,attempt_id,owner,allow_expired=a['terminal_status']!='running')
             accepted = sum(self.add_event(db,a,event) for event in events)
             return {'accepted':accepted,'deduplicated':len(events)-accepted}
 
-    def end(self,attempt_id,event,timeout_ms):
+    def end(self,attempt_id,event,timeout_ms,owner):
         with self.transaction() as db:
             a = self.attempt(db,attempt_id)
             if a['withdrawn_at']: conflict('Session withdrawn')
+            self.require_owner(db,attempt_id,owner,allow_expired=a['terminal_status']!='running')
             if event.event_type!='task_end':
                 conflict('End requires task_end')
             if a['terminal_status'] not in {'not_started','running'}:
@@ -253,10 +299,11 @@ class Store:
             db.execute('UPDATE attempts SET terminal_status=?,ended_at=?,duration_ms=? WHERE task_attempt_id=?',(status,now(),event.timestamp,attempt_id))
             return {'accepted':True}
 
-    def interrupt(self,attempt_id,reason):
+    def interrupt(self,attempt_id,reason,owner):
         with self.transaction() as db:
             a = self.attempt(db,attempt_id)
             if a['withdrawn_at']: conflict('Session withdrawn')
+            self.require_owner(db,attempt_id,owner)
             if a['terminal_status'] in {'running','not_started'}:
                 db.execute("UPDATE attempts SET terminal_status='incomplete',interruption_reason=? WHERE task_attempt_id=?",(reason,attempt_id))
         return {'ok':True}
@@ -288,12 +335,14 @@ class Store:
             db.execute('INSERT INTO ratings VALUES (?,?,?,?)',(attempt_id,rating,difficulty_label(rating),now()))
             return {'saved':True}
 
-    def withdraw(self,session_id):
+    def withdraw(self,session_id,owner):
         """Stop an isolated QA session and exclude it; does not promise deletion."""
         with self.transaction() as db:
             session=self.session(db,session_id)
             if session['study_phase']!='qa': conflict('Withdrawal QA is available only for new QA sessions')
             if not session['withdrawn_at']:
+                for a in session['assignments']:
+                    if a['terminal_status']=='running': self.require_owner(db,a['task_attempt_id'],owner)
                 db.execute('UPDATE study_context SET withdrawn_at=? WHERE participant_id=?',(now(),session['participant_id']))
                 db.execute("UPDATE attempts SET terminal_status='incomplete',interruption_reason='withdrawn' WHERE participant_id=? AND terminal_status IN ('not_started','running')",(session['participant_id'],))
         return {'withdrawn':True,'deletion_requested':False}

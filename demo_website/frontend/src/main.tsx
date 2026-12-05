@@ -5,10 +5,13 @@ import {PROFILE_SAMPLE,APPOINTMENT_SAMPLE,FIELD_LABELS,MESSAGES,validateProfile,
 import './style.css';
 
 type Attempt={task_attempt_id:string;task_family:'profile'|'appointment';task_id:string;variant_id:'A'|'B';task_order:number;terminal_status:string;rating_recorded_at:string|null};
-type Session={participant_id:string;session_id:string;study_mode:'human'|'synthetic';scenario_id:string|null;withdrawn_at?:string|null;assignments:Attempt[]};
+type Session={participant_id:string;session_id:string;study_mode:'human'|'synthetic';scenario_id:string|null;withdrawn_at?:string|null;recovery_state?:string;assignments:Attempt[]};
 type Outcome='completed'|'abandoned'|'timeout'|'failed';
+// A fresh token per page load; the server, not browser storage, enforces ownership.
+const tabOwner=crypto.randomUUID();
+sessionStorage.setItem('frictionmap.tabOwner',tabOwner);
 async function api<T>(path:string,payload?:unknown):Promise<T>{
-  const response=await fetch('/api'+path,{method:payload===undefined?'GET':'POST',headers:payload===undefined?{}:{'Content-Type':'application/json'},body:payload===undefined?undefined:JSON.stringify(payload)});
+  const response=await fetch('/api'+path,{method:payload===undefined?'GET':'POST',headers:payload===undefined?{}:{'Content-Type':'application/json','X-FrictionMap-Owner':tabOwner},body:payload===undefined?undefined:JSON.stringify(payload)});
   if(!response.ok){const data=await response.json().catch(()=>null);throw new Error(data?.detail||'The local study service is unavailable. Please retry.');}
   return response.json();
 }
@@ -29,17 +32,14 @@ function App(){
   function accept(s:Session){
     if(s.withdrawn_at){setSession(s);setWithdrawDone(true);setScreen('withdrawn');localStorage.removeItem('frictionmap.session');return;}
     setSession(s);localStorage.setItem('frictionmap.session',s.session_id);
+    if(s.recovery_state==='active_elsewhere'){setScreen('active_elsewhere');return;}
     const next=s.assignments.find(a=>!a.rating_recorded_at);
     setScreen(!next?'complete':next.terminal_status==='not_started'?'instructions':'survey');
   }
   useEffect(()=>{
     void api<{task_timeout_ms:number;qa_enabled:boolean}>('/health').then(c=>{setTimeoutMs(c.task_timeout_ms);setQaReady(c.qa_enabled);}).catch(()=>{});
     const saved=localStorage.getItem('frictionmap.session');
-    if(saved&&(qa||synthetic)){setBusy(true);void (async()=>{
-      const interrupted=sessionStorage.getItem('frictionmap.activeAttempt');
-      if(interrupted){await api(`/attempts/${interrupted}/interrupt`,{reason:'reload'});sessionStorage.removeItem('frictionmap.activeAttempt');}
-      return api<Session>(`/sessions/${saved}/recover`,{});
-    })().then(accept).catch(()=>{localStorage.removeItem('frictionmap.session');setError('The previous local session could not be restored. Start a new study below.');}).finally(()=>setBusy(false));}
+    if(saved&&(qa||synthetic)){setBusy(true);void api<Session>(`/sessions/${saved}/recover`,{}).then(accept).catch(()=>{setError('The previous local session could not be restored. Check the local service and reload.');}).finally(()=>setBusy(false));}
   },[]);
   async function register(){
     setBusy(true);setError('');
@@ -48,6 +48,7 @@ function App(){
   }
   const attempt=session?.assignments.find(a=>!a.rating_recorded_at);
   async function refresh(){if(session)accept(await api<Session>(`/sessions/${session.session_id}`));}
+  async function checkRecovery(){if(!session)return;setBusy(true);setError('');try{accept(await api<Session>(`/sessions/${session.session_id}/recover`,{}));}catch(e){setError((e as Error).message);}finally{setBusy(false);}}
   async function withdraw(){
     if(!session)return;
     setScreen('withdrawn');setWithdrawError('');
@@ -78,10 +79,11 @@ function App(){
         {screen==='instructions'&&attempt&&<section className="card"><div className="eyebrow">TASK {attempt.task_order} OF 2 · INSTRUCTIONS</div><h1>{names[attempt.task_family]}</h1><p className="lead">{attempt.task_family==='profile'?'Create a fictional profile using the details below. Complete every field, then register the profile.':'Book a consultation for the fictional participant. Choose the specified service, date and time, then review and confirm.'}</p><Sample family={attempt.task_family}/><div className="callout">Take a moment to read. The task timer starts with your first interaction inside the form, after you open it.</div><button className="primary" onClick={()=>setScreen('task')}>Start Task<span aria-hidden="true">→</span></button></section>}
         {screen==='task'&&session&&attempt&&<TaskView key={attempt.task_attempt_id} session={session} attempt={attempt} timeoutMs={timeoutMs} onEnd={refresh}/>}
         {screen==='survey'&&session&&attempt&&<Survey key={attempt.task_attempt_id} session={session} attempt={attempt} onDone={refresh}/>}
-        {screen==='complete'&&<section className="card complete"><div className="completion-mark" aria-hidden="true">✓</div><div className="eyebrow">SESSION COMPLETE</div><h1>Thank you for<br/>taking part.</h1><p className="lead">Your software test session has been saved locally.</p><div className="callout">You can close this tab. No more task interactions are being recorded.</div><button className="text-button" onClick={()=>{localStorage.removeItem('frictionmap.session');location.assign(location.pathname+location.search);}}>Start a new participant session</button></section>}
+        {screen==='active_elsewhere'&&<section className="card"><h1>Task active in another tab</h1><p className="lead">Continue in the original tab. If it was closed or reloaded, wait up to 30 seconds and check again; an interrupted capture will remain incomplete.</p><button className="primary" disabled={busy} onClick={()=>void checkRecovery()}>Check again</button></section>}
+        {screen==='complete'&&<section className="card complete"><div className="completion-mark" aria-hidden="true">✓</div><div className="eyebrow">SESSION COMPLETE</div><h1>Thank you for<br/>taking part.</h1><p className="lead">The software test procedure has finished.</p><div className="callout">{session?.assignments.every(a=>a.terminal_status==='completed')?'Both tasks were completed. Capture integrity is checked during export.':'One or more tasks were interrupted, abandoned, timed out or otherwise unavailable. The incomplete capture cannot be reconstructed.'} You can close this tab.</div><button className="text-button" onClick={()=>{localStorage.removeItem('frictionmap.session');location.assign(location.pathname+location.search);}}>Start a new participant session</button></section>}
         {screen==='declined'&&<section className="card"><h1>Session declined</h1><p>No study session or task was created.</p></section>}
         {screen==='withdrawn'&&<section className="card"><h1>Session stopped</h1><p>{withdrawDone?'This QA session is marked withdrawn and excluded from new exports. No deletion policy is implied.':'Stopping this QA session and saving its withdrawal status.'}</p>{withdrawError&&<div role="alert">{withdrawError}<button onClick={()=>void withdraw()}>Retry withdrawal</button></div>}</section>}
-        {session&&session.study_mode==='human'&&screen!=='withdrawn'&&<button className="text-button" onClick={()=>void withdraw()}>Stop and withdraw this QA session</button>}
+        {session&&session.study_mode==='human'&&screen!=='withdrawn'&&screen!=='active_elsewhere'&&<button className="text-button" onClick={()=>void withdraw()}>Stop and withdraw this QA session</button>}
       </main>
     </div><footer><span>FrictionMap / Experimental collection prototype</span><span>Fictional tasks. Independent feedback.</span></footer>
   </div>;
@@ -94,16 +96,16 @@ function Sample({family}:{family:'profile'|'appointment'}){
 function TaskView({session,attempt,timeoutMs,onEnd}:{session:Session;attempt:Attempt;timeoutMs:number;onEnd:()=>Promise<void>}){
   const scope=useRef<HTMLDivElement>(null),tracker=useRef<Tracker|null>(null);
   const finishRef=useRef<(s:Outcome)=>Promise<void>>(async()=>{}),finishing=useRef(false);
-  const [started,setStarted]=useState(false),[elapsed,setElapsed]=useState(0),[saving,setSaving]=useState(false),[saveError,setSaveError]=useState('');
+  const [started,setStarted]=useState(false),[elapsed,setElapsed]=useState(0),[saving,setSaving]=useState(false),[saveError,setSaveError]=useState(''),[captureWarning,setCaptureWarning]=useState('');
   const [status,setStatus]=useState<Outcome>('completed'),[step,setStep]=useState(1),[help,setHelp]=useState(false),[failures,setFailures]=useState(0);
   const [values,setValues]=useState<Record<string,string>>({name:'',email:'',phone:'',country:'',dob:'',service:'',date:'',slot:''});
   const [errors,setErrors]=useState<Record<string,string>>({}),summary=useRef<HTMLDivElement>(null);
   const clear=attempt.variant_id==='A',family=attempt.task_family;
   useEffect(()=>{
     const t=new Tracker({participant_id:session.participant_id,session_id:session.session_id,task_attempt_id:attempt.task_attempt_id,page_path:family},scope.current!,
-      (route,payload)=>api(`/attempts/${attempt.task_attempt_id}/${route}`,payload),()=>{setStarted(true);sessionStorage.setItem('frictionmap.activeAttempt',attempt.task_attempt_id);},()=>{void finishRef.current('timeout');},timeoutMs);
+      (route,payload)=>api(`/attempts/${attempt.task_attempt_id}/${route}`,payload),()=>{setStarted(true);sessionStorage.setItem('frictionmap.activeAttempt',attempt.task_attempt_id);},()=>{void finishRef.current('timeout');},timeoutMs,tabOwner);
     tracker.current=t;
-    const timer=setInterval(()=>setElapsed(t.elapsed()),250);
+    const timer=setInterval(()=>{setElapsed(t.elapsed());setCaptureWarning(t.failure||'');},250);
     return()=>{clearInterval(timer);t.detach();};
   },[]);
   async function finish(outcome:Outcome){
@@ -157,6 +159,7 @@ function TaskView({session,attempt,timeoutMs,onEnd}:{session:Session;attempt:Att
       <div className="task-footer"><span>All fields are required. Use fictional details only.</span><button type="button" className="text-button" data-fm-key="task.give_up" disabled={saving||!!saveError} onClick={()=>void finish('abandoned')}>Give up on this task</button></div>
     </div>
     <p className="save-note" role="status">{saving?'Saving the final task records…':started?'Interaction metadata is being collected for this task.':'The timer starts on your first form interaction. Time limit: '+Math.round(timeoutMs/60000)+' minutes.'}</p>
+    {captureWarning&&!saveError&&<div role="alert" className="error-banner">{captureWarning}</div>}
     {saveError&&<div role="alert" className="error-banner">{saveError}<button className="secondary" onClick={()=>void finish(status)}>Retry saving</button></div>}
   </section>;
 }

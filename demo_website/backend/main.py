@@ -21,7 +21,8 @@ def create_app(db_path=None,export_path=None,timeout_ms=None,phase=None,consent_
     app.state.store=Store(db_path or os.environ.get('FRICTIONMAP_DB',str(BASE/'test-results'/'disabled-default.sqlite')))
     app.state.export_path=Path(export_path or os.environ.get('FRICTIONMAP_EXPORT_DIR',str(BASE/'exports')))
     app.state.timeout_ms=timeout_ms or int(os.environ.get('FRICTIONMAP_TIMEOUT_MS','300000'))
-    app.add_middleware(CORSMiddleware,allow_origins=ORIGINS,allow_methods=['GET','POST'],allow_headers=['Content-Type'])
+    app.state.lease_seconds=30
+    app.add_middleware(CORSMiddleware,allow_origins=ORIGINS,allow_methods=['GET','POST'],allow_headers=['Content-Type','X-FrictionMap-Owner'])
 
     @app.middleware('http')
     async def local_only(request:Request,call_next):
@@ -65,29 +66,27 @@ def create_app(db_path=None,export_path=None,timeout_ms=None,phase=None,consent_
 
     @app.post('/api/sessions/{session_id}/recover')
     def recover(session_id:str):
-        with app.state.store.transaction() as db:
-            session=app.state.store.session(db,session_id)
-        for a in session['assignments']:
-            if a['terminal_status']=='running':
-                app.state.store.interrupt(a['task_attempt_id'],'reload')
-        with app.state.store.transaction() as db:
-            return app.state.store.session(db,session_id)
+        return app.state.store.recover(session_id)
 
     @app.post('/api/attempts/{attempt_id}/start')
-    def start(attempt_id:str,event:Event):
-        return app.state.store.start(attempt_id,event)
+    def start(attempt_id:str,event:Event,request:Request):
+        return app.state.store.start(attempt_id,event,request.headers.get('X-FrictionMap-Owner'),app.state.lease_seconds)
 
     @app.post('/api/attempts/{attempt_id}/events')
-    def batch(attempt_id:str,batch:Batch):
-        return app.state.store.batch(attempt_id,batch.events)
+    def batch(attempt_id:str,batch:Batch,request:Request):
+        return app.state.store.batch(attempt_id,batch.events,request.headers.get('X-FrictionMap-Owner'))
 
     @app.post('/api/attempts/{attempt_id}/end')
-    def end(attempt_id:str,event:Event):
-        return app.state.store.end(attempt_id,event,app.state.timeout_ms)
+    def end(attempt_id:str,event:Event,request:Request):
+        return app.state.store.end(attempt_id,event,app.state.timeout_ms,request.headers.get('X-FrictionMap-Owner'))
 
     @app.post('/api/attempts/{attempt_id}/interrupt')
-    def interrupt(attempt_id:str,payload:Interrupt):
-        return app.state.store.interrupt(attempt_id,payload.reason)
+    def interrupt(attempt_id:str,payload:Interrupt,request:Request):
+        return app.state.store.interrupt(attempt_id,payload.reason,request.headers.get('X-FrictionMap-Owner'))
+
+    @app.post('/api/attempts/{attempt_id}/heartbeat')
+    def heartbeat(attempt_id:str,request:Request):
+        return app.state.store.heartbeat(attempt_id,request.headers.get('X-FrictionMap-Owner'),app.state.lease_seconds)
 
     @app.post('/api/attempts/{attempt_id}/rating')
     def rating(attempt_id:str,payload:Rating):
@@ -95,8 +94,8 @@ def create_app(db_path=None,export_path=None,timeout_ms=None,phase=None,consent_
         return app.state.store.rate(attempt_id,getattr(payload,instrument),instrument)
 
     @app.post('/api/sessions/{session_id}/withdraw')
-    def withdraw(session_id:str):
-        return app.state.store.withdraw(session_id)
+    def withdraw(session_id:str,request:Request):
+        return app.state.store.withdraw(session_id,request.headers.get('X-FrictionMap-Owner'))
 
     return app
 

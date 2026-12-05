@@ -21,6 +21,7 @@ from tests.test_backend import Flow
 @pytest.fixture
 def qa(tmp_path):
     with TestClient(create_app(tmp_path/'qa.sqlite',phase='qa')) as client:
+        client.headers['X-FrictionMap-Owner']=str(uuid4())
         yield client
 
 

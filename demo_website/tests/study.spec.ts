@@ -9,7 +9,7 @@ let exportNumber=0;
 let lastExportPath='';
 function localExport(){
   const python=process.env.FRICTIONMAP_PYTHON||(process.platform==='win32'?'.venv/Scripts/python.exe':'.venv/bin/python');
-  lastExportPath=path.join('test-results',`e2e-export-${process.pid}-${Date.now()}-${exportNumber++}`);
+  lastExportPath=path.join(process.env.FRICTIONMAP_TEST_OUTPUT||'test-results',`e2e-export-${process.pid}-${Date.now()}-${exportNumber++}`);
   const output=spawnSync(python,['-B','-m','backend.exporting','--db',process.env.FRICTIONMAP_TEST_DB!,'--output',lastExportPath],{encoding:'utf8'});
   expect(output.status,output.stdout+output.stderr).toBe(0);
   return JSON.parse(output.stdout);
@@ -112,7 +112,7 @@ for(const scenario of ['smooth','validation','repeated','slow','backtracking'] a
     const result=spawnSync(python,['tests/verify_browser_export.py',scenario,...attempts],{encoding:'utf8',env:{...process.env,FRICTIONMAP_BROWSER_EXPORT:lastExportPath}});
     expect(result.status,result.stdout+result.stderr).toBe(0);
     if(scenario==='smooth'){
-      await page.screenshot({path:'test-results/completion-desktop.png',fullPage:true});
+      await page.screenshot({path:path.join(process.env.FRICTIONMAP_TEST_OUTPUT||'test-results','completion-desktop.png'),fullPage:true});
     }
   });
 }
@@ -129,6 +129,10 @@ test('synthetic abandonment and unexpected reload remain distinct, with no inven
   await field(page,`${family}.${family==='profile'?'name':'service'}`).focus();
   await page.waitForTimeout(1000); // Allow start and initial event batch acknowledgment.
   await page.reload();
+  if(await page.getByRole('button',{name:'Check again'}).isVisible()){
+    await expect.poll(async()=> (await (await request.get(`/api/sessions/${await page.evaluate(()=>localStorage.getItem('frictionmap.session'))}`)).json()).assignments[1].terminal_status).toBe('incomplete');
+    await page.getByRole('button',{name:'Check again'}).click();
+  }
   await expect(page.locator('.app')).toHaveAttribute('data-screen','survey');
   await expect(page.getByText(/Capture interrupted/)).toBeVisible();
   await page.getByRole('button',{name:'Continue without a rating'}).click();
@@ -142,7 +146,7 @@ test('mobile consent page remains readable with keyboard focus and reduced motio
   await page.goto('/?mode=synthetic&scenario=smooth');
   await expect(page.getByRole('heading',{name:/Small tasks/})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
-  await page.screenshot({path:'test-results/introduction-mobile.png',fullPage:true});
+  await page.screenshot({path:path.join(process.env.FRICTIONMAP_TEST_OUTPUT||'test-results','introduction-mobile.png'),fullPage:true});
 });
 
 test('real browser time limit produces timeout, then an independent missing survey',async({page})=>{

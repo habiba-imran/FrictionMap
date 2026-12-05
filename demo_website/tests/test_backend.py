@@ -13,6 +13,7 @@ from backend.exporting import build_exports,write_exports
 @pytest.fixture
 def client(tmp_path):
     with TestClient(create_app(tmp_path/'unit.sqlite',tmp_path/'exports',timeout_ms=1000,phase='qa')) as c:
+        c.headers['X-FrictionMap-Owner']=str(uuid4())
         yield c
 
 def register(client,mode='synthetic',scenario='smooth',registration_id=None):
@@ -176,12 +177,12 @@ def test_nested_or_wrong_type_metadata_rejected_cleanly(client,typ,metadata):
     e.update(event_type=typ,element_key=None,metadata=metadata)
     assert f.post('events',{'events':[e]}).status_code==422
 
-def test_recovery_before_start_ack_is_incomplete(client):
+def test_interruption_before_ownership_cannot_claim_unstarted_attempt(client):
     f=Flow(client)
-    assert f.post('interrupt',{'reason':'page_exit'}).status_code==200
+    assert f.post('interrupt',{'reason':'page_exit'}).status_code==409
     with client.app.state.store.transaction() as db:
         a=client.app.state.store.attempt(db,f.attempt['task_attempt_id'])
-    assert a['terminal_status']=='incomplete' and a['duration_ms'] is None
+    assert a['terminal_status']=='not_started' and a['duration_ms'] is None
 
 def test_feature_corruption_is_not_reported_as_zero(client):
     f=Flow(client);f.start();f.batch(f.event('click',10,'profile.help',{'button':'primary'}));f.end()
