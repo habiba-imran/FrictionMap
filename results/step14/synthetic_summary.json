@@ -1,0 +1,87 @@
+{
+  "analysis": "descriptive_synthetic_software_only",
+  "attempts_with_findings": 337,
+  "by_task_family_variant": {
+    "appointment/A": {
+      "attempts": 125,
+      "attempts_with_findings": 84,
+      "eligible": 125,
+      "findings": 219
+    },
+    "appointment/B": {
+      "attempts": 125,
+      "attempts_with_findings": 96,
+      "eligible": 125,
+      "findings": 239
+    },
+    "profile/A": {
+      "attempts": 125,
+      "attempts_with_findings": 74,
+      "eligible": 125,
+      "findings": 250
+    },
+    "profile/B": {
+      "attempts": 125,
+      "attempts_with_findings": 83,
+      "eligible": 125,
+      "findings": 272
+    }
+  },
+  "code_sha256": {
+    "demo_website/backend/contracts.py": "c12b9b62268e34b58bce77457c458ab6a3073837456d092ee7cd3e47386f53cc",
+    "demo_website/backend/features.py": "cf0c50c1116a3ff91f625cdc7e1b5e48466515e93aa9e229653ee4c5ce25ff9b",
+    "scripts/feature_engineering/feature_extraction.py": "a1ee5e2293a4c635dd6341794df243cd38fcf6c6485ca6a6ff6dee97cf1f61b8",
+    "scripts/struggle_cli.py": "a319d8b98c93e58766bba71a231286feaf557993ea6d60359559570613eaa2d3",
+    "scripts/struggle_detection.py": "d1c79ae388846dd0253ba11a4bca8ae9fa938f7e73f4453f8e43ad6085b71df3"
+  },
+  "config_sha256": "f3df03e5e6e8eb3ab13124d84cdbc31cfeadb4be4fcee3cb8c35f6eb7d760ecf",
+  "eligible_attempts": 500,
+  "feature_cells_rechecked": 9500,
+  "findings_by_rule": {
+    "R01": 115,
+    "R02": 100,
+    "R03": 92,
+    "R04": 118,
+    "R05": 495,
+    "R08": 60
+  },
+  "findings_by_scope": {
+    "element": 802,
+    "task": 178
+  },
+  "findings_by_severity": {
+    "High": 179,
+    "Low": 518,
+    "Moderate": 283
+  },
+  "input_sha256": {
+    "attempts.csv": "067b82fecf97fc5cd0233f78a5e200bcc02cea45e6753dd6f38f90dac5eea04b",
+    "events.csv": "623c92974dcb2b8336622fc0109e4c59c5cef5e0d0118ad34a56b2ccbc789ac6",
+    "task_features.csv": "bb222b372272d94920e7f98d871017176d625ddec67b50985fba6ec67bc6d689"
+  },
+  "limitations": [
+    "Synthetic behavior is not a human struggle label.",
+    "Counts are provisional rule detections, not precision, recall, accuracy or causal evidence.",
+    "Findings with shared events are linked; finding totals are not independent issue totals."
+  ],
+  "overlap_groups": 175,
+  "rule_version": "step14-rules-1.0",
+  "statuses": {
+    "findings_detected": 337,
+    "no_findings": 163
+  },
+  "terminal_statuses": {
+    "abandoned": 34,
+    "completed": 456,
+    "timeout": 10
+  },
+  "total_attempts": 500,
+  "unavailable_attempts": 0,
+  "unavailable_reasons": {},
+  "unsupported_rules": {
+    "R06": "Input changes alone do not establish corrections or their intent.",
+    "R07": "A visible gap can be reading or another legitimate activity; hesitation is not established.",
+    "R09": "Scroll direction changes do not establish confusion or a problematic element.",
+    "R10": "Terminal and interruption status are reported separately, not as behavioral severity."
+  }
+}

@@ -141,7 +141,7 @@ The backend tests emitted a non-blocking TestClient dependency deprecation warni
 
 ## Project progress and future scope
 
-Habiba completed Steps 1–5, covering the research, dataset preparation, feature engineering and experimental website described above. Zainab completed Step 6 and reviewed Step 7. Step 8 implemented the regression data-loading pipeline. Step 9 completed initial candidate training and grouped cross-validation. Step 10 analyzed those training-side predictions. Step 11 selected, refitted and evaluated an experimental research model. Step 12 implemented the approved offline display interpretation. Step 13A and Step 13B's current technical project scope are complete. Independent human collection and external website validation were not conducted and remain future research; Steps 14–19 remain upcoming.
+Habiba completed Steps 1–5, covering the research, dataset preparation, feature engineering and experimental website described above. Zainab completed Step 6 and reviewed Step 7. Step 8 implemented the regression data-loading pipeline. Step 9 completed initial candidate training and grouped cross-validation. Step 10 analyzed those training-side predictions. Step 11 selected, refitted and evaluated an experimental research model. Step 12 implemented the approved offline display interpretation. Step 13A and Step 13B's current technical project scope are complete. Step 14 implemented the provisional offline interaction-pattern detector below. Independent human collection and external website validation were not conducted and remain future research; Steps 15–19 remain upcoming.
 
 The selected direction for subsequent ML work is regression only: Linear Regression, Random Forest Regressor and Gradient Boosting Regressor, with a numerical difficulty score and a derived difficulty level. The original proposal specified binary classification. Zainab subsequently confirmed that the supervisor directed the team to use its best research findings and did not require separate approval. Zainab approved the project-defined display thresholds for the experimental prototype in Step 12; they are not established psychological thresholds. DUX has no verified difficulty target, and synthetic assigned conditions are not human difficulty ratings. Step 11 selected an experimental Linear Regression pipeline; it has not been deployed or validated on the FrictionMap website.
 
@@ -612,3 +612,55 @@ For feature compatibility, the documented Eyenalyzer time unit and the website's
 The previously verified website evidence covers the two task families and variants, counterbalanced assignment, interaction capture and 19-feature extraction, seven-category ratings and null skips, allowlisted telemetry, ownership and recovery, capture validity, QA withdrawal and saved-export validation. The successful personal control contained two valid completed attempts and 314 events; the separate withdrawn QA session was excluded while the control remained intact. The earlier fresh suites reported 65 backend/ownership tests, 79 registry/offline-gate/interpretation tests, 12 website browser tests, four recovery browser tests and one personal-helper browser rehearsal passed; these counts are separate software-test runs. Privacy checks support tested paths but are not a complete security certification.
 
 At this scope closure, 34 distributed prepared-data hashes and 17 handoff hashes matched; the original historical database, frozen Linear and Dummy artifacts and Step 11 selection lock matched their trusted recorded hashes. The participant-separated split and 500-by-19 synthetic dataset remained intact, and the Step 12 interpretation source was unchanged. No model was refitted or tuned, no new participant was enrolled, and no external metric was calculated. The model remains experimental and research-only; the independent study and any website-specific evaluation require the outstanding approvals, policies, provenance and measurement-compatibility review described above.
+
+## Step 14 — Explainable Interaction-Pattern Detection
+
+### Objective and relationship to regression
+
+Step 14 implements a deterministic, versioned rule engine for observable interaction patterns that may merit interface review. It operates independently of the frozen Linear Regression difficulty estimate and does not train or call a model. Its findings do not prove frustration, confusion, intent, an inaccessible interface or a causal defect. The project-defined thresholds and severity labels are provisional engineering choices, not validated clinical, psychological or human-struggle cutoffs. No classification probability or confidence percentage is produced.
+
+The existing custom event contract and `extract_features` remain authoritative for input schema and capture validity. The nineteen established feature definitions are unchanged. Element-localized rules require actual allowlisted event targets; task-wide failed submissions and backtracking are not assigned to a specific element. The existing extractor supplies all nineteen measurements, but high keypress counts, input changes, scrolling and idle or hidden time are not themselves evidence of difficulty.
+
+### Rule registry and severity
+
+The machine-readable registry is available through `python -m scripts.struggle_cli registry`. Rule version `step14-rules-1.0` and a SHA-256 of the configurable threshold values accompany reproducible results. Click-window limits are inclusive, and overlapping qualifying windows merge into one episode; distinct elements break a same-element click run. Clicks while hidden are ignored for click rules, and visibility transitions separate episodes. For all rules below, evidence must come from a valid, explicitly active attempt. Counts below the Low threshold do not trigger a finding.
+
+| Rule | Observable evidence and context | Low / Moderate / High | Scope |
+| --- | --- | --- | --- |
+| R01 | Same-control primary clicks; at least three within a 2,000 ms rolling window | 3 / 4–5 / 6 or more clicks in the merged episode | Element |
+| R02 | Same-control primary clicks; at least three within a 1,000 ms rolling window | 3 / 4–5 / 6 or more clicks in the merged episode | Element |
+| R03 | Distinct validation cycles reporting errors on the same field, across the attempt | 2 / 3 / 4 or more cycles | Field |
+| R04 | Failed or validation-blocked submission results across the attempt | 2 / 3 / 4 or more results | Task |
+| R05 | Return to a previously focused field after focus moved to another field | 2 / 3 / 4 or more returns | Field |
+| R08 | Backward page-step transitions in the appointment flow | 2 / 3 / 4 or more transitions | Task |
+
+R03 groups multiple error rules from one validation cycle as one cycle and links related submission results where available. R04 does not attribute a failure to an element. R05 can reflect deliberate checking; R08 is not applicable to the profile task and can reflect ordinary navigation. No fixed time window is applied to R03, R04, R05 or R08 beyond the task attempt. R01 and R02 use the same concept of consecutive same-target clicks as the existing 1,000 ms burst primitive, while the 2,000 ms rule is a separate, explicitly versioned detector threshold; neither changes the stored feature definition.
+
+R06 is unsupported because input-change counts cannot establish corrections or intent. R07 is unsupported because reading and other activities can explain a long visible gap; hidden time is not hesitation. R09 is unsupported because scrolling or direction changes alone do not establish confusion. R10 remains a separately reported terminal or interruption status rather than a behavioral finding or severity. These unsupported cases are explicit in the registry and result contract.
+
+### Implementation, validity and privacy
+
+`scripts/struggle_detection.py` separates strict input validation, configuration, event-evidence extraction, rule evaluation, severity, deterministic identifiers and overlap grouping. Its reusable `analyze_attempt` entry point expects a minimal attempt record, the complete ordered allowlisted event stream and an explicit trusted withdrawal state. This state is an upstream assertion, not proof of consent or provenance. Withdrawn attempts are excluded; unknown withdrawal status, missing boundaries, unstarted or interrupted captures and unavailable durations return insufficient evidence without inventing events or treating missing features as zero. Valid completed captures are analyzed normally. Valid abandonment, failure or timeout captures can be analyzed with every finding explicitly marked partial; the outcome is not itself severity.
+
+The structured result distinguishes findings, no findings, insufficient evidence, exclusions and invalid input, with unsupported and task-inapplicable rules. Each finding includes a deterministic ID, attempt and rule IDs, rule version, safe allowlisted element or task context, severity, numerical evidence, event references, time range, explanation and limitations. Event references may be sensitive in a real study and require access controls. The detector rejects unknown event fields, malformed IDs, duplicate events, invalid timestamps and mismatched attempt identity without echoing rejected values. It does not accept typed form contents or ownership tokens. Findings sharing event IDs are linked transitively as evidence clusters; individual rules remain visible and severities are not added. Linked findings must not be counted as independent problems. No finding is not proof of usability.
+
+The included deterministic fixtures show normal text entry with no finding, three quick clicks producing linked R01 and R02 Low observations, two same-field validation cycles producing R03 and task-level R04, repeated failed submissions on different fields producing R04, and an interrupted capture returning insufficient evidence. These are software fixtures, not participants or labels. `scripts/struggle_cli.py` provides the demonstrations and descriptive synthetic analysis; no participant frontend, backend endpoint, recommendation engine or dashboard was added in this step.
+
+### Synthetic descriptive analysis and verification
+
+The detector analyzed the existing hash-verified synthetic export, not new simulations or human observations. All 500 attempts were capture-valid and eligible for rule analysis: 456 completed, 34 abandoned and ten timed out; the latter two outcomes remain explicitly partial. There were zero unavailable attempts. The authoritative extractor reproduced all 9,500 prepared feature cells, including applicable nulls. Of 500 attempts, 337 produced at least one finding and 163 produced none. These proportions are not prevalence estimates for people.
+
+| Rule | Findings | Severity | Findings |
+| --- | ---: | --- | ---: |
+| R01 | 115 | Low | 518 |
+| R02 | 100 | Moderate | 283 |
+| R03 | 92 | High | 179 |
+| R04 | 118 | Element or field scope | 802 |
+| R05 | 495 | Task scope | 178 |
+| R08 | 60 | Linked overlap groups | 175 |
+
+The 980 rule findings include shared evidence and are not 980 independent issues. Profile A, profile B, appointment A and appointment B each contained 125 attempts, with findings in 74, 83, 84 and 96 attempts respectively. The aggregate machine-readable summary, source and code hashes, configuration fingerprint and unsupported analyses are in `results/step14/synthetic_summary.json`. These software-generated records lack genuine human struggle annotations, so accuracy, precision, recall, F1 and external validity cannot be calculated from them.
+
+The Step 14 and existing Step 12 interpretation tests passed together: 106 tests, including 57 detector tests and 49 interpretation tests. The existing website backend test suite separately passed 29 tests with one non-blocking TestClient deprecation warning. The new checks cover thresholds, inclusive windows, distinct elements, visibility, long normal typing, incomplete and partial outcomes, withdrawal, malformed or sensitive inputs, overlapping evidence, deterministic output and the existing feature extractor. All 34 distributed prepared-data hashes and 17 handoff hashes matched. The original historical database, frozen Linear and Dummy models and Step 11 selection lock matched their trusted hashes; the Eyenalyzer split and Step 12 interpretation were unchanged. No held-out evaluation was repeated, model retrained or synthetic data regenerated. Raw public source workbooks remain unavailable in this clone.
+
+Step 15 may consider integration of this offline contract into the broader application, with explicit authorization, withdrawal-state handling, privacy controls and user-facing limitations. The present step does not claim production readiness, genuine human validation or website-level predictive reliability. Independent human research remains future work under the Step 13B scope decision.
