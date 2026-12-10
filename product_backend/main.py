@@ -12,6 +12,7 @@ from .schemas import HealthView
 from .security import RateLimiter,hash_password
 from .ingestion import router as ingestion_router
 from .analytics import router as analytics_router
+from .analytics_dashboard import router as dashboard_router
 from .config import origin
 
 
@@ -115,6 +116,7 @@ def create_app(settings:Settings|None=None):
     app.include_router(auth_router);app.include_router(project_router)
     app.include_router(ingestion_router)
     app.include_router(analytics_router)
+    app.include_router(dashboard_router)
 
     @app.get('/health',tags=['health'],response_model=HealthView)
     def health():

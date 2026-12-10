@@ -1,5 +1,11 @@
 # FrictionMap product backend foundation
 
+The Step 16.3 project-wide analytics contracts, cohort definitions, owner API
+routes and Step 17 frontend handoff are documented in [STEP17_INTEGRATION.md](STEP17_INTEGRATION.md).
+The isolated real-server project analytics demonstration is
+`python -B -m product_backend.smoke_dashboard`. The browser SDK and developer
+portal are not implemented by these backend routes.
+
 This separate FastAPI/SQLite prototype supports developer accounts, consent-acknowledged product event ingestion and automatic attempt-level experimental analytics. Eligible finalization runs feature extraction, the frozen regression pipeline, versioned product struggle rules and validated product recommendations. It never trains a model or imports the study database. The experimental study website remains separate and genuine research enrollment remains disabled there. Product predictions are research-only and have not been externally validated. This is not a production-ready service.
 
 ## Requirements and configuration
