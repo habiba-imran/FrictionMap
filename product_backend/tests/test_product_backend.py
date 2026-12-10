@@ -92,9 +92,9 @@ def test_foreign_database_rejected_without_modification(tmp_path):
 
 def test_future_schema_version_fails_without_reset(settings):
     db=Database(settings.database);db.initialize()
-    with db.connect() as c: c.execute('PRAGMA user_version=2')
+    with db.connect() as c: c.execute('PRAGMA user_version=3')
     with pytest.raises(ValueError,match='Unsupported'): db.initialize()
-    with db.connect() as c: assert c.execute('PRAGMA user_version').fetchone()[0]==2
+    with db.connect() as c: assert c.execute('PRAGMA user_version').fetchone()[0]==3
 
 
 def test_reject_study_database_path():

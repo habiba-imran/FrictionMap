@@ -101,31 +101,33 @@ def get_config(db,project_id,version=None):
     return {'version':row['version'],**json.loads(row['config_json'])}
 
 
-@router.get('/{project_id}/instrumentation',response_model=InstrumentationView)
+@router.get('/{project_id}/instrumentation',response_model=InstrumentationView,response_model_exclude_unset=True)
 def read_instrumentation(project_id:str,request:Request,version:int|None=None):
     user=current_developer(request)
     with request.app.state.db.connect() as db:
         owned_project(db,project_id,user['id']);return get_config(db,project_id,version)
 
 
-@router.put('/{project_id}/instrumentation',response_model=InstrumentationView)
+@router.put('/{project_id}/instrumentation',response_model=InstrumentationView,response_model_exclude_unset=True)
 def update_instrumentation(project_id:str,payload:Instrumentation,request:Request):
     user=current_developer(request,csrf=True)
     with request.app.state.db.transaction() as db:
         require_active(owned_project(db,project_id,user['id']))
         version=get_config(db,project_id)['version']+1
-        db.execute('INSERT INTO instrumentation VALUES (?,?,?,?)',(project_id,version,json.dumps(payload.model_dump(),sort_keys=True,separators=(',',':')),int(time.time())))
+        db.execute('INSERT INTO instrumentation VALUES (?,?,?,?)',(project_id,version,json.dumps(payload.model_dump(exclude_unset=True),sort_keys=True,separators=(',',':')),int(time.time())))
         db.execute('UPDATE projects SET updated_at=? WHERE id=?',(int(time.time()),project_id))
         return get_config(db,project_id,version)
 
 
-@router.get('/{project_id}/sdk-config',response_model=SDKView)
+@router.get('/{project_id}/sdk-config',response_model=SDKView,response_model_exclude_unset=True)
 def sdk_config(project_id:str,request:Request):
     user=current_developer(request)
     with request.app.state.db.connect() as db:
         project=owned_project(db,project_id,user['id']);config=get_config(db,project_id)
         origins=[r['origin'] for r in db.execute('SELECT origin FROM origins WHERE project_id=? AND active=1 ORDER BY origin',(project_id,))]
+        schema_version=db.execute('PRAGMA user_version').fetchone()[0]
     return {'public_project_id':project['public_id'],'sdk_config_version':'foundation-1',
             'project_status':project['status'],'approved_origins':origins,'instrumentation':config,
-            'ingestion_endpoint':None,'ingestion_status':'pending','sdk_status':'pending',
+            'ingestion_endpoint':'/api/v1/ingest/sessions' if schema_version==2 else None,
+            'ingestion_status':'available' if schema_version==2 else 'pending','sdk_status':'pending',
             'notice':'Public project identifiers do not authenticate developer or visitor access; domain ownership is not verified.'}

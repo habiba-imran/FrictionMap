@@ -80,7 +80,10 @@ def safe_id(v):
 class Task(Strict):
     task_id: Identifier=Field(min_length=1,max_length=64)
     elements: list[Identifier]=Field(max_length=50)
-    event_types: list[Literal['click','keydown','focusin','input_change','scroll','page_step_change']]=Field(min_length=1,max_length=6)
+    event_types: list[Literal['click','keydown','focusin','input_change','scroll','page_step_change',
+                              'visibility_change','validation_error','submit_attempt','submit_result']]=Field(min_length=1,max_length=10)
+    fields: list[Identifier]=Field(default_factory=list,max_length=50)
+    ordered_steps: list[Identifier]=Field(default_factory=list,max_length=100)
     @field_validator('task_id')
     @classmethod
     def task_check(cls,v): return safe_id(v)
@@ -95,6 +98,16 @@ class Task(Strict):
     def events_check(cls,values):
         if len(set(values))!=len(values): raise ValueError('Duplicate event type')
         return values
+
+    @model_validator(mode='after')
+    def check_instrumentation(self):
+        for values in (self.fields,self.ordered_steps):
+            for value in values: safe_id(value)
+            if len(values)!=len(set(values)): raise ValueError('Duplicate identifier')
+        if not set(self.fields)<=set(self.elements): raise ValueError('Fields must be approved elements')
+        if self.ordered_steps and len(self.ordered_steps)<2:
+            raise ValueError('An ordered flow requires at least two steps')
+        return self
 
 
 class Instrumentation(Strict):
@@ -151,8 +164,8 @@ class SDKView(Strict):
     project_status: Literal['active','archived']
     approved_origins: list[str]
     instrumentation: InstrumentationView
-    ingestion_endpoint: None
-    ingestion_status: Literal['pending']
+    ingestion_endpoint: str|None
+    ingestion_status: Literal['pending','available']
     sdk_status: Literal['pending']
     notice: str
 
