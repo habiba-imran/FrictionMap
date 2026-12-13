@@ -56,3 +56,6 @@ coverage/
 /docs/cleanup/playwright.json
 /docs/cleanup/post_removal_playwright.json
 /docs/cleanup/checkpoint_reference.json
+
+# Developer portal production output
+/developer_portal/dist/

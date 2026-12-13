@@ -1,8 +1,8 @@
 # Step 17 product backend integration handoff
 
-The product backend is a local research prototype. The browser SDK, developer
-portal, independent human study, and external model validation remain future
-work. A project identifier, consent acknowledgment or Origin header does not
+The product backend is a local research prototype. Step 17.1 supplies a separate
+developer portal foundation; see `../developer_portal/README.md`. The browser SDK,
+analytics dashboard, independent human study and external validation remain future work. A project identifier, consent acknowledgment or Origin header does not
 prove domain ownership, informed consent, installation, or visitor identity.
 
 ## Startup and trusted model
