@@ -77,7 +77,7 @@ All project endpoints require a developer session and enforce ownership server-s
 
 Instrumentation is explicit and bounded: static task IDs, static element IDs and supported event-type names. Do not put visitor names, form values, dynamic IDs, secrets or arbitrary DOM contents into identifiers. The format checks reject many unsafe values but cannot prove that a developer-chosen identifier is non-identifying. Free-text task/element labels and descriptions are intentionally not accepted in this foundation. Each instrumentation update writes a new immutable numbered configuration; owned historical versions can be read using `?version=N`.
 
-Archived projects remain readable and can be reactivated with `PATCH`; origin and instrumentation updates are blocked while archived. Project deletion is not provided. Owner-side SDK configuration reports ingestion as available only on schema 2; browser SDK delivery remains pending and no installation snippet is provided.
+Archived projects remain readable and can be reactivated with `PATCH`; origin and instrumentation updates are blocked while archived. Project deletion is not provided. Owner-side SDK configuration reports ingestion as available only on schema 2. SDK delivery is available when the versioned local artifact has been built; the portal provides a project-specific installation snippet but does not claim it has been installed.
 
 ## Product telemetry contract: Step 16.2A
 
@@ -144,3 +144,8 @@ The generalized product detector uses versioned R01, R02, R03, R04, R05 and orde
 | GET | `/api/v1/projects/{id}/sdk-config` | Read owned project integration configuration |
 
 Non-owned project IDs return 404. `owned_project` in `product_backend.projects` is the reusable ownership check for future private routes. Step 16.2 must implement consent-aware ingestion, bounded event/session handling, privacy validation and abuse controls before accepting public SDK data; Step 16.3 and Step 17 remain future work.
+
+
+### Local browser SDK delivery (Step 17.2)
+
+Build the separate `frictionmap_sdk` package before starting this service. The fixed `/sdk/frictionmap-sdk-1.0.0.js` route serves only the generated local artifact; a missing file returns 404. Project and public SDK configuration report `sdk_status` as `available` only when that artifact exists, and `pending` otherwise. Delivery availability does not prove installation, ownership, consent or visitor identity. See `../frictionmap_sdk/README.md` for the consent-aware API, browser limitations and isolated fixture.

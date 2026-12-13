@@ -166,7 +166,7 @@ class SDKView(Strict):
     instrumentation: InstrumentationView
     ingestion_endpoint: str|None
     ingestion_status: Literal['pending','available']
-    sdk_status: Literal['pending']
+    sdk_status: Literal['pending','available']
     notice: str
 
 

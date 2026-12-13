@@ -1,0 +1,12 @@
+{
+  "name": "frictionmap-browser-sdk",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "typecheck": "node ../developer_portal/node_modules/typescript/bin/tsc -p tsconfig.json",
+    "build": "node build.mjs",
+    "test": "node tests/unit.mjs",
+    "test:e2e": "node tests/browser.mjs",
+    "fixture": "node fixture/server.mjs"
+  }
+}

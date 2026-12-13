@@ -12,6 +12,7 @@ from .config import origin
 from .schemas import Strict, safe_id
 from .security import digest, issue_token
 from .telemetry_contract import ProductEvent
+from .sdk_delivery import sdk_status
 
 router=APIRouter(tags=['public product telemetry'])
 visitor_bearer=HTTPBearer(auto_error=False,scheme_name='VisitorBearer',description='Scoped visitor session credential; not a developer credential.')
@@ -77,7 +78,7 @@ class ConfigView(Strict):
     consent_policy_version: str
     event_contract_version: str
     ingestion_status: Literal['available']
-    sdk_status: Literal['pending']
+    sdk_status: Literal['pending','available']
     endpoints: dict[str,str]
     limits: dict[str,int]
 
@@ -181,7 +182,7 @@ def public_config(integration_id:str,request:Request):
     with request.app.state.db.connect() as db:
         _schema(db);project=_project(db,integration_id,_origin(request));config=_config(db,project['id'])
     return {'public_project_id':project['public_id'],'instrumentation':config,'consent_policy_version':POLICY,
-            'event_contract_version':CONTRACT,'ingestion_status':'available','sdk_status':'pending',
+            'event_contract_version':CONTRACT,'ingestion_status':'available','sdk_status':sdk_status(),
             'endpoints':{'sessions':'/api/v1/ingest/sessions','attempts':'/api/v1/ingest/attempts',
                          'events':'/api/v1/ingest/events','finalize':'/api/v1/ingest/attempts/{attempt_id}/finalize',
                          'withdraw':'/api/v1/ingest/sessions/{session_id}/withdraw'},

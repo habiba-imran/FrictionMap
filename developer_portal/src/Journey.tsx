@@ -2,7 +2,7 @@ import {useState} from 'react';
 
 const stages = [
   {name:'Start', title:'A task begins', copy:'A visitor starts a task that a developer has explicitly configured.'},
-  {name:'Interact', title:'Interactions become signals', copy:'The future browser SDK will capture permitted interaction events, without collecting form values.'},
+  {name:'Interact', title:'Interactions become signals', copy:'After consent, the browser SDK can capture permitted interaction events without collecting form values.'},
   {name:'Friction', title:'A moment to investigate', copy:'Repeated clicks on one configured element can be a signal of possible friction, not proof of a usability defect.'},
   {name:'Analyze', title:'Evidence in context', copy:'When the required evidence is available, repeated clicks can contribute to R01 and R02 findings.'},
   {name:'Improve', title:'Turn a signal into a question', copy:'Together, compatible R01 and R02 findings can support an REC01 investigation suggestion.'},

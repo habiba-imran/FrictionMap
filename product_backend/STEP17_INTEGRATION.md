@@ -1,8 +1,7 @@
 # Step 17 product backend integration handoff
 
 The product backend is a local research prototype. Step 17.1 supplies a separate
-developer portal foundation; see `../developer_portal/README.md`. The browser SDK,
-analytics dashboard, independent human study and external validation remain future work. A project identifier, consent acknowledgment or Origin header does not
+developer portal foundation; see `../developer_portal/README.md`. Step 17.2 adds a separate consent-aware browser SDK and a versioned local artifact. The analytics dashboard, independent human study and external validation remain future work. A project identifier, consent acknowledgment or Origin header does not
 prove domain ownership, informed consent, installation, or visitor identity.
 
 ## Startup and trusted model
@@ -43,7 +42,7 @@ then `GET /api/v1/projects/{project_id}/sdk-config` to inspect the public projec
 identifier and current version. Static task, element and field identifiers must
 not contain personal information. Project-specific configuration is owner-only.
 
-The future integration requests public `GET /api/v1/sdk/{integration_id}/config`
+The SDK requests public `GET /api/v1/sdk/{integration_id}/config`
 with an approved exact Origin, explicitly acknowledges the current prototype
 consent policy, then calls `POST /api/v1/ingest/sessions`. The returned visitor
 credential is scoped, sensitive and distinct from the developer cookie. It is
@@ -127,5 +126,11 @@ Predictions are experimental estimates, not human ratings, probabilities or
 accuracy scores. Raw predictions and bounded display values have separate means;
 extrapolated values are counted, not silently discarded. All counts reflect the
 current retained non-withdrawn store, not verified unique human participants.
-The backend does not implement a React dashboard, browser SDK, external study,
+The backend does not implement a React analytics dashboard, external study,
 production security certification or automatic backup/retention erasure.
+
+## Step 17.2 SDK delivery and dashboard handoff
+
+Build `frictionmap_sdk` first; the backend serves only `/sdk/frictionmap-sdk-1.0.0.js`. A missing build is reported as pending, and a built file as available for delivery; neither state proves browser installation. The Integration page checks the artifact and supplies project-specific public configuration. See `../frictionmap_sdk/README.md` for exact build, public API, consent, supported capabilities, retries, withdrawal and the isolated fixture.
+
+For Step 17.3, the fixture can create normal and rapid-click software attempts through the SDK. The backend persists attempt analytics and exposes the existing owner-only overview, task, finding and recommendation routes above. A configuration without `keydown` produces an unavailable keypress predictor rather than an invented zero; supported click/visibility analysis can remain available. Withdrawal removes linked retained records, so subsequent project aggregates change. These are software fixtures, not independent participant observations.

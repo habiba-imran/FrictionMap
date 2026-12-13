@@ -1,6 +1,6 @@
 # FrictionMap developer portal
 
-Step 17.1 is a separate React/TypeScript/Vite application for the existing product backend. It provides account access, project setup, origins, versioned task instrumentation and integration readiness. The browser SDK (Step 17.2) and analytics dashboard (Step 17.3) are not implemented here. No domain ownership verification or production readiness is claimed.
+Step 17.1 is a separate React/TypeScript/Vite application for the existing product backend. It provides account access, project setup, origins, versioned task instrumentation and integration readiness. The separate browser SDK is delivered in Step 17.2; the analytics dashboard (Step 17.3) remains future work. No domain ownership verification or production readiness is claimed.
 
 ## Local setup (Windows PowerShell)
 
@@ -37,8 +37,11 @@ Project names and URLs, origins, task IDs, element IDs, field IDs, ordered steps
 ```powershell
 npm.cmd run typecheck
 npm.cmd run build
+node tests/sdk_install.mjs
 npm.cmd run test:e2e
 ```
+
+The focused SDK installation test checks field and button examples and horizontal code-block scrolling at mobile widths without starting the backend. It uses the existing portal toolchain and Chrome (or `CHROME_PATH`).
 
 The browser smoke uses a fresh temporary schema-v2 database, loopback ports, disposable accounts and only its own backend and Vite preview processes. It needs the repository `.venv`, Node, and Chrome at `C:\Program Files\Google\Chrome\Application\chrome.exe` (or `CHROME_PATH`). It deliberately injects one configuration failure to check recovery. Safe screenshots are written to the Git-ignored `test-results/screenshots` folder; no passwords or credentials are captured. Its temporary database is removed when it finishes. The smoke builds with a temporary API URL; run `npm.cmd run build` afterward to restore the default output.
 
@@ -51,3 +54,7 @@ The landing page includes a five-stage, keyboard-operable Friction Journey. It i
 The workspace uses a three-step first-project guide, explicit setup progress, contextual instrumentation hints, configuration version information and an integration next-action prompt. Task removal requires confirmation before the draft changes; saving applies the configuration. The compact read-only notice and focused password dialog preserve the backend cookie and CSRF rules.
 
 The browser smoke checks cancellation, invalid-password feedback, focus restoration, one CSRF-protected mutation after reconfirmation, logout, keyboard journey and navigation, reduced-motion behavior, and responsive overflow. Its browser screenshots use disposable accounts and are kept in `test-results/screenshots`. A deliberately injected setup failure and expected authentication errors are identified test cases. The startup helper captures bounded backend stderr only for diagnosing a startup failure. Tests are not a formal accessibility audit or independent usability study.
+
+## Browser SDK integration
+
+Build `frictionmap_sdk` before starting the backend. The Integration page checks the versioned artifact and generates a public-ID installation snippet, optional-consent guidance and configured-task examples. A configured field is illustrated with a non-sensitive text input; an element that is not a field is illustrated with a button. Adapt the example to the actual control, and keep sensitive fields outside the task root. Copying the snippet does not verify installation. See `../frictionmap_sdk/README.md` for the SDK API, privacy boundaries, fixture and integrated browser test. Local snippets use the configured backend origin; future non-loopback use requires HTTPS.

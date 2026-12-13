@@ -10,6 +10,8 @@ from product_backend.main import create_app
 from product_backend.ingestion import POLICY,load_finalized_evidence
 from product_backend.security import RateLimiter
 from product_backend import ingestion
+from product_backend import sdk_delivery
+import product_backend.main as product_main
 
 ORIGIN='https://shop.example.test'
 PASSWORD='Disposable test password 123!'
@@ -56,7 +58,8 @@ def evt(kind,seq,elapsed,**extra):
 def batch(aid,events,version=2): return {'attempt_id':aid,'instrumentation_version':version,'events':events}
 
 
-def test_public_config_consent_cors_and_no_tracking(setup):
+def test_public_config_consent_cors_and_no_tracking(setup,monkeypatch,tmp_path):
+    monkeypatch.setattr(sdk_delivery,'SDK_ARTIFACT',tmp_path/'missing.js')
     app,c,h,p=setup
     url=f"/api/v1/sdk/{p['public_id']}/config"
     response=c.get(url,headers={'Origin':ORIGIN})
@@ -367,3 +370,22 @@ def test_ordered_steps_require_configured_contiguous_flow(setup):
     forward=evt('page_step_change',2,10,from_step=0,to_step=1)
     backward=evt('page_step_change',3,20,from_step=1,to_step=0)
     assert c.post('/api/v1/ingest/events',headers=headers,json=batch(aid,[start,forward,backward],3)).status_code==200
+
+
+def test_versioned_sdk_delivery_reports_actual_artifact(setup,monkeypatch,tmp_path):
+    app,c,h,p=setup
+    artifact=tmp_path/'frictionmap-sdk-1.0.0.js'
+    monkeypatch.setattr(product_main,'SDK_ARTIFACT',artifact)
+    monkeypatch.setattr(sdk_delivery,'SDK_ARTIFACT',artifact)
+    url='/sdk/frictionmap-sdk-1.0.0.js'
+    assert c.get(url).status_code==404
+    assert c.get('/api/v1/projects/'+p['id']+'/sdk-config').json()['sdk_status']=='pending'
+    artifact.write_text('window.testSdk=true;',encoding='utf-8')
+    response=c.get(url,headers={'Origin':'https://other.example.test'})
+    assert response.status_code==200 and response.text=='window.testSdk=true;'
+    assert response.headers['content-type'].startswith('application/javascript')
+    assert response.headers['access-control-allow-origin']=='*'
+    assert 'access-control-allow-credentials' not in response.headers
+    assert c.get('/sdk/other.js').status_code==404
+    assert c.get('/api/v1/projects/'+p['id']+'/sdk-config').json()['sdk_status']=='available'
+    assert c.get(f"/api/v1/sdk/{p['public_id']}/config",headers={'Origin':ORIGIN}).json()['sdk_status']=='available'

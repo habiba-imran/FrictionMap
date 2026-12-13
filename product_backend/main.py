@@ -2,7 +2,8 @@
 from fastapi import FastAPI,Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse,Response
+from fastapi.responses import JSONResponse,Response,FileResponse
+from .sdk_delivery import SDK_ARTIFACT
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from .auth import router as auth_router
 from .config import Settings
@@ -75,6 +76,11 @@ def create_app(settings:Settings|None=None):
     @app.middleware('http')
     async def public_cors(request:Request,call_next):
         path=request.url.path
+        if path=='/sdk/frictionmap-sdk-1.0.0.js':
+            response=await call_next(request)
+            response.headers['Access-Control-Allow-Origin']='*'
+            if 'access-control-allow-credentials' in response.headers: del response.headers['access-control-allow-credentials']
+            return response
         if not path.startswith(('/api/v1/sdk/','/api/v1/ingest/')):
             return await call_next(request)
         if settings.environment=='production' and request.url.scheme!='https':
@@ -117,6 +123,15 @@ def create_app(settings:Settings|None=None):
     app.include_router(ingestion_router)
     app.include_router(analytics_router)
     app.include_router(dashboard_router)
+
+    @app.get('/sdk/frictionmap-sdk-1.0.0.js',include_in_schema=False)
+    def browser_sdk():
+        """Serve only the explicitly versioned build; never resolve user paths."""
+        if not SDK_ARTIFACT.is_file():
+            return JSONResponse({'detail':'Browser SDK has not been built'},status_code=404,
+                                headers={'Access-Control-Allow-Origin':'*'})
+        return FileResponse(SDK_ARTIFACT,media_type='application/javascript',
+                            headers={'Access-Control-Allow-Origin':'*','X-Content-Type-Options':'nosniff'})
 
     @app.get('/health',tags=['health'],response_model=HealthView)
     def health():
