@@ -1,7 +1,7 @@
 # Step 17 product backend integration handoff
 
 The product backend is a local research prototype. Step 17.1 supplies a separate
-developer portal foundation; see `../developer_portal/README.md`. Step 17.2 adds a separate consent-aware browser SDK and a versioned local artifact. The analytics dashboard, independent human study and external validation remain future work. A project identifier, consent acknowledgment or Origin header does not
+developer portal foundation; see `../developer_portal/README.md`. Step 17.2 adds a separate consent-aware browser SDK and a versioned local artifact. Step 17.3 presents the existing owner-only analytics in that portal. An independent human study and external validation remain future work. A project identifier, consent acknowledgment or Origin header does not
 prove domain ownership, informed consent, installation, or visitor identity.
 
 ## Startup and trusted model
@@ -126,11 +126,15 @@ Predictions are experimental estimates, not human ratings, probabilities or
 accuracy scores. Raw predictions and bounded display values have separate means;
 extrapolated values are counted, not silently discarded. All counts reflect the
 current retained non-withdrawn store, not verified unique human participants.
-The backend does not implement a React analytics dashboard, external study,
+The backend does not itself implement the React analytics dashboard, external study,
 production security certification or automatic backup/retention erasure.
 
-## Step 17.2 SDK delivery and dashboard handoff
+## Step 17.2 SDK delivery and Step 18 handoff
 
 Build `frictionmap_sdk` first; the backend serves only `/sdk/frictionmap-sdk-1.0.0.js`. A missing build is reported as pending, and a built file as available for delivery; neither state proves browser installation. The Integration page checks the artifact and supplies project-specific public configuration. See `../frictionmap_sdk/README.md` for exact build, public API, consent, supported capabilities, retries, withdrawal and the isolated fixture.
 
-For Step 17.3, the fixture can create normal and rapid-click software attempts through the SDK. The backend persists attempt analytics and exposes the existing owner-only overview, task, finding and recommendation routes above. A configuration without `keydown` produces an unavailable keypress predictor rather than an invented zero; supported click/visibility analysis can remain available. Withdrawal removes linked retained records, so subsequent project aggregates change. These are software fixtures, not independent participant observations.
+The portal displays retained project analytics, grouped findings, recommendations, supporting references and individual attempts from the owner-only routes above. The fixture can create normal and rapid-click software attempts through the SDK. A configuration without `keydown` produces an unavailable keypress predictor rather than an invented zero; supported click/visibility analysis can remain available. Withdrawal removes linked retained records, so subsequent project aggregates change after refresh. These are software fixtures, not independent participant observations.
+
+For a separate Step 18 client, build the SDK using `../frictionmap_sdk/README.md`, start the backend and portal as documented there, register the new website and its exact origin, and configure its own static task, element, field and capability identifiers. Copy the generated project-specific installation snippet; provide an optional affirmative consent interface, explicitly start and finish tasks, and use the documented semantic validation, submission and navigation hooks. Keep sensitive controls outside measured task roots. Open the portal analytics pages to inspect retained results. The fixture is not the independent client website.
+
+The ignored frozen model must be transferred separately from a trusted source. Before running it, verify the SHA-256 of `artifacts/regression_step11/initial_v1/linear_pipeline.joblib` is `37670ee93df16d25dc0e7ac786c4eee90d2ab2f280fc3c731937fe396035e15b` and the selection-lock JSON hash is `2defd9ba7588194802856d61a29de9c092df33bed248e5f0a5b98033f20dd1ff`; use `Get-FileHash -Algorithm SHA256` in PowerShell. Transfer the existing manifest and compatible environment as well. Never load an untrusted joblib file. Loss of the SDK's in-memory visitor credential may prevent later withdrawal; live-store deletion does not cover backups.

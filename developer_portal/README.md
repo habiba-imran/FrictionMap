@@ -1,6 +1,6 @@
 # FrictionMap developer portal
 
-Step 17.1 is a separate React/TypeScript/Vite application for the existing product backend. It provides account access, project setup, origins, versioned task instrumentation and integration readiness. The separate browser SDK is delivered in Step 17.2; the analytics dashboard (Step 17.3) remains future work. No domain ownership verification or production readiness is claimed.
+The React/TypeScript/Vite developer portal uses the existing product backend. It provides account access, project setup, origins, versioned task instrumentation, SDK integration guidance and the Step 17.3 analytics workspace. No domain ownership verification or production readiness is claimed.
 
 ## Local setup (Windows PowerShell)
 
@@ -58,3 +58,15 @@ The browser smoke checks cancellation, invalid-password feedback, focus restorat
 ## Browser SDK integration
 
 Build `frictionmap_sdk` before starting the backend. The Integration page checks the versioned artifact and generates a public-ID installation snippet, optional-consent guidance and configured-task examples. A configured field is illustrated with a non-sensitive text input; an element that is not a field is illustrated with a button. Adapt the example to the actual control, and keep sensitive fields outside the task root. Copying the snippet does not verify installation. See `../frictionmap_sdk/README.md` for the SDK API, privacy boundaries, fixture and integrated browser test. Local snippets use the configured backend origin; future non-loopback use requires HTTPS.
+
+## Analytics workspace
+
+After selecting a project, use Overview, Tasks & Trends, Attempts, Difficulty, Struggle Insights and Recommendations. All values come from owner-authorized product APIs; refresh explicitly to see newly processed or withdrawn records. The shared filters use UTC date boundaries (end date inclusive in the form and exclusive in the API), with the backend's default 30-day cohort and 366-day maximum. Task and instrumentation versions are kept separate. Recommendation output filters are applied after the cohort so they do not change eligible-attempt denominators. Findings can overlap, and the grouped evidence table does not turn an absent group into an evaluated zero. Task and element tables show when the first 100 groups do not include every group; attempts, findings and recommendations have pagination.
+
+Difficulty estimates are experimental: available predictions have separate raw and bounded means, while individual levels and display strings come directly from the backend. The 1–7 score is not a human observation, probability or accuracy measure. Attempt details show available features and rule evidence; an unknown or withdrawn attempt is reported as unavailable without distinguishing the two. A processing retry uses the existing password-reconfirmation and CSRF-protected mutation flow. Evidence references are capped by the backend, and recurrence is task-scope rather than an element-exposure rate.
+
+The integrated software demonstration runs from `frictionmap_sdk` with `npm.cmd run test:e2e`. It creates and removes an isolated schema-2 database and exercises the SDK and dashboard using fictional data; restore the normal portal build with `npm.cmd --prefix ..\developer_portal run build` afterward. The admission fixture remains a software test and is not the independent Step 18 website.
+
+The Overview and Difficulty pages emphasize the mean of the available individual bounded scores on the 1–7 scale. Their Low, Moderate or High **range** describes that unrounded mean, not a backend classification of the website. The gauge marks 3.5 and 4.5 on the scale; values that would round across a boundary are shown using an inequality. Individual categories and individual display scores come directly from the backend. The attempt-list API supplies a category but not a numeric score; open an attempt for its available score and raw prediction. Coverage is not accuracy and extrapolation is reported separately. Raw regression outputs are not modified.
+
+To check this presentation with synthetic UI-only API responses, build the portal and run `node tests/difficulty_presentation.mjs` from `developer_portal`. The check covers thresholds, gauge positions, rounding, unavailable states, distribution, extrapolation, attempt details and responsive widths. It saves three ignored `difficulty-refinement-*.png` screenshots; their fixture values are not research results.
