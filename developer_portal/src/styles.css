@@ -41,3 +41,38 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 
 /* Keep setup fields usable beside the desktop sidebar on narrow tablets. */
 @media (min-width:761px) and (max-width:900px){.setup-layout{grid-template-columns:1fr;gap:20px}.setup-steps{flex-direction:row;flex-wrap:wrap;gap:12px;padding-top:0}.setup-step b{flex:none}}
+
+/* Presentation polish: preserve layout and keep all information readable. */
+.brand>span{font-size:22px;font-weight:800}
+.page-heading h1{font-weight:780;letter-spacing:-1.3px}
+.nav-item.selected{box-shadow:inset 3px 0 #75bda7}
+.difficulty-summary{box-shadow:0 10px 28px #172b3a0a}
+.analysis-panel{box-shadow:0 6px 18px #172b3a08}
+.button.dark{box-shadow:0 4px 12px #172b3a14}
+.auth-brand{position:relative;isolation:isolate;overflow:hidden}
+.auth-brand::after{content:"";position:absolute;right:-65px;bottom:12%;width:260px;height:260px;border:1px solid #86b4a966;border-radius:32px;transform:rotate(24deg);box-shadow:0 0 0 24px #86b4a90d,0 0 0 52px #86b4a908;pointer-events:none;z-index:-1}
+
+@media (prefers-reduced-motion:no-preference){
+ @keyframes fm-reveal{from{opacity:.72;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes fm-shape{from{opacity:.25;transform:rotate(17deg) translateY(8px)}to{opacity:1;transform:rotate(24deg) translateY(0)}}
+ .landing .hero-copy>.eyebrow,.landing .hero-copy>h1,.landing .hero-copy>p,.landing .hero-actions,.landing .journey-explorer,.auth-card,.page-heading h1,.page-heading p,.analytics-content,.analytics-intro>div{animation:fm-reveal 460ms cubic-bezier(.2,.7,.2,1) backwards}
+ .landing .hero-copy>h1,.page-heading p{animation-delay:45ms}
+ .landing .hero-copy>p,.landing .journey-explorer{animation-delay:90ms}
+ .landing .hero-actions{animation-delay:130ms}
+ .analytics-intro>div{animation-duration:380ms;animation-delay:35ms}
+ .analytics-content{animation-delay:80ms}
+ .auth-brand::after{animation:fm-shape 550ms ease-out backwards}
+ .button,.nav-item,.project-row,.journey-stage,.metric-link,.recommendation-row{transition:background-color 200ms ease,border-color 200ms ease,color 200ms ease,box-shadow 200ms ease,transform 200ms ease}
+ input,textarea,select{transition:border-color 180ms ease,box-shadow 180ms ease}
+ .journey-node,.nav-item .icon{transition:transform 200ms ease,box-shadow 200ms ease,border-color 200ms ease}
+ .analysis-panel,.difficulty-summary{transition:box-shadow 220ms ease,border-color 220ms ease}
+ .button:not(:disabled):active{transform:translateY(1px)}
+ @media (hover:hover) and (pointer:fine){
+  .button:not(:disabled):hover,.project-row:hover,.metric-link:hover{box-shadow:0 5px 16px #172b3a14}
+  .metric-link:hover{transform:translateY(-2px)}
+  .nav-item:not(:disabled):hover .icon,.journey-stage:hover .journey-node{transform:translateY(-2px)}
+  .journey-explorer{transition:transform 250ms ease,box-shadow 250ms ease}
+  .journey-explorer:hover{transform:perspective(1000px) translateY(-3px) rotateX(.5deg);box-shadow:10px 13px 22px #172b3a18}
+  .analysis-panel:hover,.difficulty-summary:hover{box-shadow:0 8px 24px #172b3a0d;border-color:#cbded8}
+ }
+}
