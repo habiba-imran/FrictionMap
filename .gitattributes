@@ -3,3 +3,4 @@
 *.csv -text
 *.xlsx binary
 *.sqlite binary
+/deployment/*.joblib binary

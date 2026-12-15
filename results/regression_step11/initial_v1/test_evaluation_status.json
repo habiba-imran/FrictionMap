@@ -1,0 +1,19 @@
+{
+  "status": "complete",
+  "evaluation_count": 1,
+  "test_rows": 104,
+  "test_participants": 8,
+  "selection_lock_sha256": "2defd9ba7588194802856d61a29de9c092df33bed248e5f0a5b98033f20dd1ff",
+  "models_fitted_in_evaluation": false,
+  "models_evaluated": [
+    "Linear Regression",
+    "Dummy Regressor"
+  ],
+  "prepared_hashes_verified": 34,
+  "outputs_sha256": {
+    "private_predictions.csv": "f063ab498e253cd09a03b1a25d7bb9010644ec8cbea71b11c31cd321c8847183",
+    "rating_metrics.csv": "ff2fc0fffccae183d8beb92c9c409f36215ef442a2a72798b3147a8246bc6cc1",
+    "participant_summary.csv": "c9c6e0f332a0d364f2c7d985005d88db75d364c6119be0d1edad8934e9025ffc",
+    "test_summary.json": "aafe3b424bc37d99f7aee60251355319608478c0039b9e147088be2066a93cfe"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "model_id": "step11-linear-research-v1",
+  "status": "experimental / research-only",
+  "family": "Linear Regression",
+  "pipeline": {
+    "stages": [
+      "scale",
+      "model"
+    ],
+    "scaler": {
+      "copy": true,
+      "with_mean": true,
+      "with_std": true
+    },
+    "estimator": {
+      "copy_X": true,
+      "fit_intercept": true,
+      "n_jobs": null,
+      "positive": false,
+      "tol": 1e-06
+    }
+  },
+  "baseline": {
+    "model": "Dummy Regressor",
+    "parameters": {
+      "constant": null,
+      "quantile": null,
+      "strategy": "median"
+    }
+  },
+  "features": [
+    "duration_ms",
+    "click_count",
+    "keypress_count"
+  ],
+  "feature_units": {
+    "duration_ms": "milliseconds",
+    "click_count": "count",
+    "keypress_count": "count"
+  },
+  "target": "difficulty_ordinal_7",
+  "target_scale": [
+    1,
+    7
+  ],
+  "training_rows": 429,
+  "training_participants": 33,
+  "selection_lock_sha256": "2defd9ba7588194802856d61a29de9c092df33bed248e5f0a5b98033f20dd1ff",
+  "training_data_sha256": {
+    "datasets/final/eyenalyzer/eyenalyzer_train.csv": "90cde6eb57ec7c234bd56ca50d900ecdbe75b3a4e8b4965b04cf2d014429561d",
+    "datasets/final/eyenalyzer/eyenalyzer_test.csv": "584fdedc87bf6e6bb0ae5ae532dfdcc1218ac76e4d505ce1ca0113beb007b0d0",
+    "datasets/final/eyenalyzer/eyenalyzer_split_metadata.csv": "086925a214ca8bc76819f57c80fc1bc91cfc0166f2ba1de12b5f90beb8c614ec",
+    "datasets/final/eyenalyzer/all_task_features.csv": "d457944e0d788d6c11b9f7e137f1f3f1fea203efb438c86d5a394af857705417"
+  },
+  "git_head_before_lock": "57b5550d5473c2797485cc931c837588d8b8ae53",
+  "versions": {
+    "python": "3.11.0",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "joblib": "1.6.0"
+  },
+  "random_seed": null,
+  "artifact_sha256": "37670ee93df16d25dc0e7ac786c4eee90d2ab2f280fc3c731937fe396035e15b",
+  "baseline_sha256": "61bc62608aef6cdfc2808c79ba560c0a0f963a897132508ffaa2a180618af2f2",
+  "artifact": "linear_pipeline.joblib",
+  "baseline_artifact": "dummy_pipeline.joblib",
+  "intended_use": "Experimental research only; not validated on the FrictionMap website or for production.",
+  "security": "Joblib deserialization may execute code; load only trusted local artifacts after hash validation.",
+  "limitations": "33 training participants, only two training rating-7 tasks, ordinal scale, no website validation."
+}

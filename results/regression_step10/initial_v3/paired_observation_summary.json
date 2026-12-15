@@ -1,0 +1,10 @@
+{
+  "linear_boost_prediction_pearson": 0.9194719387790005,
+  "linear_boost_prediction_spearman": 0.9263601899460753,
+  "linear_better_observations": 231,
+  "boost_better_observations": 198,
+  "tied_observations": 0,
+  "max_absolute_error_difference": 1.2122487253873124,
+  "participant_mae_difference_min": -0.16209997988102454,
+  "participant_mae_difference_max": 0.16514257723675008
+}

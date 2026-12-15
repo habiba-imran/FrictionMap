@@ -25,6 +25,10 @@ __pycache__/
 # Recovery archives, historical databases and generated research runs
 /archive/
 /datasets/simulation_runs/
+/results/regression_step9/**/oof_predictions.csv
+/results/regression_step10/**/participant_details.csv
+/results/regression_step11/**/private_*.csv
+/artifacts/regression_step11/**/*.joblib
 /scratch/
 *.sqlite
 *.sqlite-*
@@ -40,6 +44,8 @@ test-results/
 playwright-report/
 coverage/
 /demo_website/exports/
+/private_study/
+/demo_website/private_study/
 /docs/cleanup/backend-unit/
 /docs/cleanup/final-backend-unit/
 
@@ -50,3 +56,9 @@ coverage/
 /docs/cleanup/playwright.json
 /docs/cleanup/post_removal_playwright.json
 /docs/cleanup/checkpoint_reference.json
+
+# Developer portal production output
+/developer_portal/dist/
+
+# Reproducible browser SDK build output
+/frictionmap_sdk/dist/

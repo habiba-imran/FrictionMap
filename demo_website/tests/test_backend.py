@@ -12,11 +12,12 @@ from backend.exporting import build_exports,write_exports
 
 @pytest.fixture
 def client(tmp_path):
-    with TestClient(create_app(tmp_path/'unit.sqlite',tmp_path/'exports',timeout_ms=1000)) as c:
+    with TestClient(create_app(tmp_path/'unit.sqlite',tmp_path/'exports',timeout_ms=1000,phase='qa')) as c:
+        c.headers['X-FrictionMap-Owner']=str(uuid4())
         yield c
 
 def register(client,mode='synthetic',scenario='smooth',registration_id=None):
-    r=client.post('/api/sessions',json={'consent':True,'study_mode':mode,'scenario_id':scenario if mode=='synthetic' else None,'registration_id':registration_id or str(uuid4())})
+    r=client.post('/api/sessions',json={'consent':True,'study_mode':mode,'study_phase':'qa' if mode=='human' else None,'scenario_id':scenario if mode=='synthetic' else None,'registration_id':registration_id or str(uuid4())})
     assert r.status_code==200,r.text
     return r.json()
 
@@ -162,8 +163,8 @@ def test_missing_rating_and_synthetic_ratings_cannot_be_invented(client):
 
 def test_human_skip_is_null_and_never_inferred_from_variant(client):
     f=Flow(client,'human');f.start();f.end()
-    assert f.post('rating',{'difficulty_rating_1_5':None}).status_code==200
-    assert f.post('rating',{'difficulty_rating_1_5':4}).status_code==409
+    assert f.post('rating',{'difficulty_rating_1_7':None}).status_code==200
+    assert f.post('rating',{'difficulty_rating_1_7':4}).status_code==409
     files,report=build_exports(client.app.state.store)
     row=list(csv.DictReader(io.StringIO(files['human/task_features.csv'])))[0]
     assert row['difficulty_binary']=='' and row['difficulty_rating_1_5']==''
@@ -176,12 +177,12 @@ def test_nested_or_wrong_type_metadata_rejected_cleanly(client,typ,metadata):
     e.update(event_type=typ,element_key=None,metadata=metadata)
     assert f.post('events',{'events':[e]}).status_code==422
 
-def test_recovery_before_start_ack_is_incomplete(client):
+def test_interruption_before_ownership_cannot_claim_unstarted_attempt(client):
     f=Flow(client)
-    assert f.post('interrupt',{'reason':'page_exit'}).status_code==200
+    assert f.post('interrupt',{'reason':'page_exit'}).status_code==409
     with client.app.state.store.transaction() as db:
         a=client.app.state.store.attempt(db,f.attempt['task_attempt_id'])
-    assert a['terminal_status']=='incomplete' and a['duration_ms'] is None
+    assert a['terminal_status']=='not_started' and a['duration_ms'] is None
 
 def test_feature_corruption_is_not_reported_as_zero(client):
     f=Flow(client);f.start();f.batch(f.event('click',10,'profile.help',{'button':'primary'}));f.end()
@@ -197,7 +198,8 @@ def test_pure_rating_mapping_without_collecting_fictional_human_answers(rating,e
 
 def test_csv_and_zip_exports_and_one_row_per_attempt(client,tmp_path):
     f=Flow(client);f.start();f.end();f.post('rating',{'difficulty_rating_1_5':None})
-    assert client.get('/api/export.zip').headers['content-type']=='application/zip'
+    assert client.get('/api/export.zip').status_code==404
+    assert client.post('/api/export').status_code==404
     report=write_exports(client.app.state.store,tmp_path/'written')
     assert report['integrity_passed']
     rows=list(csv.DictReader((tmp_path/'written/synthetic/task_features.csv').open()))

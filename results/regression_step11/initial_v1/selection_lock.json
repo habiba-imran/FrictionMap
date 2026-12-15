@@ -1,0 +1,106 @@
+{
+  "lock_version": "step11-selection-lock-v1",
+  "selection_id": "step11-linear-research-v1",
+  "approval": {
+    "status": "approved",
+    "source": "Zainab's explicit Step 11 approval in this conversation",
+    "recorded_utc": "2026-11-30T16:18:06.060790+00:00"
+  },
+  "selected_model": "Linear Regression",
+  "pipeline": {
+    "stages": [
+      "scale",
+      "model"
+    ],
+    "scaler": {
+      "copy": true,
+      "with_mean": true,
+      "with_std": true
+    },
+    "estimator": {
+      "copy_X": true,
+      "fit_intercept": true,
+      "n_jobs": null,
+      "positive": false,
+      "tol": 1e-06
+    }
+  },
+  "baseline": {
+    "model": "Dummy Regressor",
+    "parameters": {
+      "constant": null,
+      "quantile": null,
+      "strategy": "median"
+    }
+  },
+  "features": [
+    "duration_ms",
+    "click_count",
+    "keypress_count"
+  ],
+  "feature_units": {
+    "duration_ms": "milliseconds",
+    "click_count": "count",
+    "keypress_count": "count"
+  },
+  "target": "difficulty_ordinal_7",
+  "target_scale": [
+    1,
+    7
+  ],
+  "training_rows": 429,
+  "training_participants": 33,
+  "heldout_rows": 104,
+  "heldout_participants": 8,
+  "selection": {
+    "primary_metric": "training-side grouped CV MAE",
+    "linear_mean_fold_mae": 0.8229243908456224,
+    "rationale": "Lowest observed grouped CV MAE; simple, interpretable model; difference versus Gradient Boosting is uncertain.",
+    "limitations": "33 training participants, only two training rating-7 tasks, ordinal scale, no website validation."
+  },
+  "evaluation_protocol": {
+    "test_access": "one predefined held-out evaluation; exact frozen predictions may be audited",
+    "models": [
+      "Linear Regression",
+      "Dummy Regressor"
+    ],
+    "metrics": [
+      "MAE",
+      "RMSE",
+      "R2",
+      "mean_signed_error_actual_minus_prediction",
+      "median_absolute_error",
+      "within_1_point",
+      "absolute_error_distribution",
+      "out_of_range_counts",
+      "participant_mae",
+      "rating_errors"
+    ],
+    "predictions": "raw, unrounded, unclipped",
+    "quality_threshold": "none; report observed performance honestly"
+  },
+  "git_head_before_lock": "57b5550d5473c2797485cc931c837588d8b8ae53",
+  "source_sha256": {
+    "scripts/regression_data.py": "8919e2bf36963409e88a3cdb0f256fc8a4a88ae8787f5e4b19427b9b3cb85f00",
+    "scripts/regression_training.py": "6b146379722d69bc7b028e1e72ff473d0986b12b759b4f38f8a6486346f9782c",
+    "scripts/regression_evaluation.py": "764e0c5c7d73308e90f5aaf84a6815731bfec4188eaa508a79dc62fcbec59cc8",
+    "scripts/regression_final.py": "3efe84225709237edf7c1d61bf19f44aac79379b1a1457c2ce0e998e34e504cd",
+    "scripts/regression_final_evaluation.py": "6a6bb1d2a005c6706ca0fe676da96778714090cc4a3c42afac7409f8f450af67"
+  },
+  "data_sha256": {
+    "datasets/final/eyenalyzer/eyenalyzer_train.csv": "90cde6eb57ec7c234bd56ca50d900ecdbe75b3a4e8b4965b04cf2d014429561d",
+    "datasets/final/eyenalyzer/eyenalyzer_test.csv": "584fdedc87bf6e6bb0ae5ae532dfdcc1218ac76e4d505ce1ca0113beb007b0d0",
+    "datasets/final/eyenalyzer/eyenalyzer_split_metadata.csv": "086925a214ca8bc76819f57c80fc1bc91cfc0166f2ba1de12b5f90beb8c614ec",
+    "datasets/final/eyenalyzer/all_task_features.csv": "d457944e0d788d6c11b9f7e137f1f3f1fea203efb438c86d5a394af857705417"
+  },
+  "step9_configuration_sha256": "f64df27ee9dddaf9b44b3bc2df4f583a80bb10af0925dbd23eafb84e21adc609",
+  "step10_comparison_sha256": "0b9b8b4a36d9f32738f50010c3f93fa03340c14b2a0ee6827aebc945b57b67be",
+  "versions": {
+    "python": "3.11.0",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "joblib": "1.6.0"
+  },
+  "intended_use": "Experimental research only; not validated on the FrictionMap website or for production."
+}

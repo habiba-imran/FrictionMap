@@ -1,0 +1,10 @@
+{
+  "status": "complete",
+  "models": 4,
+  "oof_rows": 1716,
+  "participants": 33,
+  "figures": 9,
+  "prepared_hashes_verified": 34,
+  "models_fitted": false,
+  "held_out_test_evaluated": false
+}

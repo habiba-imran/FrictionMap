@@ -26,7 +26,9 @@ def validate(root):
         for e in events:
             assert e['study_mode']==mode and e['event_id'] not in event_ids
             event_ids.add(e['event_id'])
-            payload={k:v for k,v in e.items() if k not in {'study_mode','scenario_id'}}
+            # Export v2 adds study metadata; only original allowlisted wire fields
+            # belong in the event contract. Legacy v1 exports remain supported.
+            payload={k:e[k] for k in Event.model_fields}
             payload['metadata']=json.loads(payload['metadata'])
             payload['timestamp']=int(payload['timestamp'])
             payload['sequence_no']=int(payload['sequence_no'])
@@ -34,6 +36,8 @@ def validate(root):
             Event.model_validate(payload)
             a=amap[e['task_attempt_id']]
             assert e['participant_id']==a['participant_id'] and e['session_id']==a['session_id']
+            for key in ('study_phase','protocol_version','consent_policy_version','instrument_version'):
+                if key in e: assert e[key]==a[key]
             grouped[e['task_attempt_id']].append(payload)
         for id,a in amap.items():
             f=fmap[id]
@@ -43,6 +47,7 @@ def validate(root):
             assert all(x['timestamp']<=y['timestamp'] for x,y in zip(g,g[1:]))
             if mode=='synthetic':
                 assert f['difficulty_binary']==f['difficulty_rating_1_5']==''
+                assert f.get('difficulty_rating_1_7','')==''
             else:
                 assert not f['scenario_id']
             if f['capture_valid']=='False':
@@ -71,6 +76,13 @@ def validate(root):
                 rating=int(r['difficulty_rating_1_5']) if r['difficulty_rating_1_5'] else None
                 expected=difficulty_label(rating)
                 assert r['difficulty_binary']==('' if expected is None else str(expected))
+                newer=r.get('difficulty_rating_1_7','')
+                if newer:
+                    assert 1<=int(newer)<=7 and rating is None and r['difficulty_binary']==''
+                    assert r.get('instrument_version')=='eyenalyzer-style-1-7-v1'
+                row=fmap[r['task_attempt_id']]
+                for key in ('difficulty_rating_1_5','difficulty_binary','difficulty_rating_1_7'):
+                    assert row.get(key,'')==r.get(key,'')
             for f in rows(root/mode/'labeled_training.csv'):
                 assert f['study_mode']=='human' and f['capture_valid']=='True' and f['difficulty_binary'] in {'0','1'}
         summary[mode]={'events':len(events),'attempts':len(attempts),'task_features':len(features)}

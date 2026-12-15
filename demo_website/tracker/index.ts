@@ -24,9 +24,10 @@ export class Tracker {
   private lastScrollAt=0;
   private interval:ReturnType<typeof setInterval>;
   private timeout:ReturnType<typeof setTimeout>|null=null;
+  private heartbeat:ReturnType<typeof setInterval>|null=null;
   public failure:string|null=null;
 
-  constructor(private context:Context,private scope:HTMLElement,private sink:Sink,private onStart:()=>void,private onTimeout:()=>void,private timeoutMs=300000){
+  constructor(private context:Context,private scope:HTMLElement,private sink:Sink,private onStart:()=>void,private onTimeout:()=>void,private timeoutMs=300000,private owner=''){
     const listen=(target:EventTarget,type:string,fn:EventListener)=>{
       target.addEventListener(type,fn,true);
       this.removals.push(()=>target.removeEventListener(type,fn,true));
@@ -62,7 +63,7 @@ export class Tracker {
     listen(window,'pagehide',()=>{
       if(this.alive&&this.origin!==null){
         // Unexpected exit has no valid task_end or invented duration. Recovery also checks this.
-        navigator.sendBeacon(`/api/attempts/${context.task_attempt_id}/interrupt`,new Blob([JSON.stringify({reason:'page_exit'})],{type:'application/json'}));
+        void fetch(`/api/attempts/${context.task_attempt_id}/interrupt`,{method:'POST',headers:{'Content-Type':'application/json','X-FrictionMap-Owner':this.owner},body:JSON.stringify({reason:'page_exit'}),keepalive:true}).catch(()=>{});
       }
     });
     this.interval=setInterval(()=>{void this.flush().catch(()=>{});},700);
@@ -74,6 +75,7 @@ export class Tracker {
     this.startEvent=this.event('task_start',null,{visibility:document.hidden?'hidden':'visible'},0);
     this.timeout=setTimeout(this.onTimeout,this.timeoutMs);
     this.onStart();
+    this.heartbeat=setInterval(()=>{if(this.startSent)void fetch(`/api/attempts/${this.context.task_attempt_id}/heartbeat`,{method:'POST',headers:{'X-FrictionMap-Owner':this.owner}}).catch(()=>{});},5000);
     void this.flush().catch(()=>{});
   }
   elapsed(){return this.origin===null?0:Math.max(0,Math.round(performance.now()-this.origin));}
@@ -103,7 +105,7 @@ export class Tracker {
       }
       this.failure=null;
     })();
-    try{await this.lock;}catch(error){this.failure='Interaction data is waiting to be saved. Please keep this tab open.';throw error;}
+    try{await this.lock;}catch(error){this.failure=error instanceof Error && /another tab|ownership has expired/.test(error.message)?'This task is active in another tab or its ownership expired. Continue in the original tab, or recover the session.':'Interaction data is waiting to be saved. Please keep this tab open.';throw error;}
     finally{this.lock=null;}
   }
   async finish(status:'completed'|'abandoned'|'failed'|'timeout'){
@@ -111,14 +113,16 @@ export class Tracker {
       this.ensureStarted();
       this.captureScroll();
       this.endEvent=this.event('task_end',null,{status});
-      this.detach(); // Freeze the measurement interval before any network wait or rating UI.
+      this.detach(true); // Freeze measurement, but keep ownership while a save can be retried.
     }
     await this.flush();
     await this.sink('end',this.endEvent);
+    if(this.heartbeat){clearInterval(this.heartbeat);this.heartbeat=null;}
   }
-  detach(){
+  detach(keepHeartbeat=false){
     this.alive=false;
     clearInterval(this.interval);
+    if(this.heartbeat&&!keepHeartbeat){clearInterval(this.heartbeat);this.heartbeat=null;}
     if(this.timeout)clearTimeout(this.timeout);
     if(this.scrollTimer)clearTimeout(this.scrollTimer);
     this.removals.forEach(remove=>remove());
