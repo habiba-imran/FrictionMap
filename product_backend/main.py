@@ -54,18 +54,20 @@ def create_app(settings:Settings|None=None):
 
     @app.middleware('http')
     async def security_headers(request:Request,call_next):
-        if settings.environment=='production' and request.url.scheme!='https':
+        if settings.environment=='production' and not settings.render_free and request.url.scheme!='https' and request.url.path!='/readyz':
             return JSONResponse({'detail':'HTTPS required'},status_code=403)
         request_origin=request.headers.get('origin')
         public=request.url.path.startswith(('/api/v1/sdk/','/api/v1/ingest/'))
         if not public and request.method in ('POST','PUT','PATCH','DELETE') and request_origin and request_origin not in settings.frontend_origins:
             return JSONResponse({'detail':'Origin not allowed'},status_code=403)
         if request.url.path in ('/api/v1/auth/register','/api/v1/auth/login') and request.method=='POST':
-            try: app.state.limiter.check(request.client.host if request.client else 'unknown')
+            try: app.state.limiter.check('render-free-global' if settings.render_free else (request.client.host if request.client else 'unknown'))
             except StarletteHTTPException: return JSONResponse({'detail':'Too many requests'},status_code=429)
         response=await call_next(request)
         response.headers['Cache-Control']='no-store'
         response.headers['X-Content-Type-Options']='nosniff'
+        response.headers['Referrer-Policy']='no-referrer'
+        response.headers['X-Frame-Options']='DENY'
         if settings.environment=='production': response.headers['Strict-Transport-Security']='max-age=31536000'
         return response
 
@@ -83,9 +85,9 @@ def create_app(settings:Settings|None=None):
             return response
         if not path.startswith(('/api/v1/sdk/','/api/v1/ingest/')):
             return await call_next(request)
-        if settings.environment=='production' and request.url.scheme!='https':
+        if settings.environment=='production' and not settings.render_free and request.url.scheme!='https':
             return JSONResponse({'detail':'HTTPS required'},status_code=403)
-        try: app.state.public_limiter.check(request.client.host if request.client else 'unknown')
+        try: app.state.public_limiter.check('render-free-global' if settings.render_free else (request.client.host if request.client else 'unknown'))
         except StarletteHTTPException: return JSONResponse({'detail':'Too many requests'},status_code=429)
         raw=request.headers.get('origin')
         try: normalized=origin(raw) if raw else None

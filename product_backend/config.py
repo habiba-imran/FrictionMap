@@ -64,6 +64,10 @@ class Settings:
     log_level: str='warning'
     tls_cert: str|None=None
     tls_key: str|None=None
+    proxy_mode: bool=False
+    trusted_proxies: tuple[str,...]=()
+    render_free: bool=False
+    canonical_origin: str|None=None
 
     def __post_init__(self):
         if self.environment not in ('development','test','production'): raise ValueError('Invalid environment')
@@ -77,7 +81,26 @@ class Settings:
         object.__setattr__(self,'frontend_origins',origins)
         if self.environment in ('development','test') and self.host not in ('127.0.0.1','::1','localhost'):
             raise ValueError('Development host must be loopback')
-        if self.environment=='production' and (not self.tls_cert or not self.tls_key or any(not x.startswith('https://') for x in origins)):
+        if self.render_free:
+            if (self.environment!='production' or self.proxy_mode or self.trusted_proxies or
+                self.tls_cert or self.tls_key or not self.canonical_origin):
+                raise ValueError('Render Free mode requires its canonical HTTPS origin and no proxy or direct TLS settings')
+            canonical=origin(self.canonical_origin)
+            host=urlsplit(canonical).hostname
+            if (not canonical.startswith('https://') or len(origins)!=1 or origins[0]!=canonical or
+                not host.endswith('.onrender.com') or host=='onrender.com' or urlsplit(canonical).port is not None):
+                raise ValueError('Render Free mode requires one exact onrender.com HTTPS origin')
+            object.__setattr__(self,'canonical_origin',canonical)
+        elif self.canonical_origin:
+            raise ValueError('Canonical origin is reserved for Render Free mode')
+        if self.proxy_mode:
+            if self.environment!='production' or self.tls_cert or self.tls_key or not self.trusted_proxies:
+                raise ValueError('Proxy mode requires explicit trusted proxies and no local TLS')
+            for proxy in self.trusted_proxies:
+                try: network=ipaddress.ip_network(proxy,strict=False)
+                except ValueError: raise ValueError('Invalid trusted proxy address or network') from None
+                if network.prefixlen==0: raise ValueError('Wildcard proxy trust is forbidden')
+        if self.environment=='production' and ((not self.proxy_mode and not self.render_free and (not self.tls_cert or not self.tls_key)) or any(not x.startswith('https://') for x in origins)):
             raise ValueError('Production requires TLS certificate, key and HTTPS frontend origins')
         if not 1<=self.port<=65535 or not 60<=self.session_seconds<=604800: raise ValueError('Invalid port or session lifetime')
         if not 1024<=self.max_body_bytes<=1048576 or not 1<=self.auth_attempts<=1000 or not 1<=self.auth_window_seconds<=3600 or not 1<=self.max_projects<=1000:
@@ -87,14 +110,23 @@ class Settings:
     @classmethod
     def from_env(cls):
         def get(name,default): return os.environ.get('FRICTIONMAP_PRODUCT_'+name,default)
+        tls_mode=get('TLS_MODE','direct')
+        proxy_mode=tls_mode=='proxy'
+        render_free=tls_mode=='render-free'
+        if tls_mode not in ('direct','proxy','render-free'): raise ValueError('Invalid TLS mode')
         if get('ENV','development')=='production':
-            for name in ('DB','FRONTEND_ORIGINS','TLS_CERT','TLS_KEY'):
+            required=(('DB','FRONTEND_ORIGINS','TRUSTED_PROXIES') if proxy_mode else
+                      ('DB','FRONTEND_ORIGINS','CANONICAL_ORIGIN') if render_free else
+                      ('DB','FRONTEND_ORIGINS','TLS_CERT','TLS_KEY'))
+            for name in required:
                 if not os.environ.get('FRICTIONMAP_PRODUCT_'+name):
                     raise ValueError('Production requires explicit database, origins and TLS configuration')
         return cls(environment=get('ENV','development'), database=Path(get('DB',str(ROOT/'product_backend/data/product.sqlite'))),
-            host=get('HOST','127.0.0.1'),port=int(get('PORT','8010')),
+            host=get('HOST','127.0.0.1'),port=int(get('PORT',os.environ.get('PORT','8010'))),
             frontend_origins=tuple(get('FRONTEND_ORIGINS','http://127.0.0.1:5174').split(',')),
             session_seconds=int(get('SESSION_SECONDS','28800')),max_body_bytes=int(get('MAX_BODY_BYTES','65536')),
             auth_attempts=int(get('AUTH_ATTEMPTS','10')),auth_window_seconds=int(get('AUTH_WINDOW_SECONDS','60')),
             max_projects=int(get('MAX_PROJECTS','50')),log_level=get('LOG_LEVEL','warning'),
-            tls_cert=get('TLS_CERT','') or None,tls_key=get('TLS_KEY','') or None)
+            tls_cert=get('TLS_CERT','') or None,tls_key=get('TLS_KEY','') or None,
+            proxy_mode=proxy_mode,trusted_proxies=tuple(filter(None,get('TRUSTED_PROXIES','').split(','))),
+            render_free=render_free,canonical_origin=get('CANONICAL_ORIGIN','') or None)

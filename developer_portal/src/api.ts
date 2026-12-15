@@ -5,7 +5,9 @@ export type Instrumentation = {version:number; tasks:Task[]};
 export type Readiness = {project_created:boolean; project_status:string; instrumentation_configured:boolean; ready_for_integration:boolean; retained_attempts_in_cohort:number; retained_analytics_in_cohort:number; retained_telemetry_attempts_in_cohort:number; telemetry_status:string; browser_sdk_installed:string};
 
 const configured = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8010';
-export const API_BASE = configured.replace(/\/$/, '');
+// Explicit build-time option for a portal served by the product API itself.
+// Keep the existing localhost default for the local preview workflow.
+export const API_BASE = (configured === 'same-origin' ? window.location.origin : configured).replace(/\/$/, '');
 export class ApiError extends Error { constructor(public status:number, message:string) {super(message);} }
 export async function api<T>(path:string, options:{method?:string; body?:unknown; csrf?:string; signal?:AbortSignal}={}):Promise<T> {
   let response:Response;
