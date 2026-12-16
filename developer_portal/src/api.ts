@@ -8,7 +8,13 @@ const configured = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8010';
 // Explicit build-time option for a portal served by the product API itself.
 // Keep the existing localhost default for the local preview workflow.
 export const API_BASE = (configured === 'same-origin' ? window.location.origin : configured).replace(/\/$/, '');
-export class ApiError extends Error { constructor(public status:number, message:string) {super(message);} }
+export class ApiError extends Error { constructor(public status:number, message:string, public retryAfterMs:number|null=null) {super(message);} }
+export function retryAfterMilliseconds(value:string|null,now=Date.now()):number|null {
+  if(!value)return null;
+  const seconds=/^\d+(?:\.\d+)?$/.test(value.trim())?Number(value):null;
+  const delay=seconds===null?Date.parse(value)-now:seconds*1000;
+  return Number.isFinite(delay)?Math.max(0,Math.min(delay,2147483647)):null;
+}
 export async function api<T>(path:string, options:{method?:string; body?:unknown; csrf?:string; signal?:AbortSignal}={}):Promise<T> {
   let response:Response;
   try {
@@ -16,8 +22,11 @@ export async function api<T>(path:string, options:{method?:string; body?:unknown
       headers:{...(options.body!==undefined?{'Content-Type':'application/json'}:{}),...(options.csrf?{'X-CSRF-Token':options.csrf}:{})},
       ...(options.body!==undefined?{body:JSON.stringify(options.body)}:{})});
   } catch(error) { if(error instanceof DOMException && error.name==='AbortError') throw error; throw new ApiError(0,'Cannot reach the product backend. Check that it is running and that the portal origin is allowed.'); }
-  const payload=await response.json().catch(()=>({}));
-  if(!response.ok) throw new ApiError(response.status, typeof payload.detail==='string'?payload.detail:'The request could not be completed. Check your inputs and try again.');
+  const payload=await response.json().catch(()=>{
+    if(response.ok)throw new ApiError(0,'The backend returned an unreadable response. Please wait while the connection recovers.');
+    return {};
+  });
+  if(!response.ok) throw new ApiError(response.status, typeof payload.detail==='string'?payload.detail:'The request could not be completed. Check your inputs and try again.',retryAfterMilliseconds(response.headers.get('Retry-After')));
   return payload as T;
 }
 export const CAPABILITIES=['click','keydown','focusin','input_change','scroll','page_step_change','visibility_change','validation_error','submit_attempt','submit_result'];
