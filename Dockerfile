@@ -8,8 +8,12 @@ RUN VITE_API_BASE_URL=same-origin npm --prefix developer_portal run build \
     && npm --prefix frictionmap_sdk run build
 
 FROM python:3.11.0-slim@sha256:b5ee5360b357dcd0ab2e1cc5e22fa589b6734bbd55776df6b1700994febf1527 AS runtime
-ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 FRICTIONMAP_PRODUCT_HOST=0.0.0.0
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 FRICTIONMAP_PRODUCT_HOST=0.0.0.0 SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
 WORKDIR /app
+# The pinned base has this Debian bundle but no default OpenSSL cert.pem.
+# Both Python and libpq's sslrootcert=system must use the real system bundle.
+RUN test -s /etc/ssl/certs/ca-certificates.crt \
+    && python -c "import ssl; assert ssl.create_default_context().get_ca_certs()"
 COPY deployment/requirements.txt /tmp/requirements.txt
 RUN pip install --no-cache-dir -r /tmp/requirements.txt \
     && rm /tmp/requirements.txt \

@@ -11,6 +11,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from .config import ROOT, Settings, origin
 from .deployment_store import prepare_store
 from .main import create_app
+from .storage import schema_version
 from .product_prediction import (_training_ranges, _verified_pipeline, sha, MODEL, LOCK, MANIFEST,
                                  TRUSTED_MODEL_SHA256, TRUSTED_LOCK_SHA256, TRUSTED_MANIFEST_SHA256)
 from .sdk_delivery import SDK_ARTIFACT
@@ -30,9 +31,12 @@ def create_hosted_app():
         try: render_origin=origin(os.environ.get('RENDER_EXTERNAL_URL',''))
         except ValueError: render_origin=None
         if (os.environ.get('RENDER')!='true' or os.environ.get('RENDER_SERVICE_TYPE')!='web' or
-            render_origin!=settings.canonical_origin or mode!='temporary' or mount is not None):
+            render_origin!=settings.canonical_origin or (settings.database_engine=='sqlite' and mode!='temporary') or mount is not None):
             raise ValueError('Render Free mode requires the matching Render web service and temporary storage')
-    prepare_store(settings.database,mode=mode,persistent_mount=mount)
+    if settings.database_engine=='sqlite':
+        prepare_store(settings.database,mode=mode,persistent_mount=mount)
+    elif mode or mount:
+        raise ValueError('PostgreSQL cannot specify SQLite deployment settings')
     index=PORTAL/'index.html'
     assets=PORTAL/'assets'
     if not index.is_file() or not assets.is_dir() or not SDK_ARTIFACT.is_file():
@@ -48,7 +52,7 @@ def create_hosted_app():
     def readiness():
         try:
             with app.state.db.connect() as db:
-                ok=db.execute('PRAGMA user_version').fetchone()[0]==2 and db.execute('SELECT 1').fetchone()[0]==1
+                ok=schema_version(db)==2 and db.execute('SELECT 1').fetchone()[0]==1
             if not ok or not index.is_file() or not assets.is_dir() or not SDK_ARTIFACT.is_file():
                 raise ValueError('Unavailable')
             if (sha(MODEL)!=TRUSTED_MODEL_SHA256 or sha(LOCK)!=TRUSTED_LOCK_SHA256 or

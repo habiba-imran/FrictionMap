@@ -13,6 +13,7 @@ from .schemas import Strict, safe_id
 from .security import digest, issue_token
 from .telemetry_contract import ProductEvent
 from .sdk_delivery import sdk_status
+from .storage import schema_version
 
 router=APIRouter(tags=['public product telemetry'])
 visitor_bearer=HTTPBearer(auto_error=False,scheme_name='VisitorBearer',description='Scoped visitor session credential; not a developer credential.')
@@ -109,7 +110,7 @@ class WithdrawalView(Strict):
 
 
 def _schema(db):
-    if db.execute('PRAGMA user_version').fetchone()[0]!=2:
+    if schema_version(db)!=2:
         raise HTTPException(503,'Product telemetry requires an isolated schema 2 database')
 
 

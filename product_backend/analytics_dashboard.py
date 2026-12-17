@@ -8,6 +8,7 @@ from pydantic import BaseModel, ConfigDict
 from .projects import owned_project
 from .security import current_developer
 from . import analytics_aggregation as agg
+from .storage import read_snapshot,schema_version
 
 router=APIRouter(prefix='/api/v1/projects/{project_id}',tags=['project analytics'])
 MAX_ROWS=5000
@@ -170,10 +171,9 @@ def snapshot(request,project_id,cohort):
     if set(request.query_params)-common-extras.get(path,set()):
         raise HTTPException(422,'Unsupported analytics filter')
     with request.app.state.db.connect() as db:
-        db.execute('BEGIN')
-        try:
+        with read_snapshot(db):
             project=owned_project(db,project_id,user['id'])
-            if db.execute('PRAGMA user_version').fetchone()[0]!=2:
+            if schema_version(db)!=2:
                 raise HTTPException(503,'Product analytics requires schema 2')
             start=cohort.start.timestamp();end=cohort.end.timestamp()
             rows=db.execute('''SELECT a.id,a.visitor_session_id,a.task_id,a.instrumentation_version,a.status,
@@ -201,8 +201,6 @@ def snapshot(request,project_id,cohort):
                 if cohort.level is not None and p.get('interpretation',{}).get('difficulty_level')!=cohort.level:continue
                 output.append(item)
             return dict(project),output,sessions,configs
-        finally:
-            db.execute('ROLLBACK')
 
 
 def wrap(cohort,data): return {'cohort':cohort.info(),'data':data}
