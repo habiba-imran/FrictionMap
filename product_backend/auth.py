@@ -1,5 +1,5 @@
 """Developer account routes; tokens are never returned in JSON or logged."""
-import sqlite3
+from .storage import IntegrityError
 import time
 from uuid import uuid4
 from fastapi import APIRouter,HTTPException,Request,Response
@@ -15,7 +15,7 @@ def register(payload:Credentials,request:Request):
     try:
         with request.app.state.db.transaction() as db:
             db.execute('INSERT INTO developers VALUES (?,?,?,?,?)',(developer_id,payload.email,password_hash,now,'active'))
-    except sqlite3.IntegrityError:
+    except IntegrityError:
         raise HTTPException(409,'Account cannot be created') from None
     return {'id':developer_id,'email':payload.email,'email_verified':False,'status':'active'}
 

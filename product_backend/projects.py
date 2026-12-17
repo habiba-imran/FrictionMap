@@ -8,6 +8,7 @@ from .schemas import (Instrumentation,InstrumentationView,OriginsUpdate,OriginsV
                       ProjectCreate,ProjectList,ProjectUpdate,ProjectView,SDKView)
 from .security import current_developer,issue_token
 from .sdk_delivery import sdk_status
+from .storage import schema_version
 
 router=APIRouter(prefix='/api/v1/projects',tags=['owned projects'])
 
@@ -126,9 +127,9 @@ def sdk_config(project_id:str,request:Request):
     with request.app.state.db.connect() as db:
         project=owned_project(db,project_id,user['id']);config=get_config(db,project_id)
         origins=[r['origin'] for r in db.execute('SELECT origin FROM origins WHERE project_id=? AND active=1 ORDER BY origin',(project_id,))]
-        schema_version=db.execute('PRAGMA user_version').fetchone()[0]
+        version=schema_version(db)
     return {'public_project_id':project['public_id'],'sdk_config_version':'foundation-1',
             'project_status':project['status'],'approved_origins':origins,'instrumentation':config,
-            'ingestion_endpoint':'/api/v1/ingest/sessions' if schema_version==2 else None,
-            'ingestion_status':'available' if schema_version==2 else 'pending','sdk_status':sdk_status(),
+            'ingestion_endpoint':'/api/v1/ingest/sessions' if version==2 else None,
+            'ingestion_status':'available' if version==2 else 'pending','sdk_status':sdk_status(),
             'notice':'Public project identifiers do not authenticate developer or visitor access; domain ownership is not verified.'}

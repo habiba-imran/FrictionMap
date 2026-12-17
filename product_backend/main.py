@@ -7,7 +7,9 @@ from .sdk_delivery import SDK_ARTIFACT
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from .auth import router as auth_router
 from .config import Settings
-from .database import Database
+from .storage import create_store,schema_version,DatabaseUnavailable
+from contextlib import asynccontextmanager
+from starlette.concurrency import run_in_threadpool
 from .projects import router as project_router
 from .schemas import HealthView
 from .security import RateLimiter,hash_password
@@ -43,8 +45,13 @@ class BodyLimit:
 
 def create_app(settings:Settings|None=None):
     settings=settings or Settings.from_env()
-    app=FastAPI(title='FrictionMap product foundation',version='0.1.0',debug=False)
-    app.state.settings=settings;app.state.db=Database(settings.database);app.state.db.initialize()
+    @asynccontextmanager
+    async def lifespan(app):
+        try: yield
+        finally:
+            if hasattr(app.state.db,'close'): await run_in_threadpool(app.state.db.close)
+    app=FastAPI(lifespan=lifespan,title='FrictionMap product foundation',version='0.1.0',debug=False)
+    app.state.settings=settings;app.state.db=create_store(settings);app.state.db.initialize()
     app.state.limiter=RateLimiter(settings.auth_attempts,settings.auth_window_seconds)
     app.state.public_limiter=RateLimiter(120,60)
     app.state.dummy_hash=hash_password('dummy account timing value')
@@ -71,6 +78,10 @@ def create_app(settings:Settings|None=None):
         if settings.environment=='production': response.headers['Strict-Transport-Security']='max-age=31536000'
         return response
 
+    @app.exception_handler(DatabaseUnavailable)
+    async def unavailable_database(request,exc):
+        return JSONResponse({'detail':'Product database unavailable'},status_code=503)
+
     @app.exception_handler(RequestValidationError)
     async def invalid_request(request,exc):
         return JSONResponse({'detail':'Invalid request'},status_code=422)
@@ -92,21 +103,27 @@ def create_app(settings:Settings|None=None):
         raw=request.headers.get('origin')
         try: normalized=origin(raw) if raw else None
         except ValueError: normalized=None
-        allowed=False
-        if normalized:
-            with app.state.db.connect() as db:
-                if request.method=='OPTIONS' and path.startswith('/api/v1/sdk/') and path.endswith('/config'):
-                    public_id=path[len('/api/v1/sdk/'):-len('/config')]
-                    allowed=bool(db.execute('''SELECT 1 FROM origins o JOIN projects p ON p.id=o.project_id
-                        WHERE p.public_id=? AND o.origin=? AND o.active=1 AND p.status='active' LIMIT 1''',
-                        (public_id,normalized)).fetchone())
-                else:
-                    allowed=bool(db.execute('''SELECT 1 FROM origins o JOIN projects p ON p.id=o.project_id
-                        WHERE o.origin=? AND o.active=1 AND p.status='active' LIMIT 1''',(normalized,)).fetchone())
-                if not allowed and path.startswith('/api/v1/ingest/sessions/') and path.endswith('/withdraw'):
-                    sid=path[len('/api/v1/ingest/sessions/'):-len('/withdraw')]
-                    if db.execute('PRAGMA user_version').fetchone()[0]==2:
-                        allowed=bool(db.execute('SELECT 1 FROM visitor_sessions WHERE id=? AND origin=?',(sid,normalized)).fetchone())
+        def approved_origin():
+            allowed=False
+            if normalized:
+                with app.state.db.connect() as db:
+                    if request.method=='OPTIONS' and path.startswith('/api/v1/sdk/') and path.endswith('/config'):
+                        public_id=path[len('/api/v1/sdk/'):-len('/config')]
+                        allowed=bool(db.execute('''SELECT 1 FROM origins o JOIN projects p ON p.id=o.project_id
+                            WHERE p.public_id=? AND o.origin=? AND o.active=1 AND p.status='active' LIMIT 1''',
+                            (public_id,normalized)).fetchone())
+                    else:
+                        allowed=bool(db.execute('''SELECT 1 FROM origins o JOIN projects p ON p.id=o.project_id
+                            WHERE o.origin=? AND o.active=1 AND p.status='active' LIMIT 1''',(normalized,)).fetchone())
+                    if not allowed and path.startswith('/api/v1/ingest/sessions/') and path.endswith('/withdraw'):
+                        sid=path[len('/api/v1/ingest/sessions/'):-len('/withdraw')]
+                        if schema_version(db)==2:
+                            allowed=bool(db.execute('SELECT 1 FROM visitor_sessions WHERE id=? AND origin=?',(sid,normalized)).fetchone())
+            return allowed
+        try:
+            allowed=await run_in_threadpool(approved_origin)
+        except DatabaseUnavailable:
+            return JSONResponse({'detail':'Product database unavailable'},status_code=503)
         if request.method=='OPTIONS':
             method=request.headers.get('access-control-request-method','').upper()
             headers={h.strip().lower() for h in request.headers.get('access-control-request-headers','').split(',') if h.strip()}
@@ -138,6 +155,6 @@ def create_app(settings:Settings|None=None):
     @app.get('/health',tags=['health'],response_model=HealthView)
     def health():
         with app.state.db.connect() as db:
-            version=db.execute('PRAGMA user_version').fetchone()[0]
+            version=schema_version(db)
         return {'status':'ok','service':'product-backend','schema_version':version}
     return app
